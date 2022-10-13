@@ -1,0 +1,84 @@
+cmake_minimum_required(VERSION 3.16)
+
+
+project(cashier VERSION 0.1 LANGUAGES CXX)
+
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 6.2 COMPONENTS Quick Sql REQUIRED)
+
+qt_add_executable(appcashier
+     main.cpp
+     backend/components/category/category.h
+     backend/components/category/category.cpp
+)
+
+qt_add_qml_module(appcashier
+    URI cashier
+    VERSION 1.0
+    QML_FILES
+           main.qml
+           #COMPONENTS
+           components/Card.qml
+           components/GridSection.qml
+           components/MenuCard.qml
+           components/ButtonFilled.qml
+           components/TextInput.qml
+           components/ColorPicker.qml
+           components/ColorButton.qml
+           components/CategoryCard.qml
+           components/AppBar.qml
+
+
+           #SCREENS.HOME
+           screens/home/Stack.qml
+           screens/home/HomeScreen.qml
+
+           #SCREENS.CATEGORIES
+            screens/categories/Stack.qml
+           screens/categories/CategoriesScreen.qml
+           screens/categories/CreateCategoryPopup.qml
+           #SCREENS.ITEMS
+           screens/items/ItemsScreen.qml
+
+           #OTHERS
+           theme/theme.qml
+           icons/Icon.qml
+           icons/IconVault.qml
+      RESOURCES
+
+           theme/qmldir
+           icons/qmldir
+
+           #images
+           images/logo.png
+           images/placeholderImage.png
+
+           #icons
+           icons/svg/home.svg
+           icons/svg/home-outline.svg
+           icons/svg/category.svg
+           icons/svg/category-outline.svg
+           icons/svg/search-outline.svg
+           icons/svg/add-image-outline.svg
+            icons/svg/back-outline.svg
+)
+
+set_target_properties(appcashier PROPERTIES
+    MACOSX_BUNDLE_GUI_IDENTIFIER my.example.com
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+    MACOSX_BUNDLE TRUE
+    WIN32_EXECUTABLE TRUE
+)
+
+target_link_libraries(appcashier
+    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Sql
+)
+
+install(TARGETS appcashier
+    BUNDLE DESTINATION .
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+

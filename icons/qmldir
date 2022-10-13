@@ -1,0 +1,3 @@
+module Icons
+singleton IconVault IconVault.qml
+Icon Icon.qml
