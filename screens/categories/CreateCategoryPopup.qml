@@ -20,7 +20,7 @@ Rectangle {
         function onSubmit() {
             var category = {
                 "name": categoryInput.text,
-                "categoryColor": colorPicker.selectedColor,
+                "itemColor": colorPicker.selectedColor,
                 "image": fileDialog.currentFile
             }
             categories.addCategory(category)

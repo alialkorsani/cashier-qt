@@ -7,6 +7,11 @@
 #include <QDebug>
 #include <QImage>
 #include <QBuffer>
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QPixmap>
+
+
 class Item : public QObject
 {
     Q_OBJECT
@@ -21,11 +26,11 @@ signals:
 
 public slots:
   void addItem(QVariantMap item);
-   void setCategory(int category);
+   void setCategory(QString category);
   void setItems(QVariantList items);
 private:
   QVariantMap m_items;
-  int m_category;
+  QString m_category;
 };
 
 #endif // ITEM_H

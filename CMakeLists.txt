@@ -33,6 +33,7 @@ qt_add_qml_module(appcashier
            components/AppBar.qml
            components/Page.qml
            components/Dialog.qml
+           components/ItemCard.qml
 
            #SCREENS.HOME
            screens/home/Stack.qml

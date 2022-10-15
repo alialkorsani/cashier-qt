@@ -6,9 +6,13 @@ import "../../icons"
 import "../../components"
 
 Rectangle {
+
     id: router
     function goBack() {}
-    property var category
+    property var category: ({
+                                "id": "48",
+                                "name": "pizza"
+                            })
 
     Connections {
         target: items
@@ -53,6 +57,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Component.onCompleted: {
+                items.setCategory(category.id)
                 var list = items.list
                 for (var i = 0; i < list.length; i++) {
                     gridView.model.append(list[i])
@@ -63,12 +68,7 @@ Rectangle {
             cellWidth: width / 3
             cellHeight: 80
             model: ListModel {}
-            delegate: CategoryCard {
-                function onClicked(category) {
-                    items.setCategory(category.id)
-                    router.goToItemsScreen(category)
-                }
-            }
+            delegate: ItemCard {}
         }
     }
 

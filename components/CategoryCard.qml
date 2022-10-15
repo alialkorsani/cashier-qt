@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../theme"
 
@@ -7,7 +8,7 @@ Rectangle {
     id: item
     required property string id
     required property string name
-    required property string categoryColor
+    required property string itemColor
     required property string image
     function onClicked() {}
 
@@ -42,7 +43,7 @@ Rectangle {
             anchors.leftMargin: 10
             anchors.verticalCenter: parent.verticalCenter
             text: item.name
-            color: item.categoryColor
+            color: item.itemColor
             font.pixelSize: 16
             font.weight: 500
         }

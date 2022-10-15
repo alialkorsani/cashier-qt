@@ -4,7 +4,6 @@ Category::Category(QObject *parent)
     : QObject{parent}
 {
 QSqlQuery query;
-//query.prepare("SELECT * FROM categories");
 
 if(query.exec("SELECT * FROM categories")){
 
@@ -13,7 +12,7 @@ if(query.exec("SELECT * FROM categories")){
          QVariantMap row;
          row["id"]=query.value( 0 ).toInt();
          row["name"]=query.value( 1 ).toString();
-          row["categoryColor"]=query.value( 2 ).toString();
+          row["itemColor"]=query.value( 2 ).toString();
           QByteArray outByteArray = query.value( 3 ).toByteArray();
            QPixmap outPixmap = QPixmap();
            outPixmap.loadFromData( outByteArray );
@@ -47,15 +46,15 @@ void Category::addCategory(QVariantMap category)
 
    QUrl url(category.value("image").toString());
    QImage image(url.toLocalFile());
-   QImage small = image.scaled( 150, 150, Qt::KeepAspectRatio);
+    image = image.scaled( 150, 150, Qt::KeepAspectRatio);
    QByteArray imageData;
    QBuffer buffer(&imageData);
    buffer.open(QIODevice::WriteOnly);
-   small.save(&buffer, "png");
+   image.save(&buffer, "png");
    QSqlQuery query ;
-   query.prepare("INSERT INTO categories (name,categoryColor,image) VALUES (:name,:categoryColor,:image)");
+   query.prepare("INSERT INTO categories (name,itemColor,image) VALUES (:name,:itemColor,:image)");
    query.bindValue(":name", category.value("name"));
-    query.bindValue(":categoryColor", category.value("categoryColor"));
+    query.bindValue(":itemColor", category.value("itemColor"));
      query.bindValue(":image", imageData);
   if(query.exec()){
    qDebug() << "Last ID was:" << query.lastInsertId();

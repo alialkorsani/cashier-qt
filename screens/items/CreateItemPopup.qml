@@ -20,7 +20,7 @@ Rectangle {
         function onSubmit() {
             var item = {
                 "name": categoryInput.text,
-                "categoryColor": colorPicker.selectedColor,
+                "itemColor": colorPicker.selectedColor,
                 "price": priceInput.text,
                 "image": fileDialog.currentFile
             }
