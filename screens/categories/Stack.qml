@@ -5,7 +5,7 @@ import "../../icons"
 import "../items"
 
 Item {
-    id: root
+    anchors.fill: parent
     StackView {
         anchors.fill: parent
         id: stack
@@ -13,9 +13,9 @@ Item {
     }
     Component {
         id: categoriesScreen
+
         CategoriesScreen {
             function goToItemsScreen(category) {
-
                 stack.push(itemsScreen, {
                                "category": category
                            })
@@ -25,6 +25,7 @@ Item {
 
     Component {
         id: itemsScreen
+
         ItemsScreen {
             function goBack() {
                 stack.pop()

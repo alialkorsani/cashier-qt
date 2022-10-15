@@ -5,7 +5,6 @@ Rectangle {
     property color bgcolor: Theme.primary.main
     property color textColor: Theme.primary.contrastText
     property string text: "button"
-
     function onClicked() {}
 
     id: root

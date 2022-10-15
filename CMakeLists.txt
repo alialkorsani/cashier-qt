@@ -12,6 +12,8 @@ qt_add_executable(appcashier
      main.cpp
      backend/components/category/category.h
      backend/components/category/category.cpp
+     backend/components/item/item.h
+     backend/components/item/item.cpp
 )
 
 qt_add_qml_module(appcashier
@@ -29,7 +31,8 @@ qt_add_qml_module(appcashier
            components/ColorButton.qml
            components/CategoryCard.qml
            components/AppBar.qml
-
+           components/Page.qml
+           components/Dialog.qml
 
            #SCREENS.HOME
            screens/home/Stack.qml
@@ -41,6 +44,7 @@ qt_add_qml_module(appcashier
            screens/categories/CreateCategoryPopup.qml
            #SCREENS.ITEMS
            screens/items/ItemsScreen.qml
+           screens/items/CreateItemPopup.qml
 
            #OTHERS
            theme/theme.qml

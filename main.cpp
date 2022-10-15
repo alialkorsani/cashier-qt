@@ -4,6 +4,8 @@
 #include <QDebug>
 #include <QQmlContext>
 #include "backend/components/category/category.h"
+#include "backend/components/item/item.h"
+
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
@@ -16,7 +18,9 @@ qInfo()<<"connected to database";
 }
     QQmlApplicationEngine engine;
     Category categories;
+    Item items;
     engine.rootContext()->setContextProperty("categories",&categories);
+     engine.rootContext()->setContextProperty("items",&items);
 
 
 

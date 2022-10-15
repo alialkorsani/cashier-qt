@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 import "../theme"
 import "../icons"
 import "../components"
@@ -10,29 +11,29 @@ Rectangle {
     property alias actions: actionsLoader.sourceComponent
     property bool hasSearch: false
     property bool hasBackButton: false
+
     function onBackButtonPressed() {}
     id: root
-    color: Theme.bgcolor.main
+    color: 'transparent'
     height: 80
     width: parent.width
 
-    Rectangle {
-        height: root.innerHeight
-        width: 300
-        color: 'transparent'
-        anchors.verticalCenter: root.verticalCenter
-        id: titleContainer
-
+    RowLayout {
+        id: layout
+        anchors.fill: parent
+        spacing: 10
+        anchors {
+            topMargin: 10
+            bottomMargin: 10
+        }
         Rectangle {
-            clip: true
+            visible: hasBackButton
             color: 'transparent'
-            id: backButton
-            width: hasBackButton ? 40 : 0
-            height: root.innerHeight
-
+            Layout.preferredWidth: 25
+            Layout.fillHeight: true
             Icon {
-                size: root.innerHeight
-                anchors.verticalCenter: backButton.verticalCenter
+                size: 25
+                anchors.verticalCenter: parent.verticalCenter
                 id: backIcon
                 name: IconVault.backOutline
             }
@@ -44,45 +45,29 @@ Rectangle {
                 }
             }
         }
+
         Text {
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.left: backButton.right
+
             font.pixelSize: 22
-            text: title
+            text: root.title
+            Layout.fillWidth: true
+            Layout.preferredWidth: 40
         }
-    }
-
-    TextInput {
-        visible: root.hasSearch
-        id: searchContainer
-
-        height: root.innerHeight
-        anchors.verticalCenter: root.verticalCenter
-        anchors {
-
-            right: actionsContainer.left
-            leftMargin: 20
-            rightMargin: 20
+        TextInput {
+            Layout.preferredWidth: 250
+            Layout.preferredHeight: 32
+            visible: root.hasSearch
+            id: searchContainer
+            icon: IconVault.searchOutline
+            bgcolor: Theme.bgcolor.paper
+            placeholder: "Search category.."
         }
-        icon: IconVault.searchOutline
-        width: 250
 
-        bgcolor: Theme.bgcolor.paper
-        placeholder: "Search category.."
-    }
-
-    Rectangle {
-
-        height: root.innerHeight
-        anchors.verticalCenter: root.verticalCenter
-        width: actionsLoader.childrenRect.width
-        anchors {
-            right: root.right
-        }
-        id: actionsContainer
-        color: 'transparent'
         Loader {
+            Layout.preferredHeight: 32
+            Layout.preferredWidth: 100
             id: actionsLoader
+            //Layout.preferredWidth: actionsLoader.childrenRect
         }
     }
 }

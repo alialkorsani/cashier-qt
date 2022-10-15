@@ -6,7 +6,9 @@ import "../../icons"
 import "../../components"
 
 Rectangle {
-    id: route
+    id: router
+
+    color: Theme.bgcolor.main
     function goToItemsScreen() {}
     Connections {
         target: categories
@@ -18,19 +20,19 @@ Rectangle {
             gridView.model.append(category)
         }
     }
+    Connections {
+        target: items
+    }
 
-    anchors.fill: parent
-    color: Theme.bgcolor.main
-
-    Rectangle {
-        id: root
+    ColumnLayout {
         anchors {
             fill: parent
             leftMargin: 10
             rightMargin: 10
         }
-
         AppBar {
+
+            Layout.fillWidth: true
             id: header
             title: "Categories"
             hasSearch: true
@@ -44,32 +46,25 @@ Rectangle {
                 text: "Add Category"
             }
         }
-
-        Rectangle {
-            color: Theme.bgcolor.main
-            width: root.width
+        GridView {
             clip: true
-            anchors {
-                top: header.bottom
-                bottom: root.bottom
-            }
-            GridView {
-                Component.onCompleted: {
-                    var list = categories.list
-                    for (var i = 0; i < list.length; i++) {
-                        gridView.model.append(list[i])
-                        // console.log('item : ', list[i].image)
-                    }
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Component.onCompleted: {
+                var list = categories.list
+                for (var i = 0; i < list.length; i++) {
+                    gridView.model.append(list[i])
+                    // console.log('item : ', list[i].image)
                 }
-                id: gridView
-                cellWidth: width / 3
-                cellHeight: 80
-                anchors.fill: parent
-                model: ListModel {}
-                delegate: CategoryCard {
-                    function onClicked(category) {
-                        route.goToItemsScreen(category)
-                    }
+            }
+            id: gridView
+            cellWidth: width / 3
+            cellHeight: 80
+            model: ListModel {}
+            delegate: CategoryCard {
+                function onClicked(category) {
+                    items.setCategory(category.id)
+                    router.goToItemsScreen(category)
                 }
             }
         }
@@ -83,13 +78,16 @@ Rectangle {
         clip: true
         id: popup
         width: 400
-        height: 300
+        height: 320
+
         parent: Overlay.overlay
         x: Math.round((parent.width - width) / 2)
         y: Math.round((parent.height - height) / 2)
         modal: true
         focus: true
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        contentItem: CreateCategoryPopup {}
+        contentItem: CreateCategoryPopup {
+            id: popupChild
+        }
     }
 }

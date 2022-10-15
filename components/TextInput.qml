@@ -9,9 +9,10 @@ Rectangle {
     property string icon: ''
     property string label: ''
     property string text: textField.text
+    property alias validator: textField.validator
 
     width: parent.width
-    height: 50
+    height: 32
     Text {
         opacity: 0.8
         visible: label !== ''
@@ -47,16 +48,16 @@ Rectangle {
                 name: icon
             }
             TextField {
-
+                id: textField
                 anchors {
                     left: iconLeft.right
                     right: root.right
                 }
                 selectByMouse: true
-                id: textField
                 color: Theme.text.primary
                 placeholderTextColor: Theme.text.placeHolder
                 placeholderText: qsTr(placeholder)
+
                 background: Rectangle {
                     implicitWidth: parent.width
                     color: 'transparent'

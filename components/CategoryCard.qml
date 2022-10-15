@@ -26,7 +26,9 @@ Rectangle {
             height: parent.height
             width: parent.height
             color: Theme.bgcolor.main
+            clip: true
             Image {
+
                 // anchors.fill: parent
                 source: item.image === "data:image/jpg;base64," ? "qrc:/cashier/images/placeholderImage.png" : item.image
                 sourceSize.height: parent.height

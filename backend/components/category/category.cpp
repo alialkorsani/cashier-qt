@@ -6,7 +6,7 @@ Category::Category(QObject *parent)
 QSqlQuery query;
 //query.prepare("SELECT * FROM categories");
 
-if(query.exec("SELECT * FROM cateogries")){
+if(query.exec("SELECT * FROM categories")){
 
     while(query.next()){
 
@@ -44,7 +44,6 @@ void Category::setList(QVariantList category)
 
 void Category::addCategory(QVariantMap category)
 {
-   qInfo()<<"slot addCategory called"<< category.value("image");
 
    QUrl url(category.value("image").toString());
    QImage image(url.toLocalFile());
@@ -54,7 +53,7 @@ void Category::addCategory(QVariantMap category)
    buffer.open(QIODevice::WriteOnly);
    small.save(&buffer, "png");
    QSqlQuery query ;
-   query.prepare("INSERT INTO cateogries (name,categoryColor,image) VALUES (:name,:categoryColor,:image)");
+   query.prepare("INSERT INTO categories (name,categoryColor,image) VALUES (:name,:categoryColor,:image)");
    query.bindValue(":name", category.value("name"));
     query.bindValue(":categoryColor", category.value("categoryColor"));
      query.bindValue(":image", imageData);

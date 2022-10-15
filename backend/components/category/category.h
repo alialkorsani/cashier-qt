@@ -35,7 +35,7 @@ public slots:
 
 private:
     QVariantList m_categories;
-    QSqlDatabase db=QSqlDatabase::database();
+   QSqlDatabase db=QSqlDatabase::database();
 
 
 };
