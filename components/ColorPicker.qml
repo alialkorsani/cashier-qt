@@ -36,7 +36,7 @@ Rectangle {
         anchors.margins: 4
         spacing: 10
         Component.onCompleted: {
-            var colors = ['#000', '#DD5353', '#61481C', '#F47C7C', '#982121', '#982121', '#ff611d', '#e32929', '#ffb80e', '#813531']
+            var colors = ['#000', '#d22b5f', '#0172ff', '#d2690d', '#b1da60', '#d2690d', '#d22b5f', '#b1da60']
             for (var i = 0; i < colors.length; i++) {
                 var component = Qt.createComponent('./ColorButton.qml')
                 var object = component.createObject(colorsContainer)

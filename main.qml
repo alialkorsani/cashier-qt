@@ -7,7 +7,7 @@ import "icons"
 ApplicationWindow {
 
     property int drawerWidth: 65
-    property string activeScreen: '/categories'
+    property string activeScreen: '/home'
 
     property var routes: {
         "/home": {
@@ -26,7 +26,7 @@ ApplicationWindow {
         }
     }
 
-    width: 881
+    width: 1000
     height: 600
     visible: true
     title: qsTr("Hello World")

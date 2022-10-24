@@ -10,10 +10,13 @@ find_package(Qt6 6.2 COMPONENTS Quick Sql REQUIRED)
 
 qt_add_executable(appcashier
      main.cpp
-     backend/components/category/category.h
-     backend/components/category/category.cpp
+     backend/components/categories/categorymodel.h
+     backend/components/categories/categorymodel.cpp
+     backend/components/categories/categorylist.h
+     backend/components/categories/categorylist.cpp
      backend/components/item/item.h
      backend/components/item/item.cpp
+
 )
 
 qt_add_qml_module(appcashier
@@ -34,6 +37,8 @@ qt_add_qml_module(appcashier
            components/Page.qml
            components/Dialog.qml
            components/ItemCard.qml
+
+
 
            #SCREENS.HOME
            screens/home/Stack.qml

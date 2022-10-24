@@ -16,9 +16,10 @@
 #include<QImage>
 class Category : public QObject
 {
-    Q_OBJECT
- //Q_PROPERTY(QVariantList categories READ categories WRITE addCategory NOTIFY categoriesChanged);
-    Q_PROPERTY(QVariantList list READ list WRITE setList NOTIFY listChanged)
+Q_OBJECT
+Q_PROPERTY(QVariantList list READ list WRITE setList NOTIFY categoriesChanged);
+
+
 public:
     explicit Category(QObject *parent = nullptr);
 
@@ -26,16 +27,14 @@ public:
   void setList(QVariantList list);
 signals:
 
-void  listChanged();
+void categoriesChanged();
 void addCategorySuccess(QVariantMap category);
 public slots:
    void addCategory(QVariantMap category);
-
-
-
+void getCategories();
 private:
     QVariantList m_categories;
-   QSqlDatabase db=QSqlDatabase::database();
+    QSqlDatabase db=QSqlDatabase::database();
 
 
 };

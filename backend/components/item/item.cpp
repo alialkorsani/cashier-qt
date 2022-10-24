@@ -10,49 +10,24 @@ QVariantList Item::list()
 {
 
   QVariantList items;
-  if(!m_items.contains(m_category)){
-      qInfo()<<"looking in db:"<<m_category;
-      QSqlQuery query;
-      query.prepare("SELECT * FROM items WHERE category=:category");
-      query.bindValue(":category",m_category.toInt());
-if(query.exec()){
-    while(query.next()){
-         QVariantMap row;
-         row["id"]=query.value( 0 ).toInt();
-          row["category"]=query.value( 1 ).toString();
-         row["name"]=query.value( 2 ).toString();
-          row["itemColor"]=query.value( 3 ).toString();
-          QByteArray outByteArray = query.value( 4 ).toByteArray();
-           row["price"]=query.value( 5 ).toString();
-
-           QPixmap outPixmap = QPixmap();
-           outPixmap.loadFromData( outByteArray );
-            QString image("data:image/jpg;base64,");
-             image.append(QString::fromLatin1(outByteArray.toBase64().data()));
-              row["image"]=image;
-
-
-         items.append(row);
-
-    }
-
-    m_items[m_category]=items;
-}else {
-    qInfo()<<"category error name : " <<query.lastError().text();
-
-}
-
-  }else {
-      items=m_items[m_category].toList();
-  }
-
+  items=m_items[m_category].toList();
 
   return items;
 }
 
+QVariantMap Item::menu()
+{
+
+
+
+
+return m_items;
+}
+
+
 void Item::addItem( QVariantMap item)
 {
- qInfo()<<"items"<<m_category;
+
 
 
     QUrl url(item.value("image").toString());
@@ -100,5 +75,51 @@ void Item::setCategory(QString category)
 
 void Item::setItems( QVariantList items)
 {
+
+}
+
+void Item::setMenu(QVariantMap item)
+{
+
+}
+
+void Item::getMenu(){
+
+
+    QSqlQuery query;
+
+
+if(query.exec("SELECT * FROM items")){
+  while(query.next()){
+       QVariantMap row;
+       row["id"]=query.value( 0 ).toInt();
+      QString category= query.value( 1 ).toString();
+       row["name"]=query.value( 2 ).toString();
+        row["itemColor"]=query.value( 3 ).toString();
+        QByteArray outByteArray = query.value( 4 ).toByteArray();
+         row["price"]=query.value( 5 ).toString();
+
+         QPixmap outPixmap = QPixmap();
+         outPixmap.loadFromData( outByteArray );
+          QString image("data:image/jpg;base64,");
+           image.append(QString::fromLatin1(outByteArray.toBase64().data()));
+            row["image"]=image;
+
+
+ QVariantList items;
+
+ if(m_items.contains(category)){
+    items=m_items[category].toList();
+ }
+  items.append(row);
+   m_items[category]=items;
+
+  }
+emit menuChanged();
+
+}else {
+  qInfo()<<"category error name : " <<query.lastError().text();
+
+}
 
 }

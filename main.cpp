@@ -3,11 +3,22 @@
 #include <QSqlDatabase>
 #include <QDebug>
 #include <QQmlContext>
-#include "backend/components/category/category.h"
+#include <QList>
 #include "backend/components/item/item.h"
+#include "backend/components/categories/categorymodel.h"
+#include "backend/components/categories/categorylist.h"
+
+
+#include <QVariant>
+#include <QList>
+#include <QVariant>
 
 int main(int argc, char *argv[])
 {
+    qmlRegisterType<CategoryModel>("CategoryModel",1,0,"CategoryModel");
+qmlRegisterUncreatableType<CategoryList>("CategoryList",1,0,"CategoryList","CategoryList should not be created in qml");
+
+
     QGuiApplication app(argc, argv);
     QSqlDatabase db =QSqlDatabase::addDatabase("QSQLITE");
     db.setDatabaseName("backend/services/database.db");
@@ -17,10 +28,14 @@ qInfo()<<"connected to database";
     qInfo()<<"connection faild";
 }
     QQmlApplicationEngine engine;
-    Category categories;
+   CategoryList categoryList;
+engine.rootContext()->setContextProperty("categoryList",&categoryList);
+
+//QList<Category *> list= categories.categories() ;
+//list.append(new Category("1","ali","#000","x"));
+
     Item items;
-    engine.rootContext()->setContextProperty("categories",&categories);
-     engine.rootContext()->setContextProperty("items",&items);
+    engine.rootContext()->setContextProperty("items",&items);
 
 
 

@@ -51,7 +51,7 @@ Rectangle {
 
                     text: item.name
                     color: item.itemColor
-                    font.pixelSize: 16
+                    font.pixelSize: 13
                     font.weight: 500
                 }
                 Text {

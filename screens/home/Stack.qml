@@ -3,26 +3,20 @@ import QtQuick.Controls
 import "../../theme"
 import "../../icons"
 
-Item{
+Item {
 
-
-    StackView{
+    StackView {
         anchors.fill: parent
-        id :stack
+        id: stack
         initialItem: homeScreen
-
     }
 
-          Component{
-            id:homeScreen
-            HomeScreen{
-              function navigateToPayment(){
-
-            //  stack.push(createCategoryScreen)
+    Component {
+        id: homeScreen
+        HomeScreen {
+            function navigateToPayment() {
+                //  stack.push(createCategoryScreen)
             }
         }
-}
-
-
-
+    }
 }

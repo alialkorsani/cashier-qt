@@ -6,10 +6,10 @@ import "../theme"
 
 Rectangle {
     id: item
-    required property string id
-    required property string name
-    required property string itemColor
-    required property string image
+    property string id
+    property string name
+    property string itemColor
+    property string image
     function onClicked() {}
 
     height: gridView.cellHeight - 4
@@ -56,7 +56,7 @@ Rectangle {
                     contextMenu.popup()
                 if (mouse.button === Qt.LeftButton) {
                     item.onClicked({
-                                       "id": item.id,
+                                       "id": item._id,
                                        "name": item.name,
                                        "color": item.color
                                    })

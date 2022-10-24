@@ -4,26 +4,25 @@ import QtQuick.Layouts
 import "../../theme"
 import "../../icons"
 import "../../components"
+import CategoryModel
 
 Rectangle {
     id: router
 
     color: Theme.bgcolor.main
     function goToItemsScreen() {}
-    Connections {
-        target: categories
-        function onListChanged() {
-            console.log(categories.list[0].name)
-        }
-        function onAddCategorySuccess(category) {
-            popup.close()
-            gridView.model.append(category)
-        }
-    }
-    Connections {
-        target: items
-    }
 
+    //    Connections {
+    //        target: categories
+    //        function onListChanged() {}
+    //        function onAddCategorySuccess(category) {
+    //            popup.close()
+    //            gridView.model.append(category)
+    //        }
+    //    }
+    //    Connections {
+    //        target: items
+    //    }
     ColumnLayout {
         anchors {
             fill: parent
@@ -50,18 +49,22 @@ Rectangle {
             clip: true
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Component.onCompleted: {
-                var list = categories.list
-                for (var i = 0; i < list.length; i++) {
-                    gridView.model.append(list[i])
-                    // console.log('item : ', list[i].image)
-                }
-            }
+
             id: gridView
             cellWidth: width / 3
             cellHeight: 80
-            model: ListModel {}
-            delegate: CategoryCard {
+            model: CategoryModel {
+                list: categoryList
+            }
+            delegate: Rectangle {
+                id: box
+                height: gridView.cellHeight - 5
+                width: gridView.cellWidth - 5
+                property string description
+                Text {
+                    color: 'red'
+                    text: model.description
+                }
                 function onClicked(category) {
                     items.setCategory(category.id)
                     router.goToItemsScreen(category)

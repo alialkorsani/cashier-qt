@@ -1,33 +1,8 @@
-#include "category.h"
+#include "_category.h"
 
 Category::Category(QObject *parent)
     : QObject{parent}
 {
-QSqlQuery query;
-
-if(query.exec("SELECT * FROM categories")){
-
-    while(query.next()){
-
-         QVariantMap row;
-         row["id"]=query.value( 0 ).toInt();
-         row["name"]=query.value( 1 ).toString();
-          row["itemColor"]=query.value( 2 ).toString();
-          QByteArray outByteArray = query.value( 3 ).toByteArray();
-           QPixmap outPixmap = QPixmap();
-           outPixmap.loadFromData( outByteArray );
-            QString image("data:image/jpg;base64,");
-             image.append(QString::fromLatin1(outByteArray.toBase64().data()));
-              row["image"]=image;
-
-
-         m_categories.append(row);
-
-    }
-    qInfo()<<"finished";
-}else {
-    qInfo()<<"query error"<<query.lastError().text();
-}
 
 }
 
@@ -74,7 +49,36 @@ void Category::addCategory(QVariantMap category)
 }
 
 
+void Category::getCategories(){
 
+    QSqlQuery query;
+
+    if(query.exec("SELECT * FROM categories")){
+
+        while(query.next()){
+
+             QVariantMap row;
+             row["id"]=query.value( 0 ).toInt();
+             row["name"]=query.value( 1 ).toString();
+              row["itemColor"]=query.value( 2 ).toString();
+              QByteArray outByteArray = query.value( 3 ).toByteArray();
+               QPixmap outPixmap = QPixmap();
+               outPixmap.loadFromData( outByteArray );
+                QString image("data:image/jpg;base64,");
+                 image.append(QString::fromLatin1(outByteArray.toBase64().data()));
+                  row["image"]=image;
+
+
+             m_categories.append(row);
+
+        }
+        qInfo()<<"finished";
+       // emit categoriesChanged();
+    }else {
+        qInfo()<<"query error"<<query.lastError().text();
+    }
+
+}
 
 
 

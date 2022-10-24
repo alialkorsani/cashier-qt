@@ -15,19 +15,26 @@
 class Item : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(QVariantList list READ list WRITE setItems NOTIFY itemsChanged)
+    Q_PROPERTY(QVariantList list READ list CONSTANT)
+    Q_PROPERTY(QVariantMap menu READ menu WRITE setMenu NOTIFY menuChanged)
+
+
 public:
     explicit Item(QObject *parent = nullptr);
-  QVariantList list();
+   QVariantList list();
+   QVariantMap menu();
 
 signals:
   void itemsChanged();
+  void menuChanged();
   void addItemSuccess(QVariantMap item);
 
 public slots:
   void addItem(QVariantMap item);
-   void setCategory(QString category);
+  void setCategory(QString category);
   void setItems(QVariantList items);
+  void setMenu(QVariantMap item);
+  void getMenu();
 private:
   QVariantMap m_items;
   QString m_category;
