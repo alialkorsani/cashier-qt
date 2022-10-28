@@ -6,7 +6,7 @@ import "../theme"
 
 Rectangle {
     id: item
-    property string id
+    property string _id
     property string name
     property string itemColor
     property string image
@@ -71,7 +71,8 @@ Rectangle {
                 if (!contextMenu.visible)
                     item.color = Theme.bgcolor.paper
             }
-            Menu {
+
+            /*Menu{
                 id: contextMenu
                 onVisibleChanged: function () {
                     if (contextMenu.visible) {
@@ -119,7 +120,7 @@ Rectangle {
                         radius: 5
                     }
                 }
-            }
+            }*/
         }
     }
 }

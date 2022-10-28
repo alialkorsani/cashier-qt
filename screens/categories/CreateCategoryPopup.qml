@@ -7,7 +7,7 @@ import "../../icons"
 import "../../components"
 
 Rectangle {
-
+    function onClose() {}
     color: Theme.bgcolor.paper
     anchors.fill: parent
     radius: 5
@@ -23,7 +23,8 @@ Rectangle {
                 "itemColor": colorPicker.selectedColor,
                 "image": fileDialog.currentFile
             }
-            categories.addCategory(category)
+            categoryList.appendItem(category)
+            onClose()
         }
 
         ColumnLayout {

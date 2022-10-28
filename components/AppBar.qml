@@ -47,11 +47,11 @@ Rectangle {
         }
 
         Text {
-
             font.pixelSize: 22
             text: root.title
             Layout.fillWidth: true
             Layout.preferredWidth: 40
+            horizontalAlignment: Text.AlignLeft
         }
         TextInput {
             Layout.preferredWidth: 250

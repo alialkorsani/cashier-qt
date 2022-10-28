@@ -13,4 +13,8 @@ QtObject {
     property string searchOutline: path + "search-outline.svg"
     property string addImageOutline: path + "add-image-outline.svg"
     property string backOutline: path + "back-outline.svg"
+    property string settings: path + "settings.svg"
+    property string settingsOutline: path + "settings-outline.svg"
+    property string user: path + "user.svg"
+    property string userOutline: path + "user-outline.svg"
 }

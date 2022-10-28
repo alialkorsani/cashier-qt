@@ -4,7 +4,8 @@
 #include <QDebug>
 #include <QQmlContext>
 #include <QList>
-#include "backend/components/item/item.h"
+#include "backend/components/items/itemmodel.h"
+#include "backend/components/items/itemlist.h"
 #include "backend/components/categories/categorymodel.h"
 #include "backend/components/categories/categorylist.h"
 
@@ -16,7 +17,10 @@
 int main(int argc, char *argv[])
 {
     qmlRegisterType<CategoryModel>("CategoryModel",1,0,"CategoryModel");
+    qmlRegisterType<ItemModel>("ItemModel",1,0,"ItemModel");
+
 qmlRegisterUncreatableType<CategoryList>("CategoryList",1,0,"CategoryList","CategoryList should not be created in qml");
+qmlRegisterUncreatableType<ItemList>("ItemList",1,0,"ItemList","ItemList should not be created in qml");
 
 
     QGuiApplication app(argc, argv);
@@ -29,13 +33,15 @@ qInfo()<<"connected to database";
 }
     QQmlApplicationEngine engine;
    CategoryList categoryList;
+   ItemList itemList;
 engine.rootContext()->setContextProperty("categoryList",&categoryList);
+engine.rootContext()->setContextProperty("itemList",&itemList);
 
 //QList<Category *> list= categories.categories() ;
 //list.append(new Category("1","ali","#000","x"));
 
-    Item items;
-    engine.rootContext()->setContextProperty("items",&items);
+
+
 
 
 

@@ -7,11 +7,11 @@ import "../theme"
 
 Rectangle {
     id: item
-    required property string id
-    required property string name
-    required property string itemColor
-    required property string image
-    required property string price
+    property string _id
+    property string name
+    property string itemColor
+    property string image
+    property string price
     function onClicked() {}
 
     height: gridView.cellHeight - 4
@@ -48,7 +48,6 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 10
                 Text {
-
                     text: item.name
                     color: item.itemColor
                     font.pixelSize: 13
@@ -80,7 +79,8 @@ Rectangle {
             }
         }
 
-        Menu {
+
+        /*Menu{
             id: contextMenu
             onVisibleChanged: function () {
                 if (contextMenu.visible) {
@@ -128,7 +128,7 @@ Rectangle {
                     radius: 5
                 }
             }
-        }
+        }*/
     }
 
 

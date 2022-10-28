@@ -26,11 +26,14 @@ QVariant CategoryModel::data(const QModelIndex &index, int role) const
 
     const CategoryItem item =mList->items().at(index.row());
     switch (role) {
-    case DoneRole:
-        return QVariant(item.done);
-    case DescriptionRole:
-        return QVariant(item.description);
-
+    case id:
+        return QVariant(item.id);
+    case name:
+        return QVariant(item.name);
+    case itemColor:
+        return QVariant(item.itemColor);
+    case image:
+        return QVariant(item.image);
     }
     return QVariant();
 }
@@ -43,13 +46,18 @@ bool CategoryModel::setData(const QModelIndex &index, const QVariant &value, int
 
      CategoryItem item =mList->items().at(index.row());
     switch (role) {
-    case DoneRole:
-         item.done=value.toBool();
+    case id:
+         item.id=value.toString();
         break;
-    case DescriptionRole:
-        item.description=value.toString();
+    case name:
+        item.name=value.toString();
         break;
-
+    case itemColor:
+        item.itemColor=value.toString();
+        break;
+    case image:
+        item.image=value.toString();
+        break;
     }
     if (mList->setItemAt(index.row(),item)) {
         // FIXME: Implement me!
@@ -70,8 +78,10 @@ Qt::ItemFlags CategoryModel::flags(const QModelIndex &index) const
 QHash<int, QByteArray> CategoryModel::roleNames() const
 {
 QHash<int,QByteArray> names;
-names[DoneRole]="done";
-names[DescriptionRole]="description";
+names[id]="id";
+names[name]="name";
+names[itemColor]="itemColor";
+names[image]="image";
 return names;
 
 }

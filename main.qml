@@ -123,7 +123,7 @@ ApplicationWindow {
                     height: drawer.buttonHeight
                     width: root.drawerWidth
                     Icon {
-                        name: IconVault.homeOutline
+                        name: IconVault.settingsOutline
                         size: drawer.buttonHeight / 2
                         anchors.centerIn: parent
                     }
@@ -134,7 +134,7 @@ ApplicationWindow {
                     height: drawer.buttonHeight
                     width: root.drawerWidth
                     Icon {
-                        name: IconVault.homeOutline
+                        name: IconVault.userOutline
                         size: drawer.buttonHeight / 2
                         anchors.centerIn: parent
                     }

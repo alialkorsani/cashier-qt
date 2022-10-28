@@ -56,17 +56,13 @@ Rectangle {
             model: CategoryModel {
                 list: categoryList
             }
-            delegate: Rectangle {
-                id: box
-                height: gridView.cellHeight - 5
-                width: gridView.cellWidth - 5
-                property string description
-                Text {
-                    color: 'red'
-                    text: model.description
-                }
+            delegate: CategoryCard {
+                _id: model.id
+                name: model.name
+                itemColor: model.itemColor
+                image: model.image
                 function onClicked(category) {
-                    items.setCategory(category.id)
+                    itemList.categoryId = category.id
                     router.goToItemsScreen(category)
                 }
             }
@@ -90,7 +86,11 @@ Rectangle {
         focus: true
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
         contentItem: CreateCategoryPopup {
+
             id: popupChild
+            function onClose() {
+                popup.close()
+            }
         }
     }
 }

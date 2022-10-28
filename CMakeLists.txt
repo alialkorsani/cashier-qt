@@ -14,8 +14,11 @@ qt_add_executable(appcashier
      backend/components/categories/categorymodel.cpp
      backend/components/categories/categorylist.h
      backend/components/categories/categorylist.cpp
-     backend/components/item/item.h
-     backend/components/item/item.cpp
+
+     backend/components/items/itemmodel.h
+     backend/components/items/itemmodel.cpp
+     backend/components/items/itemlist.h
+     backend/components/items/itemlist.cpp
 
 )
 
@@ -43,6 +46,7 @@ qt_add_qml_module(appcashier
            #SCREENS.HOME
            screens/home/Stack.qml
            screens/home/HomeScreen.qml
+           screens/home/CurrentOrder.qml
 
            #SCREENS.CATEGORIES
             screens/categories/Stack.qml
@@ -72,7 +76,12 @@ qt_add_qml_module(appcashier
            icons/svg/category-outline.svg
            icons/svg/search-outline.svg
            icons/svg/add-image-outline.svg
-            icons/svg/back-outline.svg
+           icons/svg/back-outline.svg
+           icons/svg/settings.svg
+           icons/svg/settings-outline.svg
+           icons/svg/user.svg
+           icons/svg/user-outline.svg
+
 )
 
 set_target_properties(appcashier PROPERTIES

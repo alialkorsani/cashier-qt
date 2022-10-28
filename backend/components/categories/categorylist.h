@@ -5,10 +5,16 @@
 #include <QVector>
 #include <QSqlQuery>
 #include <QSqlError>
+#include <QPixmap>
+#include <QByteArray>
+#include <QUrl>
+#include <QBuffer>
 struct CategoryItem
 {
-   bool done;
-   QString description;
+   QString id;
+   QString name;
+    QString itemColor;
+    QString image;
 
 };
 class CategoryList : public QObject
@@ -25,8 +31,9 @@ signals:
 
     void preItemRemoved(int index);
     void postItemRemoved();
+
 public slots:
-    void appendItem();
+    void appendItem(QVariantMap item);
     void removeCompletedItem();
 private:
 

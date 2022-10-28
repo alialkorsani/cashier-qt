@@ -1,6 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.5
 import QtQuick.Layouts
+import ItemModel
+import CategoryModel
+
 import "../../theme"
 import "../../icons"
 import "../../components"
@@ -14,18 +17,12 @@ Rectangle {
                                 "name": "pizza"
                             })
 
-    Connections {
-        target: items
-        function onAddItemSuccess(item) {
-            popup.close()
-            gridView.model.append(item)
-        }
-    }
     color: Theme.bgcolor.main
     function goToItemsScreen() {}
     function onBackButtonPressed() {
         router.goBack()
     }
+
     ColumnLayout {
         anchors {
             fill: parent
@@ -56,19 +53,20 @@ Rectangle {
             clip: true
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Component.onCompleted: {
-                items.setCategory(category.id)
-                var list = items.list
-                for (var i = 0; i < list.length; i++) {
-                    gridView.model.append(list[i])
-                    console.log('item : ', list[i].name)
-                }
-            }
+
             id: gridView
             cellWidth: width / 3
             cellHeight: 80
-            model: ListModel {}
-            delegate: ItemCard {}
+            model: ItemModel {
+                list: itemList
+            }
+            delegate: ItemCard {
+                _id: model.id
+                name: model.name
+                price: model.price
+                itemColor: model.itemColor
+                image: model.image
+            }
         }
     }
 
@@ -88,6 +86,10 @@ Rectangle {
         modal: true
         focus: true
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        contentItem: CreateItemPopup {}
+        contentItem: CreateItemPopup {
+            function onClose() {
+                popup.close()
+            }
+        }
     }
 }

@@ -14,8 +14,10 @@ public:
 
 
 enum{
-    DoneRole=Qt::UserRole,
-    DescriptionRole
+    id,
+    name,
+    itemColor,
+    image
 };
     // Basic functionality:
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
