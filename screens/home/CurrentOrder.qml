@@ -96,18 +96,9 @@ Rectangle {
             clip: true
             Layout.fillHeight: true
             Layout.fillWidth: true
-            model: 100
+            model: 3
             spacing: 10
-            delegate: Rectangle {
-                height: 100
-                width: orderslist.width
-
-                color: Theme.bgcolor.main
-                Text {
-                    anchors.centerIn: parent
-                    text: qsTr("text")
-                }
-            }
+            delegate: OrderCard {}
         }
 
         Rectangle {

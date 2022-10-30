@@ -36,11 +36,12 @@ qt_add_qml_module(appcashier
            components/ColorPicker.qml
            components/ColorButton.qml
            components/CategoryCard.qml
+           components/OrderCard.qml
            components/AppBar.qml
            components/Page.qml
            components/Dialog.qml
            components/ItemCard.qml
-
+           components/NumberButton.qml
 
 
            #SCREENS.HOME
@@ -81,6 +82,7 @@ qt_add_qml_module(appcashier
            icons/svg/settings-outline.svg
            icons/svg/user.svg
            icons/svg/user-outline.svg
+           icons/svg/edit.svg
 
 )
 
