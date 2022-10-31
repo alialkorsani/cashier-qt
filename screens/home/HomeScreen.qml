@@ -106,6 +106,20 @@ Rectangle {
                         price: model.price
                         itemColor: model.itemColor
                         image: model.image
+                        function onClicked() {
+                            var order = {
+                                "id": model.id,
+                                "name": model.name,
+                                "itemId": model.id,
+                                "categoryName": "",
+                                "categoryId": "",
+                                "count": 1,
+                                "notes": [],
+                                "price": model.price,
+                                "discount": 0
+                            }
+                            currentOrderList.appendItem(order)
+                        }
                     }
                 }
             }

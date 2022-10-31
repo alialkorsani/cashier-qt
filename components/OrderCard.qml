@@ -9,6 +9,9 @@ Rectangle {
     width: parent.width
     property string image: "data:image/jpg;base64,"
     property string name
+    property string price
+    property string count
+
     ColumnLayout {
         width: parent.width
         RowLayout {
@@ -28,7 +31,7 @@ Rectangle {
                 Text {
                     font.pixelSize: 12
                     font.bold: Font.Bold
-                    text: qsTr("Orange juice")
+                    text: item.name
                 }
                 Text {
                     font.pixelSize: 11
@@ -38,7 +41,7 @@ Rectangle {
                 Text {
                     font.bold: Font.Bold
                     font.pixelSize: 10
-                    text: "8.99"
+                    text: item.price
                 }
                 Rectangle {
                     Layout.preferredHeight: 30
@@ -46,7 +49,9 @@ Rectangle {
                     RowLayout {
                         anchors.centerIn: parent
                         width: parent.width
-                        NumberButton {}
+                        NumberButton {
+                            value: item.count
+                        }
                         Rectangle {
                             Layout.fillWidth: true
                         }

@@ -8,6 +8,9 @@
 #include "backend/components/items/itemlist.h"
 #include "backend/components/categories/categorymodel.h"
 #include "backend/components/categories/categorylist.h"
+#include "backend/components/orders/ordermodel.h"
+#include "backend/components/orders/currentordermodel.h"
+#include "backend/components/orders/currentorderlist.h"
 
 
 #include <QVariant>
@@ -18,9 +21,12 @@ int main(int argc, char *argv[])
 {
     qmlRegisterType<CategoryModel>("CategoryModel",1,0,"CategoryModel");
     qmlRegisterType<ItemModel>("ItemModel",1,0,"ItemModel");
+    qmlRegisterType<OrderModel>("OrderModel",1,0,"OrderModel");
+    qmlRegisterType<CurrentOrderModel>("CurrentOrderModel",1,0,"CurrentOrderModel");
 
-qmlRegisterUncreatableType<CategoryList>("CategoryList",1,0,"CategoryList","CategoryList should not be created in qml");
-qmlRegisterUncreatableType<ItemList>("ItemList",1,0,"ItemList","ItemList should not be created in qml");
+    qmlRegisterUncreatableType<CategoryList>("CategoryList",1,0,"CategoryList","CategoryList should not be created in qml");
+    qmlRegisterUncreatableType<ItemList>("ItemList",1,0,"ItemList","ItemList should not be created in qml");
+    qmlRegisterUncreatableType<CurrentOrderList>("CurrentOrderList",1,0,"CurrentOrderList","CurrentOrderList should not be created in qml");
 
 
     QGuiApplication app(argc, argv);
@@ -34,8 +40,10 @@ qInfo()<<"connected to database";
     QQmlApplicationEngine engine;
    CategoryList categoryList;
    ItemList itemList;
+   CurrentOrderList currentOrderList;
 engine.rootContext()->setContextProperty("categoryList",&categoryList);
 engine.rootContext()->setContextProperty("itemList",&itemList);
+engine.rootContext()->setContextProperty("currentOrderList",&currentOrderList);
 
 //QList<Category *> list= categories.categories() ;
 //list.append(new Category("1","ali","#000","x"));

@@ -20,6 +20,12 @@ qt_add_executable(appcashier
      backend/components/items/itemlist.h
      backend/components/items/itemlist.cpp
 
+     backend/components/orders/ordermodel.h
+     backend/components/orders/ordermodel.cpp
+     backend/components/orders/currentordermodel.h
+     backend/components/orders/currentordermodel.cpp
+     backend/components/orders/currentorderlist.h
+     backend/components/orders/currentorderlist.cpp
 )
 
 qt_add_qml_module(appcashier
@@ -53,9 +59,15 @@ qt_add_qml_module(appcashier
             screens/categories/Stack.qml
            screens/categories/CategoriesScreen.qml
            screens/categories/CreateCategoryPopup.qml
+
            #SCREENS.ITEMS
            screens/items/ItemsScreen.qml
            screens/items/CreateItemPopup.qml
+
+           #ORDERS.HOME
+           screens/orders/Stack.qml
+           screens/orders/OrdersScreen.qml
+
 
            #OTHERS
            theme/theme.qml

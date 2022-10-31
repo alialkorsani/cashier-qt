@@ -23,6 +23,13 @@ ApplicationWindow {
             "icon": IconVault.categoryOutline,
             "iconActive": IconVault.category,
             "route": 'qrc:/cashier/screens/categories/Stack.qml'
+        },
+        "/orders": {
+            "id": '/orders',
+            "title": "Orders",
+            "icon": IconVault.categoryOutline,
+            "iconActive": IconVault.category,
+            "route": 'qrc:/cashier/screens/orders/Stack.qml'
         }
     }
 

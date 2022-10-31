@@ -9,14 +9,6 @@ ItemList::ItemList(QObject *parent)
 QVector<Item> ItemList::items() const
 {
 
-//    QVector<Item> items ;
-//    for(int i=0;i<mItems.size();i++){
-//        if( m_categoryId== mItems.at(i).category){
-//            items.append(mItems.at(i));
-
-//        }
-//    }
-
     return mItems;
 }
 

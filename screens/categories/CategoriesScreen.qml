@@ -8,7 +8,6 @@ import CategoryModel
 
 Rectangle {
     id: router
-
     color: Theme.bgcolor.main
     function goToItemsScreen() {}
 

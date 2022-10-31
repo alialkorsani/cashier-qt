@@ -2,6 +2,7 @@ import QtQuick 2.15
 import QtQuick.Layouts
 import "../../theme"
 import "../../components"
+import CurrentOrderModel
 
 Rectangle {
     anchors.fill: parent
@@ -96,9 +97,15 @@ Rectangle {
             clip: true
             Layout.fillHeight: true
             Layout.fillWidth: true
-            model: 3
+            model: CurrentOrderModel {
+                list: currentOrderList
+            }
             spacing: 10
-            delegate: OrderCard {}
+            delegate: OrderCard {
+                name: model.name
+                price: model.price
+                count: model.count
+            }
         }
 
         Rectangle {

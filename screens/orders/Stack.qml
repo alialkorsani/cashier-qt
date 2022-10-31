@@ -1,0 +1,24 @@
+import QtQuick 2.15
+import QtQuick.Controls
+import "../../theme"
+import "../../icons"
+import "../items"
+
+Item {
+    anchors.fill: parent
+    StackView {
+        anchors.fill: parent
+        id: stack
+        initialItem: ordersScreen
+    }
+    Component {
+        id: ordersScreen
+
+        OrdersScreen {//            function goToItemsScreen(category) {
+            //                stack.push(itemsScreen, {
+            //                               "category": category
+            //                           })
+            //            }
+        }
+    }
+}
