@@ -5,12 +5,6 @@ import "../icons"
 
 Rectangle {
     id: item
-    height: childrenRect.height
-    width: parent.width
-    property string image: "data:image/jpg;base64,"
-    property string name
-    property string price
-    property string count
 
     ColumnLayout {
         width: parent.width
@@ -23,7 +17,7 @@ Rectangle {
                 sourceSize.width: 40
                 smooth: true
                 fillMode: Image.PreserveAspectCrop
-                source: item.image === "data:image/jpg;base64," ? "qrc:/cashier/images/placeholderImage.png" : item.image
+                source: model.image === "data:image/jpg;base64," ? "qrc:/cashier/images/placeholderImage.png" : model.image
             }
             ColumnLayout {
 
@@ -31,7 +25,7 @@ Rectangle {
                 Text {
                     font.pixelSize: 12
                     font.bold: Font.Bold
-                    text: item.name
+                    text: model.name
                 }
                 Text {
                     font.pixelSize: 11
@@ -41,7 +35,7 @@ Rectangle {
                 Text {
                     font.bold: Font.Bold
                     font.pixelSize: 10
-                    text: item.price
+                    text: model.price
                 }
                 Rectangle {
                     Layout.preferredHeight: 30
@@ -50,7 +44,17 @@ Rectangle {
                         anchors.centerIn: parent
                         width: parent.width
                         NumberButton {
-                            value: item.count
+                            value: model.count
+                            function onIncrease() {
+                                model.count++
+                                console.log(model.count)
+                            }
+                            function onDescrease() {
+                                if (model.count > 1) {
+                                    model.count--
+                                    console.log(model.count)
+                                }
+                            }
                         }
                         Rectangle {
                             Layout.fillWidth: true

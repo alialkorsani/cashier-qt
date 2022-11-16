@@ -8,7 +8,14 @@ Rectangle {
     anchors.fill: parent
     anchors.margins: 10
     property string type: "Dine in"
-
+    property real totalPrice: 0.0
+    Connections {
+        target: currentOrderList
+        function onTotalPriceChanged() {
+            console.log(currentOrderList.totalPrice)
+            totalPrice = currentOrderList.totalPrice
+        }
+    }
     ColumnLayout {
         width: parent.width
         height: parent.height
@@ -102,9 +109,8 @@ Rectangle {
             }
             spacing: 10
             delegate: OrderCard {
-                name: model.name
-                price: model.price
-                count: model.count
+                height: childrenRect.height
+                width: orderslist.width
             }
         }
 
@@ -119,11 +125,11 @@ Rectangle {
                     Text {
                         Layout.fillWidth: true
                         color: Theme.text.secondary
-                        text: "Items (0)"
+                        text: `Items ( ${orderslist.count} )`
                     }
                     Text {
 
-                        text: qsTr("0")
+                        text: totalPrice
                     }
                 }
                 RowLayout {

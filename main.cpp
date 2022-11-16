@@ -9,8 +9,8 @@
 #include "backend/components/categories/categorymodel.h"
 #include "backend/components/categories/categorylist.h"
 #include "backend/components/orders/ordermodel.h"
-#include "backend/components/orders/currentordermodel.h"
-#include "backend/components/orders/currentorderlist.h"
+#include "backend/components/currentorder/currentordermodel.h"
+#include "backend/components/currentorder/currentorderlist.h"
 
 
 #include <QVariant>

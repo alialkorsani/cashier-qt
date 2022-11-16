@@ -22,10 +22,11 @@ qt_add_executable(appcashier
 
      backend/components/orders/ordermodel.h
      backend/components/orders/ordermodel.cpp
-     backend/components/orders/currentordermodel.h
-     backend/components/orders/currentordermodel.cpp
-     backend/components/orders/currentorderlist.h
-     backend/components/orders/currentorderlist.cpp
+
+     backend/components/currentorder/currentordermodel.h
+     backend/components/currentorder/currentordermodel.cpp
+     backend/components/currentorder/currentorderlist.h
+     backend/components/currentorder/currentorderlist.cpp
 )
 
 qt_add_qml_module(appcashier

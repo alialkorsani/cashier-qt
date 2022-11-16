@@ -19,10 +19,14 @@ struct OrderItem
 class CurrentOrderList : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(float totalPrice READ totalPrice WRITE setTotalPrice NOTIFY totalPriceChanged)
 public:
     explicit CurrentOrderList(QObject *parent = nullptr);
       QVector<OrderItem> items() const;
-      bool setItemAt(int index, const OrderItem &item);
+
+
+      float totalPrice() const;
+      void setTotalPrice(float newTotalPrice);
 
 signals:
     void preCategoryChanged();
@@ -33,12 +37,17 @@ signals:
 
     void preItemRemoved(int index);
     void postItemRemoved();
+    void totalPriceChanged();
+
 public slots:
     void appendItem(QVariantMap item);
-   void removeCompletedItem();
+    void removeCompletedItem();
+     bool setItemAt(int index, const OrderItem &item);
+
 private:
 QVector<OrderItem> mItems;
 
+float m_totalPrice;
 };
 
 #endif // CURRENTORDERLIST_H

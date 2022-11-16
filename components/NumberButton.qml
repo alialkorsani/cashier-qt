@@ -4,7 +4,8 @@ import "../theme"
 
 Rectangle {
     height: childrenRect.height
-
+    function onIncrease() {}
+    function onDescrease() {}
     property int value: 0
     RowLayout {
 
@@ -18,6 +19,10 @@ Rectangle {
                 anchors.centerIn: parent
                 text: "-"
                 font.pixelSize: 11
+            }
+            MouseArea {
+                anchors.fill: parent
+                onPressed: onDescrease()
             }
         }
         Text {
@@ -34,6 +39,10 @@ Rectangle {
                 color: Theme.text.secondary
                 anchors.centerIn: parent
                 text: "+"
+            }
+            MouseArea {
+                anchors.fill: parent
+                onPressed: onIncrease()
             }
         }
     }

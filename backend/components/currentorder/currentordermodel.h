@@ -8,6 +8,7 @@ class CurrentOrderModel : public QAbstractListModel
 {
     Q_OBJECT
     Q_PROPERTY(CurrentOrderList *list READ list WRITE setList CONSTANT)
+
 public:
     explicit CurrentOrderModel(QObject *parent = nullptr);
     enum {
