@@ -68,7 +68,7 @@ emit preItemAppended();
          item["categoryName"].toString(),
          item["categoryId"].toString(),
          item["count"].toInt(),
-         item["notes"].toStringList(),
+         item["notes"].toString(),
          item["price"].toInt(),
          item["discount"].toInt(),
         };
@@ -77,9 +77,49 @@ emit preItemAppended();
         emit postItemAppended();
 }
 
+void CurrentOrderList::submitOrder()
+{
+
+
+    QSqlQuery query ;
+    query.prepare("INSERT INTO orders (name,itemId,categoryName,categoryId,count,notes,price,discount) VALUES (:name,:itemId,:categoryName,:categoryId,:count,:notes,:price,:discount)");
+
+
+
+
+    for(int i=0;i<mItems.size();i++){
+        OrderItem item=mItems.at(i);
+        query.bindValue(":name", item.name);
+        query.bindValue(":itemId", item.itemId);
+         query.bindValue(":categoryName", item.categoryName);
+          query.bindValue(":categoryId", item.categoryId);
+           query.bindValue(":count", item.count);
+            query.bindValue(":notes", item.notes);
+             query.bindValue(":price", item.price);
+              query.bindValue(":discount", item.discount);
+              if(!query.exec()){
+                        qDebug() << query.lastError().text();
+                    }
+
+    }
+
+
+
+}
+
 void CurrentOrderList::removeCompletedItem()
 {
 
+}
+
+void CurrentOrderList::removeItemAt(int index)
+{
+       const OrderItem &Item=mItems.at(index);
+        emit preItemRemoved(index);
+        setTotalPrice(m_totalPrice-(Item.price*Item.count));
+        mItems.removeAt(index);
+
+        emit postItemRemoved();
 }
 
 float CurrentOrderList::totalPrice() const
@@ -93,4 +133,17 @@ void CurrentOrderList::setTotalPrice(float newTotalPrice)
         return;
     m_totalPrice = newTotalPrice;
     emit totalPriceChanged();
+}
+
+const QString &CurrentOrderList::orderType() const
+{
+    return m_orderType;
+}
+
+void CurrentOrderList::setOrderType(const QString &newOrderType)
+{
+    if (m_orderType == newOrderType)
+        return;
+    m_orderType = newOrderType;
+    emit orderTypeChanged();
 }

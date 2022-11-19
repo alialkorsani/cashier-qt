@@ -2,11 +2,11 @@
 #define ORDERMODEL_H
 
 #include <QAbstractListModel>
-
+class OrderList;
 class OrderModel : public QAbstractListModel
 {
     Q_OBJECT
-
+ Q_PROPERTY(OrderList *list READ list WRITE setList CONSTANT)
 public:
     explicit OrderModel(QObject *parent = nullptr);
 
@@ -31,9 +31,15 @@ public:
                  int role = Qt::EditRole) override;
 
     Qt::ItemFlags flags(const QModelIndex& index) const override;
-virtual QHash<int, QByteArray> roleNames() const override;
+
+    virtual QHash<int,QByteArray> roleNames() const override;
+
+    OrderList *list() const ;
+    void setList(OrderList *list);
 
 private:
+
+    OrderList *mList;
 
 
 };

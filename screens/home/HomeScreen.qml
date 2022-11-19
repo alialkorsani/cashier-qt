@@ -9,9 +9,9 @@ import "../../components"
 
 Rectangle {
 
-    property string category: categoryList.at(0).id
+    property string category: categoryList?.at(0)?.id || ""
     onCategoryChanged: {
-        console.log(category)
+
         itemList.categoryId = category
     }
 
@@ -57,20 +57,23 @@ Rectangle {
                     }
                     orientation: ListView.Horizontal
                     delegate: Rectangle {
-                        width: childrenRect.width + 10
+
+                        width: rowChild.width + 10
                         height: 30
                         color: category === model.id ? Theme.primary.light : Theme.secondary.main
                         radius: 20
                         clip: true
 
                         RowLayout {
+                            id: rowChild
 
                             Image {
                                 anchors.leftMargin: 5
                                 Layout.alignment: Qt.AlignVCenter
                                 source: "qrc:/cashier/images/placeholderImage.png"
-                                Layout.preferredHeight: 30
-                                Layout.preferredWidth: 30
+
+                                sourceSize.width: 30
+                                sourceSize.height: 30
                                 fillMode: Image.PreserveAspectCrop
                             }
                             Text {
@@ -83,7 +86,7 @@ Rectangle {
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
-                                console.log("category", model.id)
+
                                 category = model.id
                             }
                         }

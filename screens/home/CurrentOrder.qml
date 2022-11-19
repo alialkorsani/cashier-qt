@@ -7,15 +7,9 @@ import CurrentOrderModel
 Rectangle {
     anchors.fill: parent
     anchors.margins: 10
-    property string type: "Dine in"
-    property real totalPrice: 0.0
-    Connections {
-        target: currentOrderList
-        function onTotalPriceChanged() {
-            console.log(currentOrderList.totalPrice)
-            totalPrice = currentOrderList.totalPrice
-        }
-    }
+    property string type: currentOrderList?.orderType || 0
+    property real totalPrice: currentOrderList?.totalPrice || 0
+
     ColumnLayout {
         width: parent.width
         height: parent.height
@@ -66,13 +60,14 @@ Rectangle {
             }
             orientation: ListView.Horizontal
             delegate: Rectangle {
-                width: childrenRect.width + 10
+                width: rowChild.width + 10
                 height: 30
                 color: type === model.name ? Theme.primary.light : Theme.secondary.main
                 radius: 20
                 clip: true
 
                 RowLayout {
+                    id: rowChild
 
                     Image {
                         anchors.leftMargin: 5
@@ -93,8 +88,7 @@ Rectangle {
                 MouseArea {
                     anchors.fill: parent
                     onClicked: {
-
-                        type = model.name
+                        currentOrderList.orderType = model.name
                     }
                 }
             }
@@ -152,8 +146,12 @@ Rectangle {
                 }
 
                 ButtonFilled {
+
                     Layout.fillWidth: true
                     text: "Order & Print bill"
+                    function onPressed() {
+                        currentOrderList.submitOrder()
+                    }
                 }
             }
         }

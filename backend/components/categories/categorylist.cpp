@@ -3,10 +3,7 @@
 CategoryList::CategoryList(QObject *parent)
     : QObject{parent}
 {
-//    for(int i=0;i<1000000;i++){
-//        mItems.append({true,QStringLiteral("Wash the car")});
-//        mItems.append({false,QStringLiteral("Fix the sink")});
-//    }
+
     QSqlQuery query;
     if(query.exec("SELECT * FROM categories")){
 
@@ -35,7 +32,6 @@ CategoryList::CategoryList(QObject *parent)
 
 QVector<CategoryItem> CategoryList::items() const
 {
- qInfo()<<"render :";
     return mItems;
 }
 

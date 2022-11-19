@@ -4,6 +4,7 @@
 #include <QAbstractListModel>
 
 class CurrentOrderList;
+
 class CurrentOrderModel : public QAbstractListModel
 {
     Q_OBJECT

@@ -20,8 +20,11 @@ qt_add_executable(appcashier
      backend/components/items/itemlist.h
      backend/components/items/itemlist.cpp
 
+     backend/components/orders/orderitem.h
      backend/components/orders/ordermodel.h
      backend/components/orders/ordermodel.cpp
+     backend/components/orders/orderlist.h
+     backend/components/orders/orderlist.cpp
 
      backend/components/currentorder/currentordermodel.h
      backend/components/currentorder/currentordermodel.cpp
@@ -96,6 +99,7 @@ qt_add_qml_module(appcashier
            icons/svg/user.svg
            icons/svg/user-outline.svg
            icons/svg/edit.svg
+           icons/svg/delete.svg
 
 )
 

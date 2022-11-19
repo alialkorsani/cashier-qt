@@ -39,7 +39,9 @@ Rectangle {
             Layout.fillHeight: true
             id: listView
             spacing: 5
-            model: OrderModel {}
+            model: OrderModel {
+                list: orderList
+            }
             delegate: Rectangle {
                 height: 50
                 Text {

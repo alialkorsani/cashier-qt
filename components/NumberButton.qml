@@ -10,8 +10,8 @@ Rectangle {
     RowLayout {
 
         Rectangle {
-            Layout.preferredHeight: 16
-            Layout.preferredWidth: 16
+            Layout.preferredHeight: 20
+            Layout.preferredWidth: 20
             radius: 8
             color: Theme.secondary.main
             Text {
@@ -26,12 +26,14 @@ Rectangle {
             }
         }
         Text {
+            Layout.preferredWidth: 20
             font.pixelSize: 11
             text: value
+            horizontalAlignment: Text.AlignHCenter
         }
         Rectangle {
-            height: 16
-            width: 16
+            height: 20
+            width: 20
             radius: 8
             color: Theme.secondary.main
             Text {

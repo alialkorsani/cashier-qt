@@ -3,23 +3,21 @@
 
 #include <QObject>
 #include <QVector>
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QPixmap>
+#include <QByteArray>
+#include <QUrl>
+#include <QBuffer>
+#include <QVector>
 #include <QVariantMap>
-struct OrderItem
-{
-  QString  id;
-  QString  name;
-  QString itemId;
-  QString  categoryName;
-  QString  categoryId;
-  int  count;
-  QStringList  notes;
-  int  price;
-  int  discount;
-};
+#include "../orders/orderitem.h"
+
 class CurrentOrderList : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(float totalPrice READ totalPrice WRITE setTotalPrice NOTIFY totalPriceChanged)
+    Q_PROPERTY(QString orderType READ orderType WRITE setOrderType NOTIFY orderTypeChanged)
 public:
     explicit CurrentOrderList(QObject *parent = nullptr);
       QVector<OrderItem> items() const;
@@ -27,6 +25,9 @@ public:
 
       float totalPrice() const;
       void setTotalPrice(float newTotalPrice);
+
+      const QString &orderType() const;
+      void setOrderType(const QString &newOrderType);
 
 signals:
     void preCategoryChanged();
@@ -38,16 +39,20 @@ signals:
     void preItemRemoved(int index);
     void postItemRemoved();
     void totalPriceChanged();
+    void orderTypeChanged();
 
 public slots:
     void appendItem(QVariantMap item);
+    void submitOrder();
     void removeCompletedItem();
-     bool setItemAt(int index, const OrderItem &item);
+    void removeItemAt(int index);
+    bool setItemAt(int index, const OrderItem &item);
 
 private:
 QVector<OrderItem> mItems;
 
-float m_totalPrice;
+float m_totalPrice=0.0;
+QString m_orderType="Dine in";
 };
 
 #endif // CURRENTORDERLIST_H

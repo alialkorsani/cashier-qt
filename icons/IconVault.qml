@@ -18,4 +18,5 @@ QtObject {
     property string user: path + "user.svg"
     property string userOutline: path + "user-outline.svg"
     property string edit: path + "edit.svg"
+    property string trash: path + "delete.svg"
 }
