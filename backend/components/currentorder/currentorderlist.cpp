@@ -80,28 +80,39 @@ emit preItemAppended();
 void CurrentOrderList::submitOrder()
 {
 
+ QSqlQuery orderQuery ;
 
-    QSqlQuery query ;
-    query.prepare("INSERT INTO orders (name,itemId,categoryName,categoryId,count,notes,price,discount) VALUES (:name,:itemId,:categoryName,:categoryId,:count,:notes,:price,:discount)");
+  orderQuery.prepare("INSERT INTO orders (totalPrice,date,orderNumber) VALUES (:totalPrice,:date,:orderNumber)");
+  orderQuery.bindValue(":totalPrice", m_totalPrice);
+  orderQuery.bindValue(":date", '2022');
+  orderQuery.bindValue(":orderNumber", '2');
+  if(!orderQuery.exec()){
+            qDebug() << orderQuery.lastError().text();
+            return;
+        }
 
+int orderId= orderQuery.lastInsertId().toInt();
+ QSqlQuery query ;
 
+    query.prepare("INSERT INTO order_items (name,itemId,categoryName,categoryId,count,notes,price,discount) VALUES (:name,:itemId,:categoryName,:categoryId,:count,:notes,:price,:discount)");
 
 
     for(int i=0;i<mItems.size();i++){
         OrderItem item=mItems.at(i);
         query.bindValue(":name", item.name);
         query.bindValue(":itemId", item.itemId);
-         query.bindValue(":categoryName", item.categoryName);
-          query.bindValue(":categoryId", item.categoryId);
-           query.bindValue(":count", item.count);
-            query.bindValue(":notes", item.notes);
-             query.bindValue(":price", item.price);
-              query.bindValue(":discount", item.discount);
+        query.bindValue(":categoryName", item.categoryName);
+        query.bindValue(":categoryId", item.categoryId);
+        query.bindValue(":count", item.count);
+        query.bindValue(":notes", item.notes);
+        query.bindValue(":price", item.price);
+        query.bindValue(":discount", item.discount);
+        query.bindValue(":orderId", orderId);
               if(!query.exec()){
                         qDebug() << query.lastError().text();
                     }
 
-    }
+             }
 
 
 

@@ -89,6 +89,8 @@ qt_add_qml_module(appcashier
            #icons
            icons/svg/home.svg
            icons/svg/home-outline.svg
+           icons/svg/orders.svg
+           icons/svg/orders-outline.svg
            icons/svg/category.svg
            icons/svg/category-outline.svg
            icons/svg/search-outline.svg

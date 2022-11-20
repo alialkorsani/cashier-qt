@@ -27,8 +27,8 @@ ApplicationWindow {
         "/orders": {
             "id": '/orders',
             "title": "Orders",
-            "icon": IconVault.categoryOutline,
-            "iconActive": IconVault.category,
+            "icon": IconVault.ordersOutline,
+            "iconActive": IconVault.orders,
             "route": 'qrc:/cashier/screens/orders/Stack.qml'
         }
     }
@@ -99,6 +99,7 @@ ApplicationWindow {
                         size: drawer.buttonHeight / 2
                         anchors.centerIn: parent
                     }
+
                     Rectangle {
                         id: indicator
                         height: drawer.buttonHeight / 2

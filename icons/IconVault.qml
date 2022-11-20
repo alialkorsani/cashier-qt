@@ -8,6 +8,8 @@ QtObject {
 
     property string home: path + "home.svg"
     property string homeOutline: path + "home-outline.svg"
+    property string orders: path + "orders.svg"
+    property string ordersOutline: path + "orders-outline.svg"
     property string category: path + "category.svg"
     property string categoryOutline: path + "category-outline.svg"
     property string searchOutline: path + "search-outline.svg"

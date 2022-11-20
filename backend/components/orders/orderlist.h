@@ -9,16 +9,25 @@
 #include <QByteArray>
 #include <QUrl>
 #include <QBuffer>
-#include "orderitem.h"
 
+
+struct Order
+{
+   QString id;
+   float totalPrice;
+  QString date;
+  int orderNumber;
+ float  discount;
+
+};
 class OrderList : public QObject
 {
     Q_OBJECT
 public:
     explicit OrderList(QObject *parent = nullptr);
 
-    QVector<OrderItem> items() const;
-      bool setItemAt(int index,OrderItem &item);
+    QVector<Order> items() const;
+      bool setItemAt(int index,Order &item);
 signals:
       void preItemAppended();
       void postItemAppended();
@@ -26,11 +35,11 @@ signals:
       void preItemRemoved(int index);
       void postItemRemoved();
 public slots:
-    void appendItem(OrderItem item);
+    void appendItem(Order item);
     void removeCompletedItem();
 private:
 
-    QVector<OrderItem> mItems;
+    QVector<Order> mItems;
 
 };
 

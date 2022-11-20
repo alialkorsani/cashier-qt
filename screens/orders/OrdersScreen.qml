@@ -33,20 +33,72 @@ Rectangle {
             //                text: "Add Category"
             //            }
         }
+        Rectangle {
+            height: 40
+            Layout.fillWidth: true
+            color: '#EEEEEE'
+            radius: 3
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.margins: 10
+                Text {
+                    Layout.preferredWidth: 100
+                    text: "Invoice Id"
+                }
+                Rectangle {
+                    Layout.preferredWidth: 1
+                    color: "#BDBDBD"
+                    height: 20
+                }
+                Text {
+                    Layout.preferredWidth: 300
+                    text: "Order Number"
+                }
+                Rectangle {
+                    Layout.preferredWidth: 1
+                    color: "#BDBDBD"
+                    height: 20
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: "Total Price"
+                }
+            }
+        }
         ListView {
             clip: true
             Layout.fillWidth: true
             Layout.fillHeight: true
             id: listView
             spacing: 5
+
             model: OrderModel {
                 list: orderList
             }
             delegate: Rectangle {
-                height: 50
-                Text {
-                    id: name
-                    text: qsTr("text")
+                height: 40
+                Layout.fillWidth: true
+                color: '#fff'
+                radius: 3
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.margins: 10
+                    Text {
+                        Layout.preferredWidth: 100
+                        text: model.id
+                    }
+
+                    Text {
+                        Layout.preferredWidth: 300
+                        text: model.orderNumber
+                    }
+
+                    Text {
+                        Layout.fillWidth: true
+                        text: model.totalPrice
+                    }
                 }
             }
         }

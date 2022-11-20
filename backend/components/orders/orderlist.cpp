@@ -9,16 +9,13 @@ OrderList::OrderList(QObject *parent)
 
         while(query.next()){
             QString id= query.value( 0 ).toString();
-            QString name =query.value( 1 ).toString();
-            QString itemId=query.value( 2 ).toString();
-            QString categoryName=query.value( 3 ).toString();
-            QString categoryId=query.value( 4 ).toString();
-            int count=query.value( 5 ).toInt();
-            QString notes=query.value( 6 ).toString();
-            int price=query.value( 7 ).toInt();
-            int discount=query.value( 8 ).toInt();
+            float totalPrice =query.value( 1 ).toFloat();
+            QString date=query.value( 2 ).toString();
+            int orderNumber=query.value( 3 ).toInt();
+            float discount=query.value( 4 ).toFloat();
+qInfo()<<"totalPrice:"<<totalPrice;
 
-            mItems.append({id,name,itemId,categoryName,categoryId,count,notes,price,discount});
+            mItems.append({id,totalPrice,date,orderNumber,discount});
 
         }
         qInfo()<<"finished :" <<mItems.length();
@@ -29,12 +26,12 @@ OrderList::OrderList(QObject *parent)
 
 }
 
-QVector<OrderItem> OrderList::items() const
+QVector<Order> OrderList::items() const
 {
     return mItems;
 }
 
-bool OrderList::setItemAt(int index, OrderItem &item)
+bool OrderList::setItemAt(int index, Order &item)
 {
 if(index==0||index>=mItems.size()){
 
@@ -43,17 +40,12 @@ if(index==0||index>=mItems.size()){
 
 
 
-const OrderItem &oldItem=mItems.at(index);
+const Order &oldItem=mItems.at(index);
 if(oldItem.id==item.id
-      &&  oldItem.name==item.name
-        &&  oldItem.itemId==item.itemId
-         &&  oldItem.categoryName==item.categoryName
-        &&  oldItem.categoryId==item.categoryId
-        &&  oldItem.count==item.count
-        &&  oldItem.notes==item.notes
-        &&  oldItem.price==item.price
+      &&  oldItem.totalPrice==item.totalPrice
+        &&  oldItem.date==item.date
+         &&  oldItem.orderNumber==item.orderNumber
           &&  oldItem.discount==item.discount
-
         ){
 
     return false;
@@ -62,7 +54,7 @@ mItems[index]=item;
 return true;
 }
 
-void OrderList::appendItem(OrderItem item)
+void OrderList::appendItem(Order item)
 {
 qInfo()<<"append called";
 }

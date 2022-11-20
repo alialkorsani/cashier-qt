@@ -12,14 +12,10 @@ public:
 
     enum {
         id,
-        name,
-        itemId,
-        categoryName,
-        categoryId,
-        count,
-        notes,
-        price,
-        discount,
+        totalPrice,
+        date,
+        orderNumber,
+        discount
     };
     // Basic functionality:
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;

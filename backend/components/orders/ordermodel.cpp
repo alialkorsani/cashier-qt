@@ -23,26 +23,18 @@ QVariant OrderModel::data(const QModelIndex &index, int role) const
     if (!index.isValid())
         return QVariant();
 
-    // FIXME: Implement me!
+ const Order item =mList->items().at(index.row());
     switch (role) {
     case id:
-        return QVariant(id);
-    case name:
-        return  QVariant(name);
-    case itemId:
-        return  QVariant(itemId);
-    case categoryName:
-        return  QVariant(categoryName);
-    case categoryId:
-        return  QVariant(categoryId);
-    case count:
-        return  QVariant(count);
-    case notes:
-        return  QVariant(notes);
-    case price:
-        return  QVariant(price);
+        return QVariant(item.id);
+    case totalPrice:
+        return  QVariant(item.totalPrice);
+    case date:
+        return  QVariant(item.date);
+    case orderNumber:
+        return  QVariant(item.orderNumber);
     case discount:
-        return  QVariant(discount);
+        return  QVariant(item.discount);
 
 
     }
@@ -54,28 +46,23 @@ bool OrderModel::setData(const QModelIndex &index, const QVariant &value, int ro
     if(!mList)
         return false;
 
-     OrderItem item =mList->items().at(index.row());
+     Order item =mList->items().at(index.row());
     switch (role) {
     case id:
          item.id=value.toString();
         break;
-
-    case name:
-        item.name=  value.toString();
-    case itemId:
-        item.itemId=  value.toString();
-    case categoryName:
-        item.categoryName=  value.toString();
-    case categoryId:
-        item.categoryId=  value.toString();
-    case count:
-        item.count=  value.toInt();
-    case notes:
-        item.notes=  value.toString();
-    case price:
-         item.price=  value.toInt();
+    case totalPrice:
+        item.totalPrice=value.toFloat();
+         break;
+    case date:
+        item.date=value.toString();
+         break;
+    case orderNumber:
+        item.orderNumber=value.toInt();
+         break;
     case discount:
-        item.discount=  value.toInt();
+        item.discount=value.toFloat();
+         break;
     }
     if (mList->setItemAt(index.row(),item)) {
         // FIXME: Implement me!
@@ -97,15 +84,10 @@ QHash<int, QByteArray> OrderModel::roleNames() const
 {
 QHash<int,QByteArray> names;
 names[id]="id";
-names[name]="id";
-names[itemId]="itemId";
-names[categoryName]="categoryName";
-names[categoryId]="categoryId";
-names[count]="count";
-names[notes]="notes";
-names[price]="price";
+names[totalPrice]="totalPrice";
+names[date]="date";
+names[orderNumber]="orderNumber";
 names[discount]="discount";
-
 return names;
 }
 
