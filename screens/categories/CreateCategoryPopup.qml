@@ -82,7 +82,7 @@ Rectangle {
             }
             ButtonFilled {
                 Layout.alignment: Qt.AlignRight
-                function onClicked() {
+                function onPressed() {
                     root.onSubmit()
                 }
 

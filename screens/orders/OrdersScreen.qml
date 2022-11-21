@@ -52,7 +52,25 @@ Rectangle {
                     height: 20
                 }
                 Text {
-                    Layout.preferredWidth: 300
+                    Layout.preferredWidth: 100
+                    text: "Order Type"
+                }
+                Rectangle {
+                    Layout.preferredWidth: 1
+                    color: "#BDBDBD"
+                    height: 20
+                }
+                Text {
+                    Layout.preferredWidth: 150
+                    text: "Time"
+                }
+                Rectangle {
+                    Layout.preferredWidth: 1
+                    color: "#BDBDBD"
+                    height: 20
+                }
+                Text {
+                    Layout.preferredWidth: 100
                     text: "Order Number"
                 }
                 Rectangle {
@@ -85,13 +103,21 @@ Rectangle {
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: 10
+                    spacing: 10
                     Text {
                         Layout.preferredWidth: 100
                         text: model.id
                     }
-
                     Text {
-                        Layout.preferredWidth: 300
+                        Layout.preferredWidth: 100
+                        text: model.orderType
+                    }
+                    Text {
+                        Layout.preferredWidth: 150
+                        text: model.date
+                    }
+                    Text {
+                        Layout.preferredWidth: 100
                         text: model.orderNumber
                     }
 

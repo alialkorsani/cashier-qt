@@ -3,6 +3,20 @@
 CurrentOrderList::CurrentOrderList(QObject *parent)
     : QObject{parent}
 {
+  QSqlQuery query ;
+
+  if(query.exec("SELECT * FROM orders ORDER BY orderNumber DESC LIMIT 1")){
+      while(query.next()){
+        //QString date =query.value( 2 ).toString();
+        m_orderNumber= query.value( 3 ).toInt()+1;
+
+
+      }
+
+  }else {
+      qInfo()<<"query error"<<query.lastError().text();
+  }
+
 
 }
 
@@ -25,7 +39,6 @@ const OrderItem &oldItem=mItems.at(index);
 if(oldItem.id==item.id
       &&  oldItem.name==item.name
         &&  oldItem.itemId==item.itemId
-         &&  oldItem.categoryName==item.categoryName
          &&  oldItem.categoryId==item.categoryId
          &&  oldItem.count==item.count
          &&  oldItem.notes==item.notes
@@ -55,7 +68,6 @@ void CurrentOrderList::appendItem(QVariantMap item)
 for(int i=0;i< mItems.size();i++){
     if(mItems.at(i).id==item["id"].toString()){
        return;
-
     }
 }
 
@@ -65,7 +77,6 @@ emit preItemAppended();
          item["id"].toString(),
          item["name"].toString(),
          item["itemId"].toString(),
-         item["categoryName"].toString(),
          item["categoryId"].toString(),
          item["count"].toInt(),
          item["notes"].toString(),
@@ -73,7 +84,7 @@ emit preItemAppended();
          item["discount"].toInt(),
         };
         mItems.append(newItem);
-        setTotalPrice(m_totalPrice+item["price"].toInt());
+        setTotalPrice(m_totalPrice + item["price"].toInt());
         emit postItemAppended();
 }
 
@@ -81,11 +92,12 @@ void CurrentOrderList::submitOrder()
 {
 
  QSqlQuery orderQuery ;
-
-  orderQuery.prepare("INSERT INTO orders (totalPrice,date,orderNumber) VALUES (:totalPrice,:date,:orderNumber)");
+QDateTime date = QDateTime::currentDateTime();
+  orderQuery.prepare("INSERT INTO orders (totalPrice,date,orderNumber,orderType) VALUES (:totalPrice,:date,:orderNumber,:orderType)");
   orderQuery.bindValue(":totalPrice", m_totalPrice);
-  orderQuery.bindValue(":date", '2022');
-  orderQuery.bindValue(":orderNumber", '2');
+  orderQuery.bindValue(":date", date.toString("yyyy-MM-dd HH:mm"));
+  orderQuery.bindValue(":orderNumber", m_orderNumber);
+    orderQuery.bindValue(":orderType",m_orderType);
   if(!orderQuery.exec()){
             qDebug() << orderQuery.lastError().text();
             return;
@@ -94,14 +106,13 @@ void CurrentOrderList::submitOrder()
 int orderId= orderQuery.lastInsertId().toInt();
  QSqlQuery query ;
 
-    query.prepare("INSERT INTO order_items (name,itemId,categoryName,categoryId,count,notes,price,discount) VALUES (:name,:itemId,:categoryName,:categoryId,:count,:notes,:price,:discount)");
+    query.prepare("INSERT INTO order_items (name,itemId,categoryId,count,notes,price,discount,orderId) VALUES (:name,:itemId,:categoryId,:count,:notes,:price,:discount,:orderId)");
 
 
     for(int i=0;i<mItems.size();i++){
         OrderItem item=mItems.at(i);
         query.bindValue(":name", item.name);
         query.bindValue(":itemId", item.itemId);
-        query.bindValue(":categoryName", item.categoryName);
         query.bindValue(":categoryId", item.categoryId);
         query.bindValue(":count", item.count);
         query.bindValue(":notes", item.notes);
@@ -114,12 +125,22 @@ int orderId= orderQuery.lastInsertId().toInt();
 
              }
 
+    createNewOrder();
+
+
 
 
 }
 
-void CurrentOrderList::removeCompletedItem()
+void CurrentOrderList::createNewOrder()
 {
+
+
+    for(int i=0;i<mItems.size(); ){
+        removeItemAt(i);
+
+    }
+ setOrderNumber(m_orderNumber+1);
 
 }
 
@@ -157,4 +178,17 @@ void CurrentOrderList::setOrderType(const QString &newOrderType)
         return;
     m_orderType = newOrderType;
     emit orderTypeChanged();
+}
+
+int CurrentOrderList::orderNumber() const
+{
+    return m_orderNumber;
+}
+
+void CurrentOrderList::setOrderNumber(int newOrderNumber)
+{
+    if (m_orderNumber == newOrderNumber)
+        return;
+    m_orderNumber = newOrderNumber;
+    emit orderNumberChanged();
 }

@@ -30,7 +30,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: "order"
+                text: currentOrderList.orderNumber
             }
             Text {
 

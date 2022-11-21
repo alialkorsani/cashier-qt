@@ -35,7 +35,7 @@ Rectangle {
             title: "Categories"
             hasSearch: true
             actions: ButtonFilled {
-                function onClicked() {
+                function onPressed() {
                     popup.open()
                 }
 

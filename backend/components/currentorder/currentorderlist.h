@@ -11,6 +11,7 @@
 #include <QBuffer>
 #include <QVector>
 #include <QVariantMap>
+#include <QDateTime>
 #include "../orders/orderitem.h"
 
 class CurrentOrderList : public QObject
@@ -18,6 +19,8 @@ class CurrentOrderList : public QObject
     Q_OBJECT
     Q_PROPERTY(float totalPrice READ totalPrice WRITE setTotalPrice NOTIFY totalPriceChanged)
     Q_PROPERTY(QString orderType READ orderType WRITE setOrderType NOTIFY orderTypeChanged)
+    Q_PROPERTY(int orderNumber READ orderNumber WRITE setOrderNumber  NOTIFY orderNumberChanged)
+
 public:
     explicit CurrentOrderList(QObject *parent = nullptr);
       QVector<OrderItem> items() const;
@@ -28,6 +31,9 @@ public:
 
       const QString &orderType() const;
       void setOrderType(const QString &newOrderType);
+
+      int orderNumber() const;
+      void setOrderNumber(int newOrderNumber);
 
 signals:
     void preCategoryChanged();
@@ -41,10 +47,12 @@ signals:
     void totalPriceChanged();
     void orderTypeChanged();
 
+    void orderNumberChanged();
+
 public slots:
     void appendItem(QVariantMap item);
     void submitOrder();
-    void removeCompletedItem();
+    void createNewOrder();
     void removeItemAt(int index);
     bool setItemAt(int index, const OrderItem &item);
 
@@ -53,6 +61,7 @@ QVector<OrderItem> mItems;
 
 float m_totalPrice=0.0;
 QString m_orderType="Dine in";
+int m_orderNumber=1;
 };
 
 #endif // CURRENTORDERLIST_H

@@ -34,8 +34,7 @@ QVariant CurrentOrderModel::data(const QModelIndex &index, int role) const
         return QVariant(item.name);
     case itemId:
         return QVariant(item.itemId);
-    case categoryName:
-        return QVariant(item.categoryName);
+
     case categoryId:
         return QVariant(item.categoryId);
     case count:
@@ -69,9 +68,7 @@ bool CurrentOrderModel::setData(const QModelIndex &index, const QVariant &value,
     case itemId:
         item.itemId=value.toString();
        break;
-    case categoryName:
-        item.categoryName=value.toString();
-       break;
+
     case categoryId:
         item.categoryId=value.toString();
        break;
@@ -114,7 +111,6 @@ QHash<int, QByteArray> CurrentOrderModel::roleNames() const
      names[id]="id";
     names[name]="name";
     names[itemId]="itemId";
-    names[categoryName]="categoryName";
     names[categoryId]="categoryId";
     names[count]="count";
     names[notes]="notes";

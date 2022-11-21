@@ -8,12 +8,12 @@ struct OrderItem
   QString  id;
   QString  name;
   QString itemId;
-  QString  categoryName;
   QString  categoryId;
   int  count;
   QString  notes;
   int  price;
   int  discount;
+
 };
 
 

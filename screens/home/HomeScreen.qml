@@ -114,10 +114,9 @@ Rectangle {
                                 "id": model.id,
                                 "name": model.name,
                                 "itemId": model.id,
-                                "categoryName": "",
-                                "categoryId": "",
+                                "categoryId": itemList.categoryId,
                                 "count": 1,
-                                "notes": [],
+                                "notes": '',
                                 "price": model.price,
                                 "discount": 0
                             }

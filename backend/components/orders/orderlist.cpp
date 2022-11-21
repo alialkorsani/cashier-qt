@@ -13,16 +13,17 @@ OrderList::OrderList(QObject *parent)
             QString date=query.value( 2 ).toString();
             int orderNumber=query.value( 3 ).toInt();
             float discount=query.value( 4 ).toFloat();
-qInfo()<<"totalPrice:"<<totalPrice;
+             QString orderType=query.value( 5 ).toString();
+        qInfo()<<"totalPrice:"<<totalPrice;
 
-            mItems.append({id,totalPrice,date,orderNumber,discount});
+            mItems.append({id,totalPrice,date,orderNumber,discount,orderType});
 
         }
         qInfo()<<"finished :" <<mItems.length();
        // emit categoriesChanged();
-    }else {
+      }else {
         qInfo()<<"query error"<<query.lastError().text();
-    }
+      }
 
 }
 
@@ -46,6 +47,8 @@ if(oldItem.id==item.id
         &&  oldItem.date==item.date
          &&  oldItem.orderNumber==item.orderNumber
           &&  oldItem.discount==item.discount
+           &&  oldItem.orderType==item.orderType
+
         ){
 
     return false;

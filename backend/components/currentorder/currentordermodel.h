@@ -16,7 +16,6 @@ public:
         id,
         name,
         itemId,
-        categoryName,
         categoryId,
         count,
         notes,

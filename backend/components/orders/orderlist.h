@@ -18,6 +18,7 @@ struct Order
   QString date;
   int orderNumber;
  float  discount;
+ QString orderType;
 
 };
 class OrderList : public QObject
