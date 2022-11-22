@@ -9,7 +9,7 @@ import "../../components"
 
 Rectangle {
 
-    property string category: categoryList?.at(0)?.id || ""
+    property string category: itemList.categoryId
     onCategoryChanged: {
 
         itemList.categoryId = category

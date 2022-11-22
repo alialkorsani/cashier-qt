@@ -5,10 +5,34 @@ CurrentOrderList::CurrentOrderList(QObject *parent)
 {
   QSqlQuery query ;
 
-  if(query.exec("SELECT * FROM orders ORDER BY orderNumber DESC LIMIT 1")){
+  if(query.exec("SELECT * FROM orders WHERE id= (SELECT MAX(id) FROM orders)")){
+       m_orderNumber=1;
       while(query.next()){
-        //QString date =query.value( 2 ).toString();
-        m_orderNumber= query.value( 3 ).toInt()+1;
+
+      QDateTime currentTime = QDateTime::currentDateTime();
+      currentTime.setTime(QTime(QTime::fromString("03:00")));
+      QDateTime userTime = QDateTime::fromString(query.value( 2 ).toString(), "yyyy-M-dd HH:mm");
+
+        long days = userTime.daysTo(currentTime);
+      long seconds = userTime.time().secsTo(currentTime.time());
+      int hours = (int)((seconds / (60 * 60)) % 24);
+
+      qInfo()<<"currentTime"<<currentTime.toString();
+       qInfo()<<"userTime"<<userTime.toString();
+      qInfo()<<"hours"<<hours;
+      qInfo()<<"days"<<days;
+if(days>0 || (days==0 && hours<=0) ){
+   m_orderNumber=1;
+   qInfo()<<"new day";
+
+}else {
+      qInfo()<<"same day";
+      m_orderNumber= query.value( 3 ).toInt()+1;
+}
+
+
+
+
 
 
       }
@@ -95,7 +119,7 @@ void CurrentOrderList::submitOrder()
 QDateTime date = QDateTime::currentDateTime();
   orderQuery.prepare("INSERT INTO orders (totalPrice,date,orderNumber,orderType) VALUES (:totalPrice,:date,:orderNumber,:orderType)");
   orderQuery.bindValue(":totalPrice", m_totalPrice);
-  orderQuery.bindValue(":date", date.toString("yyyy-MM-dd HH:mm"));
+  orderQuery.bindValue(":date", date.toString("yyyy-M-dd HH:mm"));
   orderQuery.bindValue(":orderNumber", m_orderNumber);
     orderQuery.bindValue(":orderType",m_orderType);
   if(!orderQuery.exec()){
