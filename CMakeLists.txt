@@ -102,6 +102,10 @@ qt_add_qml_module(appcashier
            icons/svg/user-outline.svg
            icons/svg/edit.svg
            icons/svg/delete.svg
+           icons/svg/delivery.svg
+           icons/svg/take-away.svg
+           icons/svg/dine-in.svg
+
 
 )
 

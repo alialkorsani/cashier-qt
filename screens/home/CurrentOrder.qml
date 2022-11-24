@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import "../../theme"
 import "../../components"
 import CurrentOrderModel
+import "../../icons"
 
 Rectangle {
     anchors.fill: parent
@@ -49,12 +50,15 @@ Rectangle {
             clip: true
             model: ListModel {
                 ListElement {
+                    _id: "dineIn"
                     name: "Dine in"
                 }
                 ListElement {
+                    _id: "takeAway"
                     name: "Take away"
                 }
                 ListElement {
+                    _id: "delivery"
                     name: "Delivery"
                 }
             }
@@ -65,18 +69,28 @@ Rectangle {
                 color: type === model.name ? Theme.primary.light : Theme.secondary.main
                 radius: 20
                 clip: true
-
                 RowLayout {
                     id: rowChild
 
-                    Image {
-                        anchors.leftMargin: 5
-                        Layout.alignment: Qt.AlignVCenter
-                        source: "qrc:/cashier/images/placeholderImage.png"
+                    Rectangle {
                         Layout.preferredHeight: 30
                         Layout.preferredWidth: 30
-                        fillMode: Image.PreserveAspectCrop
+                        Layout.alignment: Qt.AlignVCenter
+                        anchors.leftMargin: 5
+                        color: 'transparent'
+                        Icon {
+                            anchors.centerIn: parent
+                            name: IconVault[model._id]
+                        }
                     }
+                    //                    Image {
+                    //                        anchors.leftMargin: 5
+                    //                        Layout.alignment: Qt.AlignVCenter
+                    //                        source: "qrc:/cashier/images/placeholderImage.png"
+                    //                        Layout.preferredHeight: 30
+                    //                        Layout.preferredWidth: 30
+                    //                        fillMode: Image.PreserveAspectCrop
+                    //                    }
                     Text {
                         Layout.alignment: Qt.AlignVCenter
                         text: model.name

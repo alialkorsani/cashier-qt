@@ -21,4 +21,7 @@ QtObject {
     property string userOutline: path + "user-outline.svg"
     property string edit: path + "edit.svg"
     property string trash: path + "delete.svg"
+    property string delivery: path + "delivery.svg"
+    property string takeAway: path + "take-away.svg"
+    property string dineIn: path + "dine-in.svg"
 }

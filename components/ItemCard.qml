@@ -9,7 +9,6 @@ Rectangle {
     id: item
     property string _id
     property string name
-    property string itemColor
     property string image
     property string price
     function onClicked() {}
@@ -49,7 +48,6 @@ Rectangle {
                 spacing: 10
                 Text {
                     text: item.name
-                    color: item.itemColor
                     font.pixelSize: 13
                     font.weight: 500
                 }

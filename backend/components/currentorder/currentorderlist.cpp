@@ -21,7 +21,7 @@ CurrentOrderList::CurrentOrderList(QObject *parent)
        qInfo()<<"userTime"<<userTime.toString();
       qInfo()<<"hours"<<hours;
       qInfo()<<"days"<<days;
-if(days>0 || (days==0 && hours<=0) ){
+if(days>0 || (days==0 && hours>=0) ){
    m_orderNumber=1;
    qInfo()<<"new day";
 

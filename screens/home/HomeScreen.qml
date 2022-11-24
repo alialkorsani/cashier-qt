@@ -99,7 +99,7 @@ Rectangle {
                     Layout.fillHeight: true
                     id: gridView
                     cellWidth: width / 3
-                    cellHeight: 80
+                    cellHeight: 70
                     model: ItemModel {
                         list: itemList
                     }
@@ -107,7 +107,7 @@ Rectangle {
                         _id: model.id
                         name: model.name
                         price: model.price
-                        itemColor: model.itemColor
+
                         image: model.image
                         function onClicked() {
                             var order = {

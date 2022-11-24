@@ -5,7 +5,7 @@ OrderList::OrderList(QObject *parent)
 {
 
     QSqlQuery query;
-    if(query.exec("SELECT * FROM orders")){
+    if(query.exec("SELECT * FROM orders ORDER BY id DESC")){
 
         while(query.next()){
             QString id= query.value( 0 ).toString();

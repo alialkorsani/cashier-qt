@@ -8,13 +8,15 @@ Rectangle {
     id: item
     property string _id
     property string name
-    property string itemColor
     property string image
+    property color bgcolor
     function onClicked() {}
-
+    function onRightClicked() {}
+    function onEntered() {}
+    function onExited() {}
     height: gridView.cellHeight - 4
     width: gridView.cellWidth - 4
-    color: Theme.bgcolor.paper
+    color: bgcolor
     radius: 5
     clip: true
     Rectangle {
@@ -42,10 +44,8 @@ Rectangle {
             anchors.left: imageComponent.right
             anchors.leftMargin: 10
             anchors.verticalCenter: parent.verticalCenter
-            text: item.name
-            color: item.itemColor
-            font.pixelSize: 16
-            font.weight: 500
+            text: name
+            font.pixelSize: 12
         }
 
         MouseArea {
@@ -53,74 +53,15 @@ Rectangle {
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             onClicked: function (mouse) {
                 if (mouse.button === Qt.RightButton)
-                    contextMenu.popup()
+                    onRightClicked()
+
                 if (mouse.button === Qt.LeftButton) {
-                    item.onClicked({
-                                       "id": item._id,
-                                       "name": item.name,
-                                       "color": item.color
-                                   })
+                    item.onClicked()
                 }
             }
             hoverEnabled: true
-            onEntered: {
-                if (!contextMenu.visible)
-                    item.color = Theme.action.hover
-            }
-            onExited: {
-                if (!contextMenu.visible)
-                    item.color = Theme.bgcolor.paper
-            }
-
-            /*Menu{
-                id: contextMenu
-                onVisibleChanged: function () {
-                    if (contextMenu.visible) {
-                        item.color = Theme.action.active
-                    } else {
-                        item.color = Theme.bgcolor.paper
-                    }
-                }
-                background: Rectangle {
-                    id: contextMenuContainer
-
-                    color: Theme.bgcolor.paper
-                    radius: 5
-                    implicitWidth: 150
-                    implicitHeight: 50
-                    layer.enabled: true
-                    layer.effect: DropShadow {
-                        anchors.fill: contextMenuContainer
-                        horizontalOffset: 1
-                        verticalOffset: 1
-                        radius: 4
-                        color: "#2E000000"
-                        samples: 9
-                        source: contextMenuContainer
-                    }
-                }
-
-                MenuItem {
-                    contentItem: Text {
-                        color: parent.hovered ? Theme.primary.contrastText : Theme.text.primary
-                        text: "Edit"
-                    }
-                    background: Rectangle {
-                        color: parent.hovered ? Theme.primary.main : "transparent"
-                        radius: 5
-                    }
-                }
-                MenuItem {
-                    contentItem: Text {
-                        color: parent.hovered ? Theme.primary.contrastText : Theme.text.primary
-                        text: "Delete"
-                    }
-                    background: Rectangle {
-                        color: parent.hovered ? Theme.primary.main : "transparent"
-                        radius: 5
-                    }
-                }
-            }*/
+            onEntered: onEntered
+            onExited: onExited
         }
     }
 }

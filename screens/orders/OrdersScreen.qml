@@ -18,7 +18,6 @@ Rectangle {
             rightMargin: 10
         }
         AppBar {
-
             Layout.fillWidth: true
             id: header
             title: "Orders"
@@ -96,8 +95,8 @@ Rectangle {
             }
             delegate: Rectangle {
                 height: 40
-                Layout.fillWidth: true
-                color: '#fff'
+                width: listView.width
+                color: Theme.bgcolor.paper
                 radius: 3
 
                 RowLayout {

@@ -8,7 +8,7 @@ Rectangle {
     property string placeholder: ''
     property string icon: ''
     property string label: ''
-    property string text: textField.text
+    property alias text: textField.text
     property alias validator: textField.validator
 
     width: parent.width
@@ -53,11 +53,11 @@ Rectangle {
                     left: iconLeft.right
                     right: root.right
                 }
+
                 selectByMouse: true
                 color: Theme.text.primary
                 placeholderTextColor: Theme.text.placeHolder
                 placeholderText: qsTr(placeholder)
-
                 background: Rectangle {
                     implicitWidth: parent.width
                     color: 'transparent'
