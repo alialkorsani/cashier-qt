@@ -25,7 +25,6 @@ int main(int argc, char *argv[])
     qmlRegisterType<ItemModel>("ItemModel",1,0,"ItemModel");
     qmlRegisterType<OrderModel>("OrderModel",1,0,"OrderModel");
     qmlRegisterType<CurrentOrderModel>("CurrentOrderModel",1,0,"CurrentOrderModel");
-
     qmlRegisterUncreatableType<CategoryList>("CategoryList",1,0,"CategoryList","CategoryList should not be created in qml");
     qmlRegisterUncreatableType<ItemList>("ItemList",1,0,"ItemList","ItemList should not be created in qml");
     qmlRegisterUncreatableType<CurrentOrderList>("CurrentOrderList",1,0,"CurrentOrderList","CurrentOrderList should not be created in qml");

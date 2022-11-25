@@ -30,8 +30,6 @@ QVariant CategoryModel::data(const QModelIndex &index, int role) const
         return QVariant(item.id);
     case name:
         return QVariant(item.name);
-    case itemColor:
-        return QVariant(item.itemColor);
     case image:
         return QVariant(item.image);
     }
@@ -47,13 +45,10 @@ bool CategoryModel::setData(const QModelIndex &index, const QVariant &value, int
      CategoryItem item =mList->items().at(index.row());
     switch (role) {
     case id:
-         item.id=value.toString();
+         item.id=value.toInt();
         break;
     case name:
         item.name=value.toString();
-        break;
-    case itemColor:
-        item.itemColor=value.toString();
         break;
     case image:
         item.image=value.toString();
@@ -80,7 +75,6 @@ QHash<int, QByteArray> CategoryModel::roleNames() const
 QHash<int,QByteArray> names;
 names[id]="id";
 names[name]="name";
-names[itemColor]="itemColor";
 names[image]="image";
 return names;
 

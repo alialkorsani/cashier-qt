@@ -127,7 +127,6 @@ ApplicationWindow {
             anchors.bottom: drawerContainer.bottom
             Column {
                 Rectangle {
-
                     height: drawer.buttonHeight
                     width: root.drawerWidth
                     Icon {

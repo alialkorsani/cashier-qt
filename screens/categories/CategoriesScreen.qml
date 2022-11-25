@@ -1,7 +1,7 @@
 import QtQuick 2.15
-import QtQuick.Controls 2.5
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
+import QtQuick.Controls 2.5
 import "../../theme"
 import "../../icons"
 import "../../components"
@@ -10,10 +10,9 @@ import CategoryModel
 Rectangle {
     id: router
     color: Theme.bgcolor.main
-    property var contextMenuItem: {
 
-    }
-
+    property var contextMenuItem
+    property int contextMenuIndex
     function goToItemsScreen() {}
 
     //    Connections {
@@ -41,11 +40,15 @@ Rectangle {
             hasSearch: true
             actions: ButtonFilled {
                 function onPressed() {
-                    contextMenuItem = {
-                        "name": "",
-                        "image": ""
-                    }
-                    popup.open()
+
+                    var popupComponent = Qt.createComponent(
+                                "CreateCategoryPopup.qml")
+                    var popup2 = popupComponent.createObject(router)
+                    popup2.open()
+                    popup2.closed.connect(function () {
+                        console.log("closed")
+                        popup2.destroy(1)
+                    })
                 }
 
                 id: addButton
@@ -57,7 +60,6 @@ Rectangle {
             clip: true
             Layout.fillWidth: true
             Layout.fillHeight: true
-
             id: gridView
             cellWidth: width / 4
             cellHeight: 60
@@ -77,6 +79,7 @@ Rectangle {
                 }
                 function onRightClicked() {
                     contextMenuItem = model
+                    contextMenuIndex = index
                     contextMenu.popup()
                 }
                 function onEntered() {
@@ -97,7 +100,7 @@ Rectangle {
         id: contextMenu
         onVisibleChanged: function () {
             if (!contextMenu.visible) {
-                contextMenuItem = {}
+                contextMenuItem = null
             }
         }
         background: Rectangle {
@@ -128,8 +131,20 @@ Rectangle {
                 radius: 5
             }
             onPressed: {
+
+                var popupComponent = Qt.createComponent(
+                            "CreateCategoryPopup.qml")
+                var popup2 = popupComponent.createObject(router)
+                popup2._id = contextMenuItem.id
+                popup2.index = contextMenuIndex
+                popup2.name = contextMenuItem.name
+                popup2.image = "file://" + contextMenuItem.image
+                popup2.open()
+                popup2.closed.connect(function () {
+                    console.log("closed")
+                    popup2.destroy(1)
+                })
                 contextMenu.close()
-                popup.open()
             }
         }
         MenuItem {
@@ -141,26 +156,6 @@ Rectangle {
                 color: parent.hovered ? Theme.primary.main : "transparent"
                 radius: 5
             }
-        }
-    }
-    Popup {
-        background: Rectangle {
-            anchors.fill: parent
-            radius: 10
-        }
-        clip: true
-        id: popup
-        width: 400
-        height: 320
-
-        parent: Overlay.overlay
-        x: Math.round((parent.width - width) / 2)
-        y: Math.round((parent.height - height) / 2)
-        modal: true
-        focus: true
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        contentItem: CreateCategoryPopup {
-            category: contextMenuItem
         }
     }
 }

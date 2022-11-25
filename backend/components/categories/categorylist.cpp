@@ -8,18 +8,17 @@ CategoryList::CategoryList(QObject *parent)
     if(query.exec("SELECT * FROM categories")){
 
         while(query.next()){
-            QString id= query.value( 0 ).toString();
+            int id= query.value( 0 ).toInt();
             QString name =query.value( 1 ).toString();
-            QString itemColor=query.value( 2 ).toString();
-            QByteArray outByteArray = query.value( 3 ).toByteArray();
-            QPixmap outPixmap = QPixmap();
-             outPixmap.loadFromData( outByteArray );
-            QString image("data:image/jpg;base64,");
-             image.append(QString::fromLatin1(outByteArray.toBase64().data()));
+            QString image = query.value( 2 ).toString();
+//            QPixmap outPixmap = QPixmap();
+//             outPixmap.loadFromData( outByteArray );
+//            QString image("data:image/jpg;base64,");
+//             image.append(QString::fromLatin1(outByteArray.toBase64().data()));
 
 
 
-              mItems.append({id,name,itemColor,image});
+              mItems.append({id,name,image});
 
         }
         qInfo()<<"finished :" <<mItems.length();
@@ -37,14 +36,10 @@ QVector<CategoryItem> CategoryList::items() const
 
 bool CategoryList::setItemAt(int index, CategoryItem &item)
 {
-if(index==0||index>=mItems.size()){
 
-    return false;
-}
 const CategoryItem &oldItem=mItems.at(index);
 if(oldItem.id==item.id
       &&  oldItem.name==item.name
-        &&  oldItem.itemColor==item.itemColor
          &&  oldItem.image==item.image){
 
     return false;
@@ -55,35 +50,59 @@ return true;
 
 void CategoryList::appendItem(QVariantMap item)
 {
-emit preItemAppended();
-    QUrl url(item.value("image").toString());
-    QImage image(url.toLocalFile());
-     image = image.scaled( 150, 150, Qt::KeepAspectRatio);
-    QByteArray imageData;
-    QBuffer buffer(&imageData);
-    buffer.open(QIODevice::WriteOnly);
-    image.save(&buffer, "png");
+    QString  IMAGES_PATH="backend/uploads/";
+    bool imageChanged=item.value("imageChanged").toBool();
+ QString imagePath="";
+ QString name=item.value("name").toString();
+ int id=item.value("id").toInt();
+ int index=item.value("index").toInt();
+
+if(!id){
+ emit preItemAppended();
+}
+
+
+    if(imageChanged==true){
+        QUrl url(item.value("image").toString());
+        imagePath =IMAGES_PATH+"category_"+ item["name"].toString()+".png";
+        QImage image(url.toLocalFile());
+        image = image.scaled( 150, 150, Qt::KeepAspectRatio);
+        image.save(imagePath, "png");
+    }
+
+
     QSqlQuery query ;
-    query.prepare("INSERT INTO categories (name,itemColor,image) VALUES (:name,:itemColor,:image)");
-    query.bindValue(":name", item.value("name"));
-     query.bindValue(":itemColor", item.value("itemColor"));
-      query.bindValue(":image", imageData);
+    QString queryString;
+    if(id){
+        queryString="UPDATE categories SET name=:name,image=:image WHERE id=:id";
+    }else {
+         queryString="INSERT INTO categories (name,image) VALUES (:name,:image)";
+    }
+    query.prepare(queryString);
+    query.bindValue(":name", name);
+    query.bindValue(":image", imagePath);
+    if(id){
+         query.bindValue(":id", id);
+    }
+
    if(query.exec()){
-    qDebug() << "Last ID was:" << query.lastInsertId();
-
-    QString image("data:image/jpg;base64,");
-     image.append(QString::fromLatin1(imageData.toBase64().data()));
-
-
-     CategoryItem newItem={
-          query.lastInsertId().toString(),
-           item["name"].toString(),
-           item["itemColor"].toString(),
-           image,
-         };
-
+       if(!id){
+           id=query.lastInsertId().toInt();
+       }
+       CategoryItem newItem={
+       id,
+       item["name"].toString(),
+       imagePath,
+     };
+     if(id){
+        setItemAt(index,newItem);
+      }else{
       mItems.append(newItem);
-  emit postItemAppended();
+}
+     if(!id){
+     emit postItemAppended();
+     }
+
     }else {
    qInfo()<<"category error name : " <<query.lastError().text();
  }

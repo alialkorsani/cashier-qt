@@ -31,9 +31,8 @@ Rectangle {
             color: Theme.bgcolor.main
             clip: true
             Image {
-
-                // anchors.fill: parent
-                source: item.image === "data:image/jpg;base64," ? "qrc:/cashier/images/placeholderImage.png" : item.image
+                source: item.image
+                        !== "" ? "file://" + item.image : "qrc:/cashier/images/placeholderImage.png"
                 sourceSize.height: parent.height
                 sourceSize.width: parent.height
                 smooth: true

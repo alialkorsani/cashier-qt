@@ -8,14 +8,14 @@
 #include <QPixmap>
 #include <QByteArray>
 #include <QUrl>
+#include <QFile>
 #include <QBuffer>
+
 struct CategoryItem
 {
-   QString id;
+   int id;
    QString name;
-    QString itemColor;
     QString image;
-
 };
 class CategoryList : public QObject
 {

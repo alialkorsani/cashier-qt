@@ -10,6 +10,8 @@ find_package(Qt6 6.2 COMPONENTS Quick Sql REQUIRED)
 
 qt_add_executable(appcashier
      main.cpp
+
+
      backend/components/categories/categorymodel.h
      backend/components/categories/categorymodel.cpp
      backend/components/categories/categorylist.h

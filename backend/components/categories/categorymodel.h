@@ -16,7 +16,6 @@ public:
 enum{
     id,
     name,
-    itemColor,
     image
 };
     // Basic functionality:
