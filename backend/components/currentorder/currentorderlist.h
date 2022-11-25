@@ -44,6 +44,7 @@ signals:
 
     void preItemRemoved(int index);
     void postItemRemoved();
+
     void totalPriceChanged();
     void orderTypeChanged();
 

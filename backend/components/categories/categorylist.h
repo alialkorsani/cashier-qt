@@ -10,6 +10,7 @@
 #include <QUrl>
 #include <QFile>
 #include <QBuffer>
+#include <QUUid>
 
 struct CategoryItem
 {
@@ -23,8 +24,8 @@ class CategoryList : public QObject
 public:
     explicit CategoryList(QObject *parent = nullptr);
 QVector<CategoryItem> items() const ;
+ bool setItemAt(int index,CategoryItem &item);
 
-    bool setItemAt(int index,CategoryItem &item);
 signals:
     void preItemAppended();
     void postItemAppended();
@@ -32,9 +33,11 @@ signals:
     void preItemRemoved(int index);
     void postItemRemoved();
 
+    void dataChanged(int index);
 public slots:
     void appendItem(QVariantMap item);
     void removeCompletedItem();
+
 private:
 
     QVector<CategoryItem> mItems;

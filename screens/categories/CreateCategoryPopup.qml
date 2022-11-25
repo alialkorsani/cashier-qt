@@ -40,14 +40,14 @@ Popup {
             function onSubmit() {
                 var category = {
                     "name": categoryInput.text,
-                    "itemColor": "",
-                    "image": fileDialog.currentFile,
+                    "image": image,
                     "imageChanged": imageChanged
                 }
                 if (_id) {
-                    console.log(_id)
+
                     category.id = _id
                     category.index = index
+                    console.log(image)
                 }
                 categoryList.appendItem(category)
                 popup.close()

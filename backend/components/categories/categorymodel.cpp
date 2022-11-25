@@ -47,12 +47,12 @@ bool CategoryModel::setData(const QModelIndex &index, const QVariant &value, int
     case id:
          item.id=value.toInt();
         break;
-    case name:
+        case name:
         item.name=value.toString();
-        break;
+         break;
     case image:
         item.image=value.toString();
-        break;
+         break;
     }
     if (mList->setItemAt(index.row(),item)) {
         // FIXME: Implement me!
@@ -101,6 +101,12 @@ if(mList){
 
     connect(mList,&CategoryList::postItemAppended,this,[=](){
              endInsertRows();
+            });
+
+    connect(mList,&CategoryList::dataChanged,this,[=](int index){
+        QModelIndex topLeft = createIndex(0,0);
+        QModelIndex bottomRight = createIndex( rowCount() ,0);
+        emit dataChanged( topLeft, bottomRight );
             });
     connect(mList,&CategoryList::preItemRemoved,this,[=](int index){
             beginRemoveRows(QModelIndex(),index,index);

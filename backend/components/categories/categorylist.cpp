@@ -44,7 +44,9 @@ if(oldItem.id==item.id
 
     return false;
 }
+
 mItems[index]=item;
+emit dataChanged(index);
 return true;
 }
 
@@ -52,7 +54,7 @@ void CategoryList::appendItem(QVariantMap item)
 {
     QString  IMAGES_PATH="backend/uploads/";
     bool imageChanged=item.value("imageChanged").toBool();
- QString imagePath="";
+ QString imagePath=item.value("image").toString();
  QString name=item.value("name").toString();
  int id=item.value("id").toInt();
  int index=item.value("index").toInt();
@@ -61,10 +63,9 @@ if(!id){
  emit preItemAppended();
 }
 
-
-    if(imageChanged==true){
-        QUrl url(item.value("image").toString());
-        imagePath =IMAGES_PATH+"category_"+ item["name"].toString()+".png";
+    if(imageChanged){
+        QUrl url(imagePath);
+        imagePath =IMAGES_PATH+ QUuid::createUuid().toString(QUuid::WithoutBraces) +".png";
         QImage image(url.toLocalFile());
         image = image.scaled( 150, 150, Qt::KeepAspectRatio);
         image.save(imagePath, "png");
@@ -76,13 +77,13 @@ if(!id){
     if(id){
         queryString="UPDATE categories SET name=:name,image=:image WHERE id=:id";
     }else {
-         queryString="INSERT INTO categories (name,image) VALUES (:name,:image)";
+        queryString="INSERT INTO categories (name,image) VALUES (:name,:image)";
     }
     query.prepare(queryString);
     query.bindValue(":name", name);
     query.bindValue(":image", imagePath);
     if(id){
-         query.bindValue(":id", id);
+     query.bindValue(":id", id);
     }
 
    if(query.exec()){
@@ -91,17 +92,16 @@ if(!id){
        }
        CategoryItem newItem={
        id,
-       item["name"].toString(),
+       name,
        imagePath,
      };
+       qInfo()<<imagePath;
      if(id){
         setItemAt(index,newItem);
-      }else{
+        return;
+      }
       mItems.append(newItem);
-}
-     if(!id){
      emit postItemAppended();
-     }
 
     }else {
    qInfo()<<"category error name : " <<query.lastError().text();

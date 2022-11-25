@@ -35,7 +35,6 @@ Rectangle {
                     anchors.fill: parent
                     onPressed: {
                         currentOrderList.removeItemAt(index)
-                        console.log(index)
                     }
                 }
             }
@@ -78,7 +77,6 @@ Rectangle {
                 function onDescrease() {
                     if (model.count > 1) {
                         model.count--
-                        console.log(model.count)
                     }
                 }
             }
