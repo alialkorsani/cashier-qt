@@ -1,6 +1,5 @@
 import QtQuick 2.15
 import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
 import QtQuick.Controls 2.5
 import "../../theme"
 import "../../icons"
@@ -15,17 +14,6 @@ Rectangle {
     property int contextMenuIndex
     function goToItemsScreen() {}
 
-    //    Connections {
-    //        target: categories
-    //        function onListChanged() {}
-    //        function onAddCategorySuccess(category) {
-    //            popup.close()
-    //            gridView.model.append(category)
-    //        }
-    //    }
-    //    Connections {
-    //        target: items
-    //    }
     ColumnLayout {
         anchors {
             fill: parent
@@ -46,14 +34,11 @@ Rectangle {
                     var popup2 = popupComponent.createObject(router)
                     popup2.open()
                     popup2.closed.connect(function () {
-                        console.log("closed")
                         popup2.destroy(1)
                     })
                 }
-
                 id: addButton
-
-                text: "Add Category"
+                text: "Create Category"
             }
         }
         GridView {
@@ -67,7 +52,6 @@ Rectangle {
                 list: categoryList
             }
             delegate: CategoryCard {
-
                 _id: model.id
                 name: model.name
                 image: model.image
@@ -103,58 +87,41 @@ Rectangle {
                 contextMenuItem = null
             }
         }
-        background: Rectangle {
-            id: contextMenuContainer
-            color: Theme.bgcolor.paper
-            radius: 5
-            implicitWidth: 150
-            implicitHeight: 50
-            layer.enabled: true
-            layer.effect: DropShadow {
-                anchors.fill: contextMenuContainer
-                horizontalOffset: 1
-                verticalOffset: 1
-                radius: 4
-                color: "#2E000000"
-                samples: 9
-                source: contextMenuContainer
-            }
-        }
-
-        MenuItem {
-            contentItem: Text {
-                color: parent.hovered ? Theme.primary.contrastText : Theme.text.primary
-                text: "Edit"
-            }
-            background: Rectangle {
-                color: parent.hovered ? Theme.primary.main : "transparent"
-                radius: 5
-            }
-            onPressed: {
-
+        background: ContextMenuBackground {}
+        ContextMenuItem {
+            value: "Edit"
+            function onItemPressed() {
                 var popupComponent = Qt.createComponent(
                             "CreateCategoryPopup.qml")
                 var popup2 = popupComponent.createObject(router)
                 popup2._id = contextMenuItem.id
                 popup2.index = contextMenuIndex
                 popup2.name = contextMenuItem.name
-                popup2.image = "file://" + contextMenuItem.image
+                popup2.image = contextMenuItem.image
                 popup2.open()
                 popup2.closed.connect(function () {
-                    console.log("closed")
                     popup2.destroy(1)
                 })
                 contextMenu.close()
             }
         }
-        MenuItem {
-            contentItem: Text {
-                color: parent.hovered ? Theme.primary.contrastText : Theme.text.primary
-                text: "Delete"
-            }
-            background: Rectangle {
-                color: parent.hovered ? Theme.primary.main : "transparent"
-                radius: 5
+        ContextMenuItem {
+            value: "Delete"
+            function onItemPressed() {
+
+                var popupComponent = Qt.createComponent(
+                            "../../components/DeleteConfirmation.qml")
+                var popup2 = popupComponent.createObject(router)
+                popup2.open()
+                popup2.closed.connect(function () {
+                    popup2.destroy(1)
+                })
+                popup2.confirm.connect(function () {
+                    categoryList.removeItem(contextMenuIndex)
+                    popup2.close()
+                })
+
+                contextMenu.close()
             }
         }
     }

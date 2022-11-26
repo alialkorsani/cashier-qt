@@ -9,11 +9,7 @@ import "../../components"
 
 Rectangle {
 
-    property string category: itemList.categoryId
-    onCategoryChanged: {
-
-        itemList.categoryId = category
-    }
+    property int category: itemList.categoryId
 
     anchors.fill: parent
     id: router
@@ -86,8 +82,7 @@ Rectangle {
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
-
-                                category = model.id
+                                itemList.categoryId = model.id
                             }
                         }
                     }

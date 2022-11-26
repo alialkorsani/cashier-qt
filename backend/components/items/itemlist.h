@@ -21,13 +21,14 @@ QString image;
 class ItemList : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(QString categoryId READ categoryId WRITE setCategoryId CONSTANT)
+
+    Q_PROPERTY(int categoryId READ categoryId WRITE setCategoryId NOTIFY categoryIdChanged)
 public:
     explicit ItemList(QObject *parent = nullptr);
     QVector<Item> items() const;
     bool setItemAt(int index,const Item &item);
 
-    const QString &categoryId() const;
+    const int &categoryId() const;
 
 
 signals:
@@ -39,8 +40,9 @@ signals:
 
     void preItemRemoved(int index);
     void postItemRemoved();
+    void categoryIdChanged();
 public slots:
-    void setCategoryId(const QString &newCategoryId);
+    void setCategoryId(const int &newCategoryId);
 
     void appendItem(QVariantMap item);
 
@@ -48,7 +50,7 @@ public slots:
 private:
 QVector <Item> mItems;
 
-QString m_categoryId;
+int m_categoryId;
 };
 
 #endif // ITEMLIST_H

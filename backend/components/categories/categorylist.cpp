@@ -53,12 +53,14 @@ return true;
 void CategoryList::appendItem(QVariantMap item)
 {
     QString  IMAGES_PATH="backend/uploads/";
+
     bool imageChanged=item.value("imageChanged").toBool();
  QString imagePath=item.value("image").toString();
  QString name=item.value("name").toString();
  int id=item.value("id").toInt();
  int index=item.value("index").toInt();
 
+  const CategoryItem &oldItem=mItems.at(index);
 if(!id){
  emit preItemAppended();
 }
@@ -69,6 +71,8 @@ if(!id){
         QImage image(url.toLocalFile());
         image = image.scaled( 150, 150, Qt::KeepAspectRatio);
         image.save(imagePath, "png");
+        QFile file (oldItem.image);
+        file.remove();
     }
 
 
@@ -109,16 +113,21 @@ if(!id){
 
 }
 
-void CategoryList::removeCompletedItem()
+void CategoryList::removeItem(int index)
 {
-//for(int i=0;i<mItems.size();){
+     const CategoryItem &oldItem=mItems.at(index);
+     emit preItemRemoved(index);
+     QSqlQuery query ;
+     query.prepare("DELETE FROM categories WHERE id=:id");
+     query.bindValue(":id", oldItem.id);
 
-//   if(mItems.at(i).done){
-//       emit preItemRemoved(i);
-//       mItems.removeAt(i);
-//       emit postItemRemoved();
-//   }else{
-//    ++i;
-//   }
-//}
+     if(query.exec()){
+         QFile file (oldItem.image);
+         file.remove();
+         mItems.removeAt(index);
+     }
+
+
+     emit postItemRemoved();
+
 }

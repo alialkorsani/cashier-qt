@@ -34,9 +34,10 @@ signals:
     void postItemRemoved();
 
     void dataChanged(int index);
+
 public slots:
     void appendItem(QVariantMap item);
-    void removeCompletedItem();
+    void removeItem(int index);
 
 private:
 

@@ -54,6 +54,9 @@ qt_add_qml_module(appcashier
            components/Dialog.qml
            components/ItemCard.qml
            components/NumberButton.qml
+           components/ContextMenuBackground.qml
+           components/ContextMenuItem.qml
+           components/DeleteConfirmation.qml
 
 
            #SCREENS.HOME

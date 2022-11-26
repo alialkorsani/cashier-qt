@@ -88,15 +88,17 @@ void ItemList::removeCompletedItems()
 
 
 
-const QString &ItemList::categoryId() const
+const int &ItemList::categoryId() const
 {
     return m_categoryId;
 }
 
-void ItemList::setCategoryId(const QString &newCategoryId)
+void ItemList::setCategoryId(const int &newCategoryId)
 {
+
     mItems.clear();
     m_categoryId = newCategoryId;
+    emit categoryIdChanged();
     qInfo()<<"category changed:"<<newCategoryId;
     emit preCategoryChanged();
     QSqlQuery query;
@@ -119,10 +121,11 @@ query.prepare("SELECT * FROM items WHERE category=:category");
 
               mItems.append({id,category,name,itemColor,price,image});
 
-   emit postCategoryChanged();
+
         }
         qInfo()<<"finished :" <<mItems.length();
-       // emit categoriesChanged();
+      // emit categoriesChanged();
+        emit postCategoryChanged();
     }else {
         qInfo()<<"query error"<<query.lastError().text();
     }

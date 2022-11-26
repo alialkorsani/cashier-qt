@@ -98,7 +98,7 @@ Popup {
                             size: 22
                         }
                         Image {
-                            source: image
+                            source: imageChanged ? image : "file://" + image
                             anchors.fill: parent
                             fillMode: Image.PreserveAspectCrop
                         }
