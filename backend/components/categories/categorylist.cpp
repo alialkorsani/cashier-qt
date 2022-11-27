@@ -11,18 +11,12 @@ CategoryList::CategoryList(QObject *parent)
             int id= query.value( 0 ).toInt();
             QString name =query.value( 1 ).toString();
             QString image = query.value( 2 ).toString();
-//            QPixmap outPixmap = QPixmap();
-//             outPixmap.loadFromData( outByteArray );
-//            QString image("data:image/jpg;base64,");
-//             image.append(QString::fromLatin1(outByteArray.toBase64().data()));
 
-
-
-              mItems.append({id,name,image});
+            mItems.append({id,name,image});
 
         }
-        qInfo()<<"finished :" <<mItems.length();
-       // emit categoriesChanged();
+
+
     }else {
         qInfo()<<"query error"<<query.lastError().text();
     }
@@ -54,14 +48,15 @@ void CategoryList::appendItem(QVariantMap item)
 {
     QString  IMAGES_PATH="backend/uploads/";
 
-    bool imageChanged=item.value("imageChanged").toBool();
+ bool imageChanged=item.value("imageChanged").toBool();
  QString imagePath=item.value("image").toString();
  QString name=item.value("name").toString();
  int id=item.value("id").toInt();
  int index=item.value("index").toInt();
+ const bool isUpdate=!item.value("id").isNull();
 
-  const CategoryItem &oldItem=mItems.at(index);
-if(!id){
+
+if(!isUpdate){
  emit preItemAppended();
 }
 
@@ -71,14 +66,21 @@ if(!id){
         QImage image(url.toLocalFile());
         image = image.scaled( 150, 150, Qt::KeepAspectRatio);
         image.save(imagePath, "png");
-        QFile file (oldItem.image);
-        file.remove();
+        if(isUpdate){
+            const CategoryItem &oldItem=mItems.at(index);
+            if(oldItem.image!=""){
+                QFile file (oldItem.image);
+                file.remove();
+            }
+
+        }
+
     }
 
 
     QSqlQuery query ;
     QString queryString;
-    if(id){
+    if(isUpdate){
         queryString="UPDATE categories SET name=:name,image=:image WHERE id=:id";
     }else {
         queryString="INSERT INTO categories (name,image) VALUES (:name,:image)";
@@ -86,21 +88,22 @@ if(!id){
     query.prepare(queryString);
     query.bindValue(":name", name);
     query.bindValue(":image", imagePath);
-    if(id){
+    if(isUpdate){
      query.bindValue(":id", id);
     }
 
    if(query.exec()){
-       if(!id){
-           id=query.lastInsertId().toInt();
-       }
+
+     if(isUpdate){
+      id= query.lastInsertId().toInt();
+      }
        CategoryItem newItem={
-       id,
+      id,
        name,
        imagePath,
      };
-       qInfo()<<imagePath;
-     if(id){
+
+     if(isUpdate){
         setItemAt(index,newItem);
         return;
       }
@@ -122,10 +125,13 @@ void CategoryList::removeItem(int index)
      query.bindValue(":id", oldItem.id);
 
      if(query.exec()){
-         QFile file (oldItem.image);
-         file.remove();
-         mItems.removeAt(index);
+      if(oldItem.image!=""){
+          QFile file (oldItem.image);
+          file.remove();
+      }
+
      }
+        mItems.removeAt(index);
 
 
      emit postItemRemoved();

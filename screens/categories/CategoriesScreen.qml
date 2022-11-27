@@ -9,7 +9,6 @@ import CategoryModel
 Rectangle {
     id: router
     color: Theme.bgcolor.main
-
     property var contextMenuItem
     property int contextMenuIndex
     function goToItemsScreen() {}
@@ -27,6 +26,7 @@ Rectangle {
             title: "Categories"
             hasSearch: true
             actions: ButtonFilled {
+
                 function onPressed() {
 
                     var popupComponent = Qt.createComponent(
@@ -38,7 +38,7 @@ Rectangle {
                     })
                 }
                 id: addButton
-                text: "Create Category"
+                text: "New Category"
             }
         }
         GridView {

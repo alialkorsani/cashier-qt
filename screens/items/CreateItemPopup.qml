@@ -6,112 +6,143 @@ import "../../theme"
 import "../../icons"
 import "../../components"
 
-Rectangle {
-    function onClose() {}
-    color: Theme.bgcolor.paper
-    anchors.fill: parent
-    radius: 5
-    height: childrenRect.height
-    Rectangle {
+Popup {
+    id: popup
+    property int _id
+    property string name
+    property string price
+    property string image
+    property int index
+    property bool imageChanged: false
+    background: Rectangle {
         anchors.fill: parent
-        anchors.margins: 10
-        id: root
+        radius: 10
+    }
+    clip: true
+    width: 400
+    height: 360
 
-        function onSubmit() {
-            var item = {
-                "name": categoryInput.text,
-                "itemColor": colorPicker.selectedColor,
-                "price": priceInput.text,
-                "image": fileDialog.currentFile
+    parent: Overlay.overlay
+    x: Math.round((parent.width - width) / 2)
+    y: Math.round((parent.height - height) / 2)
+    modal: true
+    focus: true
+    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+    contentItem: Rectangle {
+
+        color: Theme.bgcolor.paper
+        anchors.fill: parent
+        radius: 5
+        height: childrenRect.height
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 10
+            id: root
+
+            function onSubmit() {
+                var item = {
+                    "name": categoryInput.text,
+                    "price": priceInput.text,
+                    "image": image,
+                    "imageChanged": imageChanged
+                }
+                if (_id) {
+
+                    item.id = _id
+                    item.index = index
+                }
+                itemList.appendItem(item)
+                popup.close()
             }
-            itemList.appendItem(item)
-            onClose()
-        }
 
-        ColumnLayout {
-            anchors.left: parent.left
-            anchors.right: parent.right
-            spacing: 10
-            RowLayout {
-                id: layout
-
+            ColumnLayout {
+                anchors.left: parent.left
+                anchors.right: parent.right
                 spacing: 10
-                Layout.preferredHeight: 50
-                Layout.fillWidth: true
-                Text {
+                RowLayout {
+                    id: layout
 
-                    text: 'Add Item'
-                    font.pixelSize: 20
-                }
-            }
-            TextInput {
-                Layout.preferredHeight: childrenRect.height
-                Layout.fillWidth: true
-                id: categoryInput
-                label: 'Name'
-                placeholder: "Enter Item name"
-            }
-            TextInput {
-                Layout.preferredHeight: childrenRect.height
-                Layout.fillWidth: true
-                id: priceInput
-                label: 'Price'
-                placeholder: "Enter item price"
-                validator: IntValidator {
-                    bottom: 1
-                    top: 1000000000
-                }
-            }
+                    spacing: 10
+                    Layout.preferredHeight: 50
+                    Layout.fillWidth: true
+                    Text {
 
-            ColorPicker {
-                Layout.fillWidth: true
-                Layout.preferredHeight: childrenRect.height
-                id: colorPicker
-            }
-            Rectangle {
-                height: 80
-                width: 80
-
-                color: Theme.bgcolor.main
-
-                radius: 5
-                Icon {
-                    name: IconVault.addImageOutline
-                    anchors.centerIn: parent
-                    size: 22
-                }
-                Image {
-                    source: fileDialog.currentFile
-                    anchors.fill: parent
-                    fillMode: Image.PreserveAspectCrop
-                }
-                MouseArea {
-                    anchors.fill: parent
-                    onPressed: {
-                        fileDialog.open()
+                        text: 'Add Item'
+                        font.pixelSize: 20
                     }
                 }
-            }
-            ButtonFilled {
-                Layout.alignment: Qt.AlignRight
-                function onPressed() {
-                    root.onSubmit()
+                TextInput {
+                    Layout.preferredHeight: childrenRect.height
+                    Layout.fillWidth: true
+                    id: categoryInput
+                    label: 'Name'
+                    text: name
+                    placeholder: "Enter Item name"
+                }
+                TextInput {
+                    Layout.preferredHeight: childrenRect.height
+                    Layout.fillWidth: true
+                    id: priceInput
+                    label: 'Price'
+                    text: price
+                    placeholder: "Enter item price"
+                    validator: IntValidator {
+                        bottom: 1
+                        top: 1000000000
+                    }
                 }
 
-                text: "Add"
+                Rectangle {
+                    height: 100
+                    Layout.fillWidth: true
+                    color: Theme.bgcolor.main
+                    radius: 5
+                    Rectangle {
+                        height: 80
+                        width: 80
+                        radius: 5
+                        anchors.centerIn: parent
+                        Icon {
+                            name: IconVault.addImageOutline
+                            anchors.centerIn: parent
+                            size: 22
+                        }
+                        Image {
+                            source: imageChanged ? image : "file://" + image
+                            anchors.fill: parent
+                            fillMode: Image.PreserveAspectCrop
+                        }
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        onPressed: {
+                            fileDialog.open()
+                        }
+                    }
+                }
+                ButtonFilled {
+                    Layout.fillWidth: true
+                    function onPressed() {
+                        root.onSubmit()
+                    }
+
+                    text: "Submit"
+                }
             }
-        }
-        FileDialog {
-            id: fileDialog
-            title: "Please choose a file"
-            visible: false
-            fileMode: FileDialog.OpenFile
-            onAccepted: {
-                console.log("You chose: " + fileDialog.currentFile)
-            }
-            onRejected: {
-                console.log("Canceled")
-                // Qt.quit()
+            FileDialog {
+                id: fileDialog
+                title: "Please choose a file"
+                visible: false
+                fileMode: FileDialog.OpenFile
+                onAccepted: {
+                    image = fileDialog.currentFile
+                    imageChanged = true
+                    console.log("You chose: " + fileDialog.currentFile)
+                }
+                onRejected: {
+                    console.log("Canceled")
+                    // Qt.quit()
+                }
             }
         }
     }

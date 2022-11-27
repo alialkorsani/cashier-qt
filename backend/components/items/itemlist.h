@@ -7,14 +7,15 @@
 #include <QSqlError>
 #include <QPixmap>
 #include <QUrl>
+#include <QFile>
 #include <QBuffer>
+#include <QUUid>
 struct Item
 {
-QString id;
-QString category;
+int id;
+int category;
 QString name;
-QString itemColor;
-QString price;
+float price;
 QString image;
 
 };
@@ -41,12 +42,14 @@ signals:
     void preItemRemoved(int index);
     void postItemRemoved();
     void categoryIdChanged();
+    void dataChanged(int index);
 public slots:
     void setCategoryId(const int &newCategoryId);
 
     void appendItem(QVariantMap item);
 
-    void removeCompletedItems();
+    void removeItem(int index);
+
 private:
 QVector <Item> mItems;
 

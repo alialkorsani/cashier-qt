@@ -47,7 +47,6 @@ Popup {
 
                     category.id = _id
                     category.index = index
-                    console.log(image)
                 }
                 categoryList.appendItem(category)
                 popup.close()

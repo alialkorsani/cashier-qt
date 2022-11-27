@@ -102,7 +102,7 @@ Rectangle {
                         _id: model.id
                         name: model.name
                         price: model.price
-
+                        bgcolor: Theme.bgcolor.paper
                         image: model.image
                         function onClicked() {
                             var order = {

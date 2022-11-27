@@ -12,10 +12,9 @@ Rectangle {
 
     id: router
     function goBack() {}
-    property var category: ({
-                                "id": "48",
-                                "name": "pizza"
-                            })
+    property var category
+    property var contextMenuItem
+    property int contextMenuIndex
 
     color: Theme.bgcolor.main
     function goToItemsScreen() {}
@@ -34,15 +33,19 @@ Rectangle {
             id: header
             title: router.category.name
             hasSearch: true
-
             actions: ButtonFilled {
                 function onPressed() {
-                    popup.open()
+                    var popupComponent = Qt.createComponent(
+                                "CreateItemPopup.qml")
+                    var popup2 = popupComponent.createObject(router)
+                    popup2.open()
+                    popup2.closed.connect(function () {
+                        popup2.destroy(1)
+                    })
                 }
 
                 id: addButton
-
-                text: "Add Item"
+                text: "New Item"
             }
             hasBackButton: true
             function onBackButtonPressed() {
@@ -65,29 +68,70 @@ Rectangle {
                 name: model.name
                 price: model.price
                 image: model.image
+                bgcolor: contextMenuItem?.id
+                         === model.id ? Theme.action.active : Theme.bgcolor.paper
+
+                function onRightClicked() {
+                    contextMenuItem = model
+                    contextMenuIndex = index
+                    contextMenu.popup()
+                }
+                function onEntered() {
+                    if (!contextMenu.visible) {
+                        item.color = Theme.action.hover
+                    }
+                }
+                function onExited() {
+                    if (!contextMenu.visible) {
+
+                        item.color = Theme.bgcolor.paper
+                    }
+                }
             }
         }
     }
-
-    Popup {
-        background: Rectangle {
-            anchors.fill: parent
-            radius: 10
+    Menu {
+        id: contextMenu
+        onVisibleChanged: function () {
+            if (!contextMenu.visible) {
+                contextMenuItem = null
+            }
         }
-        clip: true
-        id: popup
-        width: 400
-        height: 380
+        background: ContextMenuBackground {}
+        ContextMenuItem {
+            value: "Edit"
+            function onItemPressed() {
+                var popupComponent = Qt.createComponent("CreateItemPopup.qml")
+                var popup2 = popupComponent.createObject(router)
+                popup2._id = contextMenuItem.id
+                popup2.index = contextMenuIndex
+                popup2.name = contextMenuItem.name
+                popup2.image = contextMenuItem.image
+                popup2.price = contextMenuItem.price
+                popup2.open()
+                popup2.closed.connect(function () {
+                    popup2.destroy(1)
+                })
+                contextMenu.close()
+            }
+        }
+        ContextMenuItem {
+            value: "Delete"
+            function onItemPressed() {
+                var popupComponent = Qt.createComponent(
+                            "../../components/DeleteConfirmation.qml")
+                var popup2 = popupComponent.createObject(router)
+                popup2.open()
+                popup2.closed.connect(function () {
+                    popup2.destroy(1)
+                })
+                popup2.confirm.connect(function () {
+                    console.log(contextMenuIndex)
+                    itemList.removeItem(contextMenuIndex)
+                    popup2.close()
+                })
 
-        parent: Overlay.overlay
-        x: Math.round((parent.width - width) / 2)
-        y: Math.round((parent.height - height) / 2)
-        modal: true
-        focus: true
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        contentItem: CreateItemPopup {
-            function onClose() {
-                popup.close()
+                contextMenu.close()
             }
         }
     }

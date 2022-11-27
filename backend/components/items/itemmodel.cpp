@@ -28,8 +28,6 @@ QVariant ItemModel::data(const QModelIndex &index, int role) const
         return QVariant(item.id);
     case name:
         return QVariant(item.name);
-    case itemColor:
-        return QVariant(item.itemColor);
     case price:
         return QVariant(item.price);
     case category:
@@ -50,19 +48,16 @@ bool ItemModel::setData(const QModelIndex &index, const QVariant &value, int rol
      Item item =mList->items().at(index.row());
     switch (role) {
     case id:
-         item.id=value.toString();
+         item.id=value.toInt();
         break;
     case name:
         item.name=value.toString();
         break;
-    case itemColor:
-        item.itemColor=value.toString();
-        break;
     case price:
-        item.price=value.toString();
+        item.price=value.toFloat();
         break;
     case category:
-        item.category=value.toString();
+        item.category=value.toInt();
         break;
     case image:
         item.image=value.toString();
@@ -89,7 +84,6 @@ QHash<int, QByteArray> ItemModel::roleNames() const
 QHash<int,QByteArray> names;
 names[id]="id";
 names[name]="name";
-names[itemColor]="itemColor";
 names[category]="category";
 names[price]="price";
 names[image]="image";
@@ -138,6 +132,12 @@ if(mList){
            endInsertRows();
 
             });
+    connect(mList,&ItemList::dataChanged,this,[=](int index){
+        QModelIndex topLeft = createIndex(0,0);
+        QModelIndex bottomRight = createIndex( rowCount() ,0);
+        emit dataChanged( topLeft, bottomRight );
+            });
+
     connect(mList,&ItemList::preItemRemoved,this,[=](int index){
             beginRemoveRows(QModelIndex(),index,index);
             });

@@ -15,7 +15,6 @@ public:
 enum {
     id,
     name,
-    itemColor,
     category,
     price,
     image
