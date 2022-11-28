@@ -59,7 +59,7 @@ Rectangle {
                 placeholderTextColor: Theme.text.placeHolder
                 placeholderText: qsTr(placeholder)
                 background: Rectangle {
-                    implicitWidth: parent.width
+                    // implicitWidth: parent.width
                     color: 'transparent'
                 }
             }

@@ -35,13 +35,8 @@ Rectangle {
                     id: header
                     title: "Menu"
                     hasSearch: true
-                    //                    actions: ButtonFilled {
-
-                    //                        id: addButton
-
-                    //                        text: "Add Category"
-                    //                    }
                 }
+                EmptyState {}
                 ListView {
                     Layout.preferredHeight: 40
                     Layout.fillWidth: true

@@ -57,6 +57,7 @@ qt_add_qml_module(appcashier
            components/ContextMenuBackground.qml
            components/ContextMenuItem.qml
            components/DeleteConfirmation.qml
+            components/EmptyState.qml
 
 
            #SCREENS.HOME
@@ -90,6 +91,7 @@ qt_add_qml_module(appcashier
            #images
            images/logo.png
            images/placeholderImage.png
+           images/empty.svg
 
            #icons
            icons/svg/home.svg

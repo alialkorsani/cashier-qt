@@ -45,7 +45,6 @@ ApplicationWindow {
             drawer.model.append(routes[key])
         }
     }
-
     Loader {
         id: loader
         anchors {
