@@ -13,6 +13,7 @@ Popup {
     property string image
     property int index
     property bool imageChanged: false
+    property bool isUpdate: false
     background: Rectangle {
         anchors.fill: parent
         radius: 10
@@ -41,10 +42,10 @@ Popup {
                 var category = {
                     "name": categoryInput.text,
                     "image": image,
-                    "imageChanged": imageChanged
+                    "imageChanged": imageChanged,
+                    "isUpdate": isUpdate
                 }
-                if (_id) {
-
+                if (isUpdate) {
                     category.id = _id
                     category.index = index
                 }

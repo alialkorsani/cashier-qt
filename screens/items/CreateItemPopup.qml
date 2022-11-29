@@ -14,6 +14,7 @@ Popup {
     property string image
     property int index
     property bool imageChanged: false
+    property bool isUpdate: false
     background: Rectangle {
         anchors.fill: parent
         radius: 10
@@ -44,9 +45,10 @@ Popup {
                     "name": categoryInput.text,
                     "price": priceInput.text,
                     "image": image,
-                    "imageChanged": imageChanged
+                    "imageChanged": imageChanged,
+                    "isUpdate": isUpdate
                 }
-                if (_id) {
+                if (isUpdate) {
 
                     item.id = _id
                     item.index = index

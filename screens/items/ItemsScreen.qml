@@ -103,6 +103,7 @@ Rectangle {
             function onItemPressed() {
                 var popupComponent = Qt.createComponent("CreateItemPopup.qml")
                 var popup2 = popupComponent.createObject(router)
+                popup2.isUpdate = true
                 popup2._id = contextMenuItem.id
                 popup2.index = contextMenuIndex
                 popup2.name = contextMenuItem.name

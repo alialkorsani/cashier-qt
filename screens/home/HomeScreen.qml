@@ -30,13 +30,12 @@ Rectangle {
                     rightMargin: 10
                 }
                 AppBar {
-
                     Layout.fillWidth: true
                     id: header
                     title: "Menu"
                     hasSearch: true
                 }
-                EmptyState {}
+                //                EmptyState {}
                 ListView {
                     Layout.preferredHeight: 40
                     Layout.fillWidth: true

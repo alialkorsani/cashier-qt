@@ -41,7 +41,7 @@ void ItemList::appendItem(QVariantMap item)
  QString imagePath=item.value("image").toString();
  int id= item.value("id").toInt();
  int index=item.value("index").toInt();
- const bool isUpdate=!item.value("id").isNull();
+ const bool isUpdate=item.value("isUpdate").toBool();
 
 qInfo()<<"id:"<<item.value("id");
 if(!isUpdate){

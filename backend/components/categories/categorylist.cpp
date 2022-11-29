@@ -53,9 +53,9 @@ void CategoryList::appendItem(QVariantMap item)
  QString name=item.value("name").toString();
  int id=item.value("id").toInt();
  int index=item.value("index").toInt();
- const bool isUpdate=!item.value("id").isNull();
-
-
+ const bool isUpdate=item.value("isUpdate").toBool();
+qInfo()<<"isUpdate:"<<isUpdate;
+qInfo()<<"id:"<<id;
 if(!isUpdate){
  emit preItemAppended();
 }
@@ -94,11 +94,11 @@ if(!isUpdate){
 
    if(query.exec()){
 
-     if(isUpdate){
+     if(!isUpdate){
       id= query.lastInsertId().toInt();
       }
        CategoryItem newItem={
-      id,
+       id,
        name,
        imagePath,
      };
