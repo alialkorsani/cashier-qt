@@ -4,7 +4,7 @@
 #include <QAbstractListModel>
 
 class CurrentOrderList;
-
+class OrderList;
 class CurrentOrderModel : public QAbstractListModel
 {
     Q_OBJECT
@@ -39,6 +39,7 @@ public:
 private:
 
    CurrentOrderList *mList;
+   OrderList *oList;
 };
 
 #endif // CURRENTORDERMODEL_H

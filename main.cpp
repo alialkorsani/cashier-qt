@@ -44,10 +44,14 @@ qInfo()<<"connected to database";
    ItemList itemList;
    CurrentOrderList currentOrderList;
    OrderList orderList;
+
+   QObject::connect(&currentOrderList,&CurrentOrderList::itemInserted,&orderList,&OrderList::appendItem);
+
 engine.rootContext()->setContextProperty("categoryList",&categoryList);
 engine.rootContext()->setContextProperty("itemList",&itemList);
 engine.rootContext()->setContextProperty("currentOrderList",&currentOrderList);
 engine.rootContext()->setContextProperty("orderList",&orderList);
+
 
 //QList<Category *> list= categories.categories() ;
 //list.append(new Category("1","ali","#000","x"));

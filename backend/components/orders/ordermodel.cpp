@@ -5,6 +5,8 @@ OrderModel::OrderModel(QObject *parent)
     : QAbstractListModel(parent)
     ,mList(nullptr)
 {
+
+
 }
 
 int OrderModel::rowCount(const QModelIndex &parent) const
@@ -51,7 +53,7 @@ bool OrderModel::setData(const QModelIndex &index, const QVariant &value, int ro
      Order item =mList->items().at(index.row());
     switch (role) {
     case id:
-         item.id=value.toString();
+         item.id=value.toInt();
         break;
     case totalPrice:
         item.totalPrice=value.toFloat();
@@ -104,6 +106,18 @@ OrderList *OrderModel::list() const
     return mList;
 }
 
+
+
+
+
+void OrderModel::appendOrder()
+{
+
+}
+
+
+
+
 void OrderModel::setList(OrderList *list)
 {
     beginResetModel();
@@ -111,16 +125,18 @@ void OrderModel::setList(OrderList *list)
     {
         mList->disconnect(this);
     }
-mList=list;
-if(mList){
-    connect(mList,&OrderList::preItemAppended,this,[=](){
-        const int index=mList->items().size();
-        beginInsertRows(QModelIndex(),index,index);
-    });
+    mList=list;
+    if(mList){
 
-    connect(mList,&OrderList::postItemAppended,this,[=](){
-             endInsertRows();
-            });
+        connect(mList,&OrderList::preItemAppended,this,[=](){
+            const int index=mList->items().size();
+            beginInsertRows(QModelIndex(),index,index);
+        });
+
+        connect(mList,&OrderList::postItemAppended,this,[=](){
+               endInsertRows();
+
+                });
     connect(mList,&OrderList::preItemRemoved,this,[=](int index){
             beginRemoveRows(QModelIndex(),index,index);
             });

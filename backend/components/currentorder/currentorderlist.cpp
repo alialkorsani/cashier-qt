@@ -115,19 +115,31 @@ emit preItemAppended();
 void CurrentOrderList::submitOrder()
 {
 
- QSqlQuery orderQuery ;
-QDateTime date = QDateTime::currentDateTime();
+QSqlQuery orderQuery ;
+QDateTime currentDate = QDateTime::currentDateTime();
+QString date=currentDate.toString("yyyy-M-dd HH:mm");
+
   orderQuery.prepare("INSERT INTO orders (totalPrice,date,orderNumber,orderType) VALUES (:totalPrice,:date,:orderNumber,:orderType)");
   orderQuery.bindValue(":totalPrice", m_totalPrice);
-  orderQuery.bindValue(":date", date.toString("yyyy-M-dd HH:mm"));
+  orderQuery.bindValue(":date", date);
   orderQuery.bindValue(":orderNumber", m_orderNumber);
-    orderQuery.bindValue(":orderType",m_orderType);
+  orderQuery.bindValue(":orderType",m_orderType);
   if(!orderQuery.exec()){
             qDebug() << orderQuery.lastError().text();
             return;
         }
 
-int orderId= orderQuery.lastInsertId().toInt();
+  int orderId= orderQuery.lastInsertId().toInt();
+  //QString id=orderQuery.lastInsertId().toString();
+  Order order;
+  order.id=orderId;
+  order.orderNumber=m_orderNumber;
+  order.orderType=m_orderType;
+  order.date=date;
+  order.totalPrice=m_totalPrice;
+
+   emit itemInserted(order);
+
  QSqlQuery query ;
 
     query.prepare("INSERT INTO order_items (name,itemId,categoryId,count,notes,price,discount,orderId) VALUES (:name,:itemId,:categoryId,:count,:notes,:price,:discount,:orderId)");

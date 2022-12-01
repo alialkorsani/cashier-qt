@@ -8,7 +8,7 @@ OrderList::OrderList(QObject *parent)
     if(query.exec("SELECT * FROM orders ORDER BY id DESC")){
 
         while(query.next()){
-            QString id= query.value( 0 ).toString();
+            int id= query.value( 0 ).toInt();
             float totalPrice =query.value( 1 ).toFloat();
             QString date=query.value( 2 ).toString();
             int orderNumber=query.value( 3 ).toInt();
@@ -24,6 +24,7 @@ OrderList::OrderList(QObject *parent)
       }else {
         qInfo()<<"query error"<<query.lastError().text();
       }
+
 
 }
 
@@ -57,11 +58,17 @@ mItems[index]=item;
 return true;
 }
 
-void OrderList::appendItem(Order item)
+void OrderList::appendItem(Order order)
 {
-qInfo()<<"append called";
+  emit  preItemAppended();
+    mItems.append(order);
+    std::reverse(mItems.begin(), mItems.end());
+
+   emit postItemAppended();
 }
 void OrderList::removeCompletedItem()
 {
 
 }
+
+

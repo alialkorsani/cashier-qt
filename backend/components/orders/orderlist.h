@@ -9,18 +9,11 @@
 #include <QByteArray>
 #include <QUrl>
 #include <QBuffer>
+#include "backend/components/orderItems/orderitem.h"
+#include "order.h"
 
 
-struct Order
-{
-   QString id;
-   float totalPrice;
-   QString date;
-   int orderNumber;
-   float  discount;
-   QString orderType;
 
-};
 class OrderList : public QObject
 {
     Q_OBJECT
@@ -36,7 +29,7 @@ signals:
       void preItemRemoved(int index);
       void postItemRemoved();
 public slots:
-    void appendItem(Order item);
+    void appendItem(Order order);
     void removeCompletedItem();
 private:
 

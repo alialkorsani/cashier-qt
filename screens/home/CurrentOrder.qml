@@ -16,7 +16,6 @@ Rectangle {
         height: parent.height
         spacing: 8
         RowLayout {
-
             Text {
                 Layout.fillWidth: true
                 color: Theme.text.secondary

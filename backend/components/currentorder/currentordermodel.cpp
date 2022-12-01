@@ -1,9 +1,13 @@
 #include "currentordermodel.h"
 #include "currentorderlist.h"
+#include "../orders/orderlist.h"
 CurrentOrderModel::CurrentOrderModel(QObject *parent)
     : QAbstractListModel(parent),
       mList(nullptr)
+
 {
+
+
 }
 
 int CurrentOrderModel::rowCount(const QModelIndex &parent) const

@@ -12,8 +12,9 @@
 #include <QVector>
 #include <QVariantMap>
 #include <QDateTime>
-#include "../orders/orderitem.h"
-
+#include "../orderItems/orderitem.h"
+#include "../orders/order.h"
+class OrderList;
 class CurrentOrderList : public QObject
 {
     Q_OBJECT
@@ -49,6 +50,9 @@ signals:
     void orderTypeChanged();
 
     void orderNumberChanged();
+
+    void itemInserted(Order order);
+
 
 public slots:
     void appendItem(QVariantMap item);

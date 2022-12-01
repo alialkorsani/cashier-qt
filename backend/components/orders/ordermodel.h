@@ -1,12 +1,16 @@
 #ifndef ORDERMODEL_H
 #define ORDERMODEL_H
-
 #include <QAbstractListModel>
 class OrderList;
+class CurrentOrderList;
+
 class OrderModel : public QAbstractListModel
 {
     Q_OBJECT
- Q_PROPERTY(OrderList *list READ list WRITE setList CONSTANT)
+  Q_PROPERTY(OrderList *list READ list WRITE setList CONSTANT)
+    CurrentOrderList *currentOrder;
+
+
 public:
     explicit OrderModel(QObject *parent = nullptr);
 
@@ -34,10 +38,14 @@ public:
     OrderList *list() const ;
     void setList(OrderList *list);
 
+
+
+public slots:
+
+    void appendOrder();
 private:
 
     OrderList *mList;
-
 
 };
 
