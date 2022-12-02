@@ -3,6 +3,7 @@ import QtQuick.Layouts
 
 import "../theme"
 import "../icons"
+import "../utils/format.js" as Format
 
 Rectangle {
     id: item
@@ -63,7 +64,7 @@ Rectangle {
         Text {
             font.bold: Font.Bold
             font.pixelSize: 10
-            text: model.price
+            text: Format.toCurrency(model.price)
         }
         Rectangle {
             Layout.preferredHeight: 30

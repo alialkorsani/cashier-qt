@@ -28,7 +28,10 @@ qt_add_executable(appcashier
      backend/components/orders/orderlist.h
      backend/components/orders/orderlist.cpp
 
-      backend/components/orderitems/orderitem.h
+     backend/components/orderitems/orderitem.h
+     backend/components/orderItems/orderitemsmodel.h
+     backend/components/orderItems/orderitemsmodel.cpp
+
 
      backend/components/currentorder/currentordermodel.h
      backend/components/currentorder/currentordermodel.cpp
@@ -59,7 +62,7 @@ qt_add_qml_module(appcashier
            components/ContextMenuBackground.qml
            components/ContextMenuItem.qml
            components/DeleteConfirmation.qml
-            components/EmptyState.qml
+           components/EmptyState.qml
 
 
            #SCREENS.HOME
@@ -76,15 +79,20 @@ qt_add_qml_module(appcashier
            screens/items/ItemsScreen.qml
            screens/items/CreateItemPopup.qml
 
-           #ORDERS.HOME
+           #ORDERS.ORDERS
            screens/orders/Stack.qml
            screens/orders/OrdersScreen.qml
+            screens/orders/OrderItemsScreen.qml
 
 
            #OTHERS
            theme/theme.qml
            icons/Icon.qml
            icons/IconVault.qml
+
+
+
+           utils/format.js
       RESOURCES
 
            theme/qmldir

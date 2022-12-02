@@ -4,6 +4,7 @@ import "../../theme"
 import "../../components"
 import CurrentOrderModel
 import "../../icons"
+import "../../utils/format.js" as Format
 
 Rectangle {
     anchors.fill: parent
@@ -136,7 +137,7 @@ Rectangle {
                     }
                     Text {
 
-                        text: totalPrice
+                        text: Format.toCurrency(totalPrice)
                     }
                 }
                 RowLayout {

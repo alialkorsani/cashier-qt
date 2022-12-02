@@ -7,6 +7,7 @@ import CategoryModel
 import "../../theme"
 import "../../icons"
 import "../../components"
+import "../../utils/format.js" as Format
 
 Rectangle {
 
@@ -66,7 +67,7 @@ Rectangle {
             delegate: ItemCard {
                 _id: model.id
                 name: model.name
-                price: model.price
+                price: Format.toCurrency(model.price)
                 image: model.image
                 bgcolor: contextMenuItem?.id
                          === model.id ? Theme.action.active : Theme.bgcolor.paper

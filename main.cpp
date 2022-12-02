@@ -6,10 +6,15 @@
 #include <QList>
 #include "backend/components/items/itemmodel.h"
 #include "backend/components/items/itemlist.h"
+
 #include "backend/components/categories/categorymodel.h"
 #include "backend/components/categories/categorylist.h"
+
 #include "backend/components/orders/ordermodel.h"
 #include "backend/components/orders/orderlist.h"
+
+#include "backend/components/orderItems/orderitemsmodel.h"
+
 
 #include "backend/components/currentorder/currentordermodel.h"
 #include "backend/components/currentorder/currentorderlist.h"
@@ -24,7 +29,9 @@ int main(int argc, char *argv[])
     qmlRegisterType<CategoryModel>("CategoryModel",1,0,"CategoryModel");
     qmlRegisterType<ItemModel>("ItemModel",1,0,"ItemModel");
     qmlRegisterType<OrderModel>("OrderModel",1,0,"OrderModel");
+    qmlRegisterType<OrderItemsModel>("OrderItemsModel",1,0,"OrderItemsModel");
     qmlRegisterType<CurrentOrderModel>("CurrentOrderModel",1,0,"CurrentOrderModel");
+
     qmlRegisterUncreatableType<CategoryList>("CategoryList",1,0,"CategoryList","CategoryList should not be created in qml");
     qmlRegisterUncreatableType<ItemList>("ItemList",1,0,"ItemList","ItemList should not be created in qml");
     qmlRegisterUncreatableType<CurrentOrderList>("CurrentOrderList",1,0,"CurrentOrderList","CurrentOrderList should not be created in qml");

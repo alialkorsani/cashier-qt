@@ -4,12 +4,13 @@ import QtQuick.Layouts
 import "../../theme"
 import "../../icons"
 import "../../components"
+import "../../utils/format.js" as Format
 import OrderModel
 
 Rectangle {
     id: router
     color: Theme.bgcolor.main
-    function goToItemsScreen() {}
+    function goToOrderItemsScreen(order) {}
 
     ColumnLayout {
         anchors {
@@ -122,7 +123,14 @@ Rectangle {
 
                     Text {
                         Layout.fillWidth: true
-                        text: model.totalPrice
+                        text: Format.toCurrency(model.totalPrice)
+                    }
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onPressed: {
+
+                        goToOrderItemsScreen(model.id)
                     }
                 }
             }

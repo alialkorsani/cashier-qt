@@ -14,11 +14,20 @@ Item {
     Component {
         id: ordersScreen
 
-        OrdersScreen {//            function goToItemsScreen(category) {
-            //                stack.push(itemsScreen, {
-            //                               "category": category
-            //                           })
-            //            }
+        OrdersScreen {
+            function goToOrderItemsScreen(order) {
+                stack.push(orderItemsScreen, {
+                               "order": order
+                           })
+            }
+        }
+    }
+    Component {
+        id: orderItemsScreen
+        OrderItemsScreen {
+            function goBack() {
+                stack.pop()
+            }
         }
     }
 }

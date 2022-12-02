@@ -21,6 +21,7 @@ class CurrentOrderList : public QObject
     Q_PROPERTY(float totalPrice READ totalPrice WRITE setTotalPrice NOTIFY totalPriceChanged)
     Q_PROPERTY(QString orderType READ orderType WRITE setOrderType NOTIFY orderTypeChanged)
     Q_PROPERTY(int orderNumber READ orderNumber WRITE setOrderNumber  NOTIFY orderNumberChanged)
+    Q_PROPERTY(float discount READ discount WRITE setDiscount NOTIFY discountChanged)
 
 public:
     explicit CurrentOrderList(QObject *parent = nullptr);
@@ -35,6 +36,9 @@ public:
 
       int orderNumber() const;
       void setOrderNumber(int newOrderNumber);
+
+      float discount() const;
+      void setDiscount(float newDiscount);
 
 signals:
     void preCategoryChanged();
@@ -54,6 +58,8 @@ signals:
     void itemInserted(Order order);
 
 
+    void discountChanged();
+
 public slots:
     void appendItem(QVariantMap item);
     void submitOrder();
@@ -67,6 +73,7 @@ QVector<OrderItem> mItems;
 float m_totalPrice=0.0;
 QString m_orderType="Dine in";
 int m_orderNumber=1;
+float m_discount=0;
 };
 
 #endif // CURRENTORDERLIST_H

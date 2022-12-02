@@ -58,8 +58,6 @@ bool CurrentOrderList::setItemAt(int index, const OrderItem &item)
 //}
 const OrderItem &oldItem=mItems.at(index);
 
- qInfo()<<"oldItem"<<oldItem.count;
-  qInfo()<<"item"<<item.count;
 if(oldItem.id==item.id
       &&  oldItem.name==item.name
         &&  oldItem.itemId==item.itemId
@@ -67,7 +65,7 @@ if(oldItem.id==item.id
          &&  oldItem.count==item.count
          &&  oldItem.notes==item.notes
          &&  oldItem.price==item.price
-         &&  oldItem.discount==item.discount
+
 ){
 
     return false;
@@ -105,7 +103,7 @@ emit preItemAppended();
          item["count"].toInt(),
          item["notes"].toString(),
          item["price"].toInt(),
-         item["discount"].toInt(),
+
         };
         mItems.append(newItem);
         setTotalPrice(m_totalPrice + item["price"].toInt());
@@ -119,24 +117,27 @@ QSqlQuery orderQuery ;
 QDateTime currentDate = QDateTime::currentDateTime();
 QString date=currentDate.toString("yyyy-M-dd HH:mm");
 
-  orderQuery.prepare("INSERT INTO orders (totalPrice,date,orderNumber,orderType) VALUES (:totalPrice,:date,:orderNumber,:orderType)");
+  orderQuery.prepare("INSERT INTO orders (totalPrice,date,orderNumber,discount,orderType) VALUES (:totalPrice,:date,:orderNumber,:discount,:orderType)");
   orderQuery.bindValue(":totalPrice", m_totalPrice);
   orderQuery.bindValue(":date", date);
   orderQuery.bindValue(":orderNumber", m_orderNumber);
   orderQuery.bindValue(":orderType",m_orderType);
+  orderQuery.bindValue(":discount",m_discount);
+
   if(!orderQuery.exec()){
             qDebug() << orderQuery.lastError().text();
             return;
         }
 
   int orderId= orderQuery.lastInsertId().toInt();
-  //QString id=orderQuery.lastInsertId().toString();
+
   Order order;
   order.id=orderId;
   order.orderNumber=m_orderNumber;
   order.orderType=m_orderType;
   order.date=date;
   order.totalPrice=m_totalPrice;
+  order.discount=m_discount;
 
    emit itemInserted(order);
 
@@ -227,4 +228,17 @@ void CurrentOrderList::setOrderNumber(int newOrderNumber)
         return;
     m_orderNumber = newOrderNumber;
     emit orderNumberChanged();
+}
+
+float CurrentOrderList::discount() const
+{
+    return m_discount;
+}
+
+void CurrentOrderList::setDiscount(float newDiscount)
+{
+    if (qFuzzyCompare(m_discount, newDiscount))
+        return;
+    m_discount = newDiscount;
+    emit discountChanged();
 }

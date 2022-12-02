@@ -6,6 +6,7 @@ import CategoryModel
 import "../../theme"
 import "../../icons"
 import "../../components"
+import "../../utils/format.js" as Format
 
 Rectangle {
 
@@ -95,7 +96,7 @@ Rectangle {
                     delegate: ItemCard {
                         _id: model.id
                         name: model.name
-                        price: model.price
+                        price: Format.toCurrency(model.price)
                         bgcolor: Theme.bgcolor.paper
                         image: model.image
                         function onClicked() {
