@@ -31,7 +31,8 @@ qt_add_executable(appcashier
      backend/components/orderitems/orderitem.h
      backend/components/orderItems/orderitemsmodel.h
      backend/components/orderItems/orderitemsmodel.cpp
-
+     backend/components/orderItems/orderitemslist.h
+     backend/components/orderItems/orderitemslist.cpp
 
      backend/components/currentorder/currentordermodel.h
      backend/components/currentorder/currentordermodel.cpp

@@ -5,13 +5,14 @@
 
 struct OrderItem
 {
-  QString  id;
+  int  id;
   QString  name;
-  QString itemId;
-  QString  categoryId;
+  int itemId;
+  int  categoryId;
   int  count;
   QString  notes;
-  int  price;
+  float  price;
+   int  orderId;
   int  discount;
 
 };

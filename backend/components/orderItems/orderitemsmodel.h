@@ -2,19 +2,22 @@
 #define ORDERITEMSMODEL_H
 
 #include <QAbstractListModel>
-
+class OrderItemsList;
 class OrderItemsModel : public QAbstractListModel
 {
     Q_OBJECT
-
+  Q_PROPERTY(OrderItemsList *list READ list WRITE setList CONSTANT)
 public:
     explicit OrderItemsModel(QObject *parent = nullptr);
 enum {
     id,
     name,
     count,
+    itemId,
+    categoryId,
     notes,
     price,
+    orderId,
     discount
 
 };
@@ -30,7 +33,11 @@ enum {
     Qt::ItemFlags flags(const QModelIndex& index) const override;
    virtual QHash<int,QByteArray> roleNames() const override ;
 
+    OrderItemsList *list() const;
+    void setList(OrderItemsList *list);
+
 private:
+    OrderItemsList *mList = nullptr;
 };
 
 #endif // ORDERITEMSMODEL_H

@@ -28,7 +28,6 @@ public:
     explicit ItemList(QObject *parent = nullptr);
     QVector<Item> items() const;
     bool setItemAt(int index,const Item &item);
-
     const int &categoryId() const;
 
 

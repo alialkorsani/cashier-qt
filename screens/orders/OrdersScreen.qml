@@ -128,9 +128,9 @@ Rectangle {
                 }
                 MouseArea {
                     anchors.fill: parent
-                    onPressed: {
-
-                        goToOrderItemsScreen(model.id)
+                    onClicked: {
+                        orderItemsList.orderId = model.id
+                        goToOrderItemsScreen(model)
                     }
                 }
             }

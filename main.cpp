@@ -14,6 +14,7 @@
 #include "backend/components/orders/orderlist.h"
 
 #include "backend/components/orderItems/orderitemsmodel.h"
+#include "backend/components/orderItems/orderitemslist.h"
 
 
 #include "backend/components/currentorder/currentordermodel.h"
@@ -36,6 +37,8 @@ int main(int argc, char *argv[])
     qmlRegisterUncreatableType<ItemList>("ItemList",1,0,"ItemList","ItemList should not be created in qml");
     qmlRegisterUncreatableType<CurrentOrderList>("CurrentOrderList",1,0,"CurrentOrderList","CurrentOrderList should not be created in qml");
     qmlRegisterUncreatableType<OrderList>("OrderList",1,0,"OrderList","CurrentOrderList should not be created in qml");
+    qmlRegisterUncreatableType<OrderItemsList>("OrderItemsList",1,0,"OrderItemsList","OrderItemsList should not be created in qml");
+
 
 
     QGuiApplication app(argc, argv);
@@ -51,6 +54,7 @@ qInfo()<<"connected to database";
    ItemList itemList;
    CurrentOrderList currentOrderList;
    OrderList orderList;
+   OrderItemsList orderItemsList;
 
    QObject::connect(&currentOrderList,&CurrentOrderList::itemInserted,&orderList,&OrderList::appendItem);
 
@@ -58,6 +62,8 @@ engine.rootContext()->setContextProperty("categoryList",&categoryList);
 engine.rootContext()->setContextProperty("itemList",&itemList);
 engine.rootContext()->setContextProperty("currentOrderList",&currentOrderList);
 engine.rootContext()->setContextProperty("orderList",&orderList);
+engine.rootContext()->setContextProperty("orderItemsList",&orderItemsList);
+
 
 
 //QList<Category *> list= categories.categories() ;

@@ -88,7 +88,7 @@ void CurrentOrderList::appendItem(QVariantMap item)
 
 
 for(int i=0;i< mItems.size();i++){
-    if(mItems.at(i).id==item["id"].toString()){
+    if(mItems.at(i).id==item["id"].toInt()){
        return;
     }
 }
@@ -96,13 +96,13 @@ for(int i=0;i< mItems.size();i++){
 
 emit preItemAppended();
     OrderItem newItem={
-         item["id"].toString(),
+         item["id"].toInt(),
          item["name"].toString(),
-         item["itemId"].toString(),
-         item["categoryId"].toString(),
+         item["itemId"].toInt(),
+         item["categoryId"].toInt(),
          item["count"].toInt(),
          item["notes"].toString(),
-         item["price"].toInt(),
+         item["price"].toFloat(),
 
         };
         mItems.append(newItem);
