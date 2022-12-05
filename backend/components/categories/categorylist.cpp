@@ -44,6 +44,8 @@ emit dataChanged(index);
 return true;
 }
 
+
+
 void CategoryList::appendItem(QVariantMap item)
 {
     QString  IMAGES_PATH="backend/uploads/";

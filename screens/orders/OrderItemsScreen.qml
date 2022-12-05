@@ -6,7 +6,9 @@ import OrderItemsModel
 import "../../theme"
 import "../../icons"
 import "../../components"
+import "../../models"
 import "../../utils/format.js" as Format
+import "../../utils/model.js" as Model
 
 Rectangle {
 
@@ -18,7 +20,9 @@ Rectangle {
     function onBackButtonPressed() {
         router.goBack()
     }
-
+    OrderTypes {
+        id: orderTypes
+    }
     ColumnLayout {
         anchors {
             fill: parent
@@ -28,7 +32,7 @@ Rectangle {
         AppBar {
             Layout.fillWidth: true
             id: header
-            title: "Order " + router.order?.id
+            title: "Order " + order?.id
             hasSearch: true
             actions: ButtonFilled {
                 function onPressed() {
@@ -55,100 +59,176 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: 500
             Layout.fillHeight: true
-
             id: gridView
             spacing: 2
             model: OrderItemsModel {
                 list: orderItemsList
             }
-            header: Rectangle {
+            header: Row {
+                spacing: 5
                 height: childrenRect.height + 20
                 width: gridView.width
-                color: "transparent"
-
-                Row {
-
-                    spacing: 2
-                    Text {
-                        text: "Order Date "
-                        font.pixelSize: 16
-                    }
-                    Text {
-                        text: Qt.formatDate(order.date, "dd.MM.yyyy")
-                        font.pixelSize: 16
-                        color: Theme.text.secondary
-                    }
-
-                    Rectangle {
-                        width: 20
-                        height: 16
-                        color: "transparent"
+                Rectangle {
+                    width: childrenRect.width + 10
+                    height: 30
+                    color: Theme.primary.light
+                    radius: 20
+                    clip: true
+                    anchors.verticalCenter: parent.verticalCenter
+                    Row {
+                        width: childrenRect.width + 10
+                        spacing: 2
                         Rectangle {
-                            width: 1
-                            height: parent.height
+                            width: 30
+                            height: 30
+                            anchors.verticalCenter: parent.verticalCenter
+                            color: 'transparent'
+                            Icon {
+                                anchors.centerIn: parent
+                                name: IconVault['dineIn']
+                            }
+                        }
 
-                            anchors.centerIn: parent
-                            color: Theme.text.secondary
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: Model.find(orderTypes, function (item) {
+                                return item._id === order.orderType
+                            }).name
+                            color: Theme.primary.dark
                         }
                     }
-                    Text {
-                        text: Qt.formatDateTime(order.date, "hh:mm ap")
-                        font.pixelSize: 16
+                }
+                Rectangle {
+                    width: 30
+                    height: 30
+                    color: "transparent"
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Qt.formatDate(order.date, "dd.MM.yyyy")
+                    font.pixelSize: 16
+                    color: Theme.text.secondary
+                }
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 20
+                    height: 16
+                    color: "transparent"
+                    Rectangle {
+                        width: 1
+                        height: parent.height
+                        anchors.centerIn: parent
                         color: Theme.text.secondary
                     }
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Qt.formatDateTime(order.date, "hh:mm ap")
+                    font.pixelSize: 16
+                    color: Theme.text.secondary
                 }
             }
             delegate: Rectangle {
                 radius: 5
-                clip: true
-                height: 70
-                width: gridView.width - 4
+                height: 60
+                width: gridView.width
                 color: Theme.bgcolor.paper
                 RowLayout {
                     anchors.fill: parent
                     spacing: 2
-                    Rectangle {
-                        Layout.fillHeight: true
-                        Layout.preferredWidth: 70
-                        Image {
-                            anchors.centerIn: parent
-                            source: "qrc:/cashier/images/placeholderImage.png"
-                            sourceSize.height: 70
-                            sourceSize.width: 70
-                            smooth: true
-                            fillMode: Image.PreserveAspectCrop
-                        }
+                    anchors.rightMargin: 10
+                    Image {
+                        Layout.preferredHeight: 50
+                        Layout.preferredWidth: 50
+
+                        source: "qrc:/cashier/images/placeholderImage.png"
+                        sourceSize.height: 50
+                        sourceSize.width: 50
+                        smooth: true
+                        fillMode: Image.PreserveAspectCrop
                     }
+
                     Rectangle {
+                        color: "transparent"
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         ColumnLayout {
+                            width: parent.width
                             spacing: 2
                             anchors.verticalCenter: parent.verticalCenter
                             Text {
+                                Layout.fillWidth: true
                                 font.pixelSize: 16
                                 text: model.name
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                font.pixelSize: 12
+                                color: Theme.primary.main
+                                text: Format.toCurrency(model.price)
                             }
                             Text {
                                 font.pixelSize: 12
                                 text: model.notes
                                 color: Theme.text.secondary
                             }
-                            Text {
-                                font.pixelSize: 16
-                                color: Theme.primary.main
-                                text: Format.toCurrency(model.price)
-                            }
                         }
                     }
                     Rectangle {
-                        Layout.preferredWidth: 50
-                        Layout.fillHeight: true
+                        Layout.preferredHeight: 40
+                        Layout.preferredWidth: 40
+                        color: Theme.bgcolor.main
+                        radius: 5
                         Text {
-                            font.pixelSize: 16
                             anchors.centerIn: parent
+                            font.pixelSize: 16
                             color: Theme.text.primary
                             text: model.count
+                        }
+                    }
+                }
+            }
+
+            footer: Rectangle {
+                height: childrenRect.height + 40
+                width: gridView.width
+                color: "transparent"
+                Column {
+                    spacing: 10
+
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: parent.right
+                    RowLayout {
+                        spacing: 10
+
+                        Text {
+                            Layout.preferredWidth: 100
+                            text: "Total"
+                            font.pixelSize: 16
+                            font.bold: Font.Bold
+                            color: Theme.text.secondary
+                        }
+                        Text {
+                            text: Format.toCurrency(order?.totalPrice)
+                            color: Theme.primary.main
+                            font.pixelSize: 16
+                        }
+                    }
+                    RowLayout {
+                        spacing: 10
+
+                        Text {
+                            Layout.preferredWidth: 100
+                            text: "Discount"
+                            font.pixelSize: 16
+                            font.bold: Font.Bold
+                            color: Theme.text.secondary
+                        }
+                        Text {
+                            text: Format.toCurrency(order?.discount)
+                            color: Theme.primary.main
+                            font.pixelSize: 16
                         }
                     }
                 }

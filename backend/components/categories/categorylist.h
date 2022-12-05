@@ -26,6 +26,7 @@ public:
 QVector<CategoryItem> items() const ;
  bool setItemAt(int index,CategoryItem &item);
 
+
 signals:
     void preItemAppended();
     void postItemAppended();
@@ -38,6 +39,7 @@ signals:
 public slots:
     void appendItem(QVariantMap item);
     void removeItem(int index);
+
 
 private:
 

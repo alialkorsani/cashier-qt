@@ -52,7 +52,7 @@ public slots:
 private:
 QVector <Item> mItems;
 
-int m_categoryId;
+int m_categoryId=-1;
 };
 
 #endif // ITEMLIST_H

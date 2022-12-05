@@ -3,15 +3,20 @@ import QtQuick.Controls 2.5
 import QtQuick.Layouts
 import "../../theme"
 import "../../icons"
+import "../../models"
 import "../../components"
 import "../../utils/format.js" as Format
+import "../../utils/model.js" as Model
+
 import OrderModel
 
 Rectangle {
     id: router
     color: Theme.bgcolor.main
     function goToOrderItemsScreen(order) {}
-
+    OrderTypes {
+        id: orderTypes
+    }
     ColumnLayout {
         anchors {
             fill: parent
@@ -84,6 +89,7 @@ Rectangle {
                 }
             }
         }
+
         ListView {
             clip: true
             Layout.fillWidth: true
@@ -110,7 +116,10 @@ Rectangle {
                     }
                     Text {
                         Layout.preferredWidth: 100
-                        text: model.orderType
+                        text: Model.find(orderTypes, function (item) {
+                            console.log(item.name)
+                            return item._id === model.orderType
+                        }).name
                     }
                     Text {
                         Layout.preferredWidth: 150

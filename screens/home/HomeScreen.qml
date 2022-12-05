@@ -10,12 +10,14 @@ import "../../utils/format.js" as Format
 
 Rectangle {
 
-    property int category: itemList.categoryId
+    property int category: itemList?.categoryId
 
     anchors.fill: parent
     id: router
     color: Theme.bgcolor.main
-
+    Component.onCompleted: {
+        console.log("category", category)
+    }
     RowLayout {
         height: parent.height
         width: parent.width
@@ -36,7 +38,7 @@ Rectangle {
                     title: "Menu"
                     hasSearch: true
                 }
-                //                EmptyState {}
+
                 ListView {
                     Layout.preferredHeight: 40
                     Layout.fillWidth: true
@@ -57,7 +59,6 @@ Rectangle {
 
                         RowLayout {
                             id: rowChild
-
                             Image {
                                 anchors.leftMargin: 5
                                 Layout.alignment: Qt.AlignVCenter
@@ -82,7 +83,11 @@ Rectangle {
                         }
                     }
                 }
-
+                EmptyState {
+                    visible: gridView.count === 0
+                    title: "No items found"
+                    subtitle: "current category has no items"
+                }
                 GridView {
                     clip: true
                     Layout.fillWidth: true

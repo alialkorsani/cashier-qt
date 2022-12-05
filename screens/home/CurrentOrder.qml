@@ -5,6 +5,7 @@ import "../../components"
 import CurrentOrderModel
 import "../../icons"
 import "../../utils/format.js" as Format
+import "../../models"
 
 Rectangle {
     anchors.fill: parent
@@ -31,7 +32,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: currentOrderList.orderNumber
+                text: currentOrderList?.orderNumber
             }
             Text {
 
@@ -42,36 +43,21 @@ Rectangle {
             Layout.preferredHeight: 5
         }
         ListView {
-
             Layout.preferredHeight: 40
             Layout.fillWidth: true
-
             spacing: 4
             clip: true
-            model: ListModel {
-                ListElement {
-                    _id: "dineIn"
-                    name: "Dine in"
-                }
-                ListElement {
-                    _id: "takeAway"
-                    name: "Take away"
-                }
-                ListElement {
-                    _id: "delivery"
-                    name: "Delivery"
-                }
-            }
+            model: OrderTypes {}
+
             orientation: ListView.Horizontal
             delegate: Rectangle {
                 width: rowChild.width + 10
                 height: 30
-                color: type === model.name ? Theme.primary.light : Theme.secondary.main
+                color: type === model._id ? Theme.primary.light : Theme.secondary.main
                 radius: 20
                 clip: true
                 RowLayout {
                     id: rowChild
-
                     Rectangle {
                         Layout.preferredHeight: 30
                         Layout.preferredWidth: 30
@@ -83,26 +69,19 @@ Rectangle {
                             name: IconVault[model._id]
                         }
                     }
-                    //                    Image {
-                    //                        anchors.leftMargin: 5
-                    //                        Layout.alignment: Qt.AlignVCenter
-                    //                        source: "qrc:/cashier/images/placeholderImage.png"
-                    //                        Layout.preferredHeight: 30
-                    //                        Layout.preferredWidth: 30
-                    //                        fillMode: Image.PreserveAspectCrop
-                    //                    }
+
                     Text {
                         Layout.alignment: Qt.AlignVCenter
                         text: model.name
                         anchors.rightMargin: 5
                         color: type
-                               === model.name ? Theme.primary.dark : Theme.secondary.contrastText
+                               === model._id ? Theme.primary.dark : Theme.secondary.contrastText
                     }
                 }
                 MouseArea {
                     anchors.fill: parent
                     onClicked: {
-                        currentOrderList.orderType = model.name
+                        currentOrderList.orderType = model._id
                     }
                 }
             }

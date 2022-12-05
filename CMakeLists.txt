@@ -44,6 +44,8 @@ qt_add_qml_module(appcashier
     URI cashier
     VERSION 1.0
     QML_FILES
+
+
            main.qml
            #COMPONENTS
            components/Card.qml
@@ -65,6 +67,9 @@ qt_add_qml_module(appcashier
            components/DeleteConfirmation.qml
            components/EmptyState.qml
 
+           #MODELS
+
+           models/OrderTypes.qml
 
            #SCREENS.HOME
            screens/home/Stack.qml
@@ -94,6 +99,7 @@ qt_add_qml_module(appcashier
 
 
            utils/format.js
+            utils/model.js
       RESOURCES
 
            theme/qmldir

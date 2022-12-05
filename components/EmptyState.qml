@@ -4,6 +4,8 @@ import QtQuick.Layouts
 import "../theme"
 
 Rectangle {
+    property string title
+    property string subtitle
     Layout.alignment: Qt.AlignCenter
     height: 300
     Rectangle {
@@ -22,14 +24,14 @@ Rectangle {
             }
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: "No data found"
+                text: title
                 color: Theme.text.primary
 
                 font.pixelSize: 18
             }
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: "No data found"
+                text: subtitle
                 color: Theme.text.secondary
 
                 font.pixelSize: 16

@@ -71,7 +71,7 @@ private:
 QVector<OrderItem> mItems;
 
 float m_totalPrice=0.0;
-QString m_orderType="Dine in";
+QString m_orderType="dineIn";
 int m_orderNumber=1;
 float m_discount=0;
 };
