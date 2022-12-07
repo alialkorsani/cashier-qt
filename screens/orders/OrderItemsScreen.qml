@@ -20,6 +20,7 @@ Rectangle {
     function onBackButtonPressed() {
         router.goBack()
     }
+    function goToEditOrderScreen() {}
     OrderTypes {
         id: orderTypes
     }
@@ -33,27 +34,41 @@ Rectangle {
             Layout.fillWidth: true
             id: header
             title: "Order " + order?.id
-            hasSearch: true
+
             actions: ButtonFilled {
                 function onPressed() {
-                    var popupComponent = Qt.createComponent(
-                                "CreateItemPopup.qml")
-                    var popup2 = popupComponent.createObject(router)
-                    popup2.open()
-                    popup2.closed.connect(function () {
-                        popup2.destroy(1)
-                    })
+                    contextMenu.x = header.childrenRect.width - contextMenu.width
+                    contextMenu.y = actionsButton.y + 60
+                    contextMenu.open()
                 }
 
-                id: addButton
-                text: "New Item"
+                id: actionsButton
+                text: "Actions"
             }
             hasBackButton: true
             function onBackButtonPressed() {
                 router.goBack()
             }
         }
+        Menu {
 
+            id: contextMenu
+            background: ContextMenuBackground {}
+            ContextMenuItem {
+                value: "Print"
+                function onItemPressed() {}
+            }
+            ContextMenuItem {
+                value: "Edit"
+                function onItemPressed() {
+                    goToEditOrderScreen(order)
+                }
+            }
+            ContextMenuItem {
+                value: "Cancel order"
+                function onItemPressed() {}
+            }
+        }
         ListView {
             clip: true
             Layout.alignment: Qt.AlignHCenter

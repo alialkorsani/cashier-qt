@@ -8,6 +8,7 @@ import "../../utils/format.js" as Format
 import "../../models"
 
 Rectangle {
+    property var order
     anchors.fill: parent
     anchors.margins: 10
     property string type: currentOrderList?.orderType || 0

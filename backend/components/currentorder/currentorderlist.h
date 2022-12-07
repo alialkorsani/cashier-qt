@@ -62,6 +62,7 @@ signals:
 
 public slots:
     void appendItem(QVariantMap item);
+    void loadOrder(int orderId);
     void submitOrder();
     void createNewOrder();
     void removeItemAt(int index);

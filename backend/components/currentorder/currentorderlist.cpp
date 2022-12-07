@@ -88,7 +88,7 @@ void CurrentOrderList::appendItem(QVariantMap item)
 
 
 for(int i=0;i< mItems.size();i++){
-    if(mItems.at(i).id==item["id"].toInt()){
+    if(mItems.at(i).itemId==item["itemId"].toInt()){
        return;
     }
 }
@@ -106,8 +106,35 @@ emit preItemAppended();
 
         };
         mItems.append(newItem);
-        setTotalPrice(m_totalPrice + item["price"].toInt());
+        setTotalPrice(m_totalPrice + item["price"].toFloat()* item["count"].toInt());
         emit postItemAppended();
+}
+
+void CurrentOrderList::loadOrder(int orderId)
+{
+ QSqlQuery query ;
+ query.prepare("SELECT * FROM order_items WHERE orderId=:id");
+ query.bindValue(":id",orderId);
+ if(!query.exec()){
+           qDebug() << query.lastError().text();
+           return;
+       }
+
+ while (query.next()) {
+ QVariantMap item ;
+ item.insert("id",query.value( 0 ));
+ item.insert("name",query.value( 1 ));
+ item.insert("itemId",query.value( 2 ));
+   item.insert("categoryId",query.value( 3 ));
+    item.insert("count",query.value( 4 ));
+     item.insert("notes",query.value( 5 ));
+      item.insert("price",query.value( 6 ));
+       item.insert("orderId",query.value( 7 ));
+        item.insert("discount",query.value( 8 ));
+        appendItem(item);
+ }
+
+
 }
 
 void CurrentOrderList::submitOrder()

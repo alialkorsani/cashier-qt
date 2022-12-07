@@ -11,6 +11,7 @@ class OrderItemsList : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(int orderId READ orderId WRITE setOrderId NOTIFY orderIdChanged)
+
 public:
     explicit OrderItemsList(QObject *parent = nullptr);
    QVector<OrderItem> items() const;
@@ -18,12 +19,13 @@ public:
     int orderId() const;
     void setOrderId(int newOrderId);
 
+
+
 signals:
 
     void orderIdChanged();
     void preOrderChanged();
     void postOrderChanged();
-
 private:
 
     QVector<OrderItem> mItems;

@@ -11,13 +11,35 @@ import "../../utils/format.js" as Format
 Rectangle {
 
     property int category: itemList?.categoryId
-
+    property var order
     anchors.fill: parent
+    Component.onCompleted: {
+        if (order) {
+            currentOrderList.orderType = order.orderType
+            currentOrderList.discount = order.discount
+            currentOrderList.orderNumber = order.orderNumber
+            currentOrderList.loadOrder(order.id)
+        }
+    }
+    function goBack() {}
+
+    function appendItem(model) {
+
+        var order = {
+            "id": model.id,
+            "name": model.name,
+            "itemId": model.id,
+            "categoryId": model.categoryId,
+            "count": model.count || 1,
+            "notes": model.notes || '',
+            "price": model.price,
+            "discount": model.discount || 0
+        }
+        currentOrderList.appendItem(order)
+    }
     id: router
     color: Theme.bgcolor.main
-    Component.onCompleted: {
-        console.log("category", category)
-    }
+
     RowLayout {
         height: parent.height
         width: parent.width
@@ -36,6 +58,10 @@ Rectangle {
                     Layout.fillWidth: true
                     id: header
                     title: "Menu"
+                    hasBackButton: order ? true : false
+                    function onBackButtonPressed() {
+                        router.goBack()
+                    }
                     hasSearch: true
                 }
 
@@ -105,17 +131,8 @@ Rectangle {
                         bgcolor: Theme.bgcolor.paper
                         image: model.image
                         function onClicked() {
-                            var order = {
-                                "id": model.id,
-                                "name": model.name,
-                                "itemId": model.id,
-                                "categoryId": itemList.categoryId,
-                                "count": 1,
-                                "notes": '',
-                                "price": model.price,
-                                "discount": 0
-                            }
-                            currentOrderList.appendItem(order)
+                            model.categoryId = itemList.categoryId
+                            appendItem(model)
                         }
                     }
                 }
