@@ -70,7 +70,7 @@ QSqlQuery query ;
 QString queryString;
 
 if(isUpdate){
-    qInfo()<<"UPDATE";
+
     queryString="UPDATE items SET name=:name,image=:image,price=:price WHERE id=:id";
 }else {
      qInfo()<<"INSERT";

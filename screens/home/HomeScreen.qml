@@ -12,6 +12,7 @@ Rectangle {
 
     property int category: itemList?.categoryId
     property var order
+    property int index
     anchors.fill: parent
     Component.onCompleted: {
         if (order) {
@@ -19,6 +20,11 @@ Rectangle {
             currentOrderList.discount = order.discount
             currentOrderList.orderNumber = order.orderNumber
             currentOrderList.loadOrder(order.id)
+        }
+    }
+    Component.onDestruction: {
+        if (order) {
+            currentOrderList.cancelCurrentOrder()
         }
     }
     function goBack() {}
@@ -143,7 +149,10 @@ Rectangle {
             Layout.preferredWidth: 250
             Layout.fillHeight: true
 
-            CurrentOrder {}
+            CurrentOrder {
+                isUpdate: order ? true : false
+                index: index
+            }
         }
     }
 } //    property var menu: {//        "0": [{//                  "name": "Chicken Wings"//              }, {//                  "name": "Chicken Livers and Portuguese Roll"//              }, {//                  "name": "picy Mixed Olives"//              }, {//                  "name": "Hummus with PERI-PERI Drizzle"//              }],//        "1": [{//                  "name": "PERi-PERi Wedges"//              }, {//                  "name": "Corn-On-The-Cob"//              }]//    }//    function navigateToPayment() {}//    id: root//    anchors.fill: parent//    color: Theme.bgcolor.main//    Component.onCompleted: {//    }//    Rectangle {//        id: header//        color: Theme.bgcolor.main//        height: 100//        anchors {//            left: root.left//            top: root.top//            right: cart.left//            leftMargin: 10//            rightMargin: 10//        }//        Text {//            text: qsTr("Wellcome fucking awsome !!")//        }//    }//    Rectangle {//        clip: true//        id: mainView//        color: 'transparent'//        anchors {//            top: header.bottom//            bottom: root.bottom//            left: root.left//            right: cart.left//            margins: 10//        }//        ListView {//            anchors.fill: parent//            model: ListModel {//                ListElement {//                    _id: "0"//                    name: "Appeteasers"//                }//                ListElement {//                    _id: "1"//                    name: "Fino sides"//                }//            }//            delegate: Rectangle {//                id: col//                color: "transparent"//                required property string _id//                required property string name//                width: parent.width//                height: menuItemsContainer.height + (section.height)//                Rectangle {//                    id: section//                    Component.onCompleted: {//                        var menuItems = root.menu[col._id]//                    color: "transparent"//                    height: 50//                    width: parent.width//                    Text {//                        anchors.verticalCenter: parent.verticalCenter//                        font.pixelSize: 20//                        text: qsTr(col.name)//                        color: Theme.primary.main//                    }//                }//                Flow {//                    id: menuItemsContainer//                    anchors {//                        top: section.bottom//                    }//                    width: parent.width//                    anchors.margins: 4//                    spacing: 3//                }//            }//        }//    }//    Rectangle {//        id: cart//        color: Theme.bgcolor.paper//        width: 250//        anchors {//            top: root.top//            bottom: root.bottom//            right: root.right//        }//    }

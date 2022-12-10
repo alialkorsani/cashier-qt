@@ -57,24 +57,25 @@ signals:
 
     void itemInserted(Order order);
 
-
     void discountChanged();
 
 public slots:
     void appendItem(QVariantMap item);
     void loadOrder(int orderId);
-    void submitOrder();
+    void submitOrder(bool isUpdate=false,int index=0);
     void createNewOrder();
+    void cancelCurrentOrder();
     void removeItemAt(int index);
     bool setItemAt(int index, const OrderItem &item);
 
 private:
+void nextOrderId() ;
 QVector<OrderItem> mItems;
-
 float m_totalPrice=0.0;
 QString m_orderType="dineIn";
 int m_orderNumber=1;
 float m_discount=0;
+int m_orderId;
 };
 
 #endif // CURRENTORDERLIST_H

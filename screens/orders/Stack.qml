@@ -28,9 +28,11 @@ Item {
             function goBack() {
                 stack.pop()
             }
-            function goToEditOrderScreen(order) {
+            function goToEditOrderScreen(order, index) {
+                console.log("index", index)
                 stack.push(editOrderScreen, {
-                               "order": order
+                               "order": order,
+                               "index": index
                            })
             }
         }

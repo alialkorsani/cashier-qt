@@ -13,7 +13,7 @@ import OrderModel
 Rectangle {
     id: router
     color: Theme.bgcolor.main
-    function goToOrderItemsScreen(order) {}
+    function goToOrderItemsScreen(order, index) {}
     OrderTypes {
         id: orderTypes
     }
@@ -139,7 +139,8 @@ Rectangle {
                     anchors.fill: parent
                     onClicked: {
                         orderItemsList.orderId = model.id
-                        goToOrderItemsScreen(model)
+
+                        goToOrderItemsScreen(model, index)
                     }
                 }
             }

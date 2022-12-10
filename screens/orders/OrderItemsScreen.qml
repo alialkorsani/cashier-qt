@@ -15,12 +15,15 @@ Rectangle {
     id: router
     function goBack() {}
     property var order
-
+    property int index
+    Component.onCompleted: {
+        console.log("index", index)
+    }
     color: Theme.bgcolor.main
     function onBackButtonPressed() {
         router.goBack()
     }
-    function goToEditOrderScreen() {}
+    function goToEditOrderScreen(order, index) {}
     OrderTypes {
         id: orderTypes
     }
@@ -51,7 +54,6 @@ Rectangle {
             }
         }
         Menu {
-
             id: contextMenu
             background: ContextMenuBackground {}
             ContextMenuItem {
@@ -61,7 +63,8 @@ Rectangle {
             ContextMenuItem {
                 value: "Edit"
                 function onItemPressed() {
-                    goToEditOrderScreen(order)
+                    console.log("index::", index)
+                    goToEditOrderScreen(order, index)
                 }
             }
             ContextMenuItem {

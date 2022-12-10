@@ -8,7 +8,8 @@ import "../../utils/format.js" as Format
 import "../../models"
 
 Rectangle {
-    property var order
+    property bool isUpdate
+    property int index
     anchors.fill: parent
     anchors.margins: 10
     property string type: currentOrderList?.orderType || 0
@@ -144,7 +145,8 @@ Rectangle {
                     Layout.fillWidth: true
                     text: "Order & Print bill"
                     function onPressed() {
-                        currentOrderList.submitOrder()
+
+                        currentOrderList.submitOrder(isUpdate, index)
                     }
                 }
             }
