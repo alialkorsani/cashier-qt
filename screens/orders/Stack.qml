@@ -15,9 +15,10 @@ Item {
         id: ordersScreen
 
         OrdersScreen {
-            function goToOrderItemsScreen(order) {
+            function goToOrderItemsScreen(order, index) {
                 stack.push(orderItemsScreen, {
-                               "order": order
+                               "order": order,
+                               "index": index
                            })
             }
         }
@@ -29,7 +30,7 @@ Item {
                 stack.pop()
             }
             function goToEditOrderScreen(order, index) {
-                console.log("index", index)
+
                 stack.push(editOrderScreen, {
                                "order": order,
                                "index": index
@@ -40,6 +41,11 @@ Item {
     Component {
         id: editOrderScreen
         HomeScreen {
+            function goToOrders() {
+                const itemToPop = stack.get(0)
+
+                stack.pop(itemToPop)
+            }
             function goBack() {
                 stack.pop()
             }

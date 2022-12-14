@@ -60,6 +60,7 @@ itemList.setCategoryId( categoryList.items().at(0).id);
 }
 
   QObject::connect(&currentOrderList,&CurrentOrderList::itemInserted,&orderList,&OrderList::appendItem);
+ QObject::connect(&currentOrderList,&CurrentOrderList::itemUpdated,&orderList,&OrderList::setItemAt);
 
 engine.rootContext()->setContextProperty("categoryList",&categoryList);
 engine.rootContext()->setContextProperty("itemList",&itemList);

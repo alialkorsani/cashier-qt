@@ -16,9 +16,7 @@ Rectangle {
     function goBack() {}
     property var order
     property int index
-    Component.onCompleted: {
-        console.log("index", index)
-    }
+
     color: Theme.bgcolor.main
     function onBackButtonPressed() {
         router.goBack()
@@ -63,7 +61,7 @@ Rectangle {
             ContextMenuItem {
                 value: "Edit"
                 function onItemPressed() {
-                    console.log("index::", index)
+
                     goToEditOrderScreen(order, index)
                 }
             }
@@ -72,6 +70,7 @@ Rectangle {
                 function onItemPressed() {}
             }
         }
+
         ListView {
             clip: true
             Layout.alignment: Qt.AlignHCenter

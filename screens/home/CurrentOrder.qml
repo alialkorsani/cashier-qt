@@ -145,8 +145,8 @@ Rectangle {
                     Layout.fillWidth: true
                     text: "Order & Print bill"
                     function onPressed() {
-
                         currentOrderList.submitOrder(isUpdate, index)
+                        goToOrders()
                     }
                 }
             }

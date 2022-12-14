@@ -9,7 +9,6 @@
 #include <QByteArray>
 #include <QUrl>
 #include <QBuffer>
-#include "backend/components/orderItems/orderitem.h"
 #include "order.h"
 
 
@@ -21,16 +20,18 @@ public:
     explicit OrderList(QObject *parent = nullptr);
 
     QVector<Order> items() const;
-      bool setItemAt(int index,Order &item);
+
 signals:
       void preItemAppended();
       void postItemAppended();
-
       void preItemRemoved(int index);
       void postItemRemoved();
+      void dataChanged();
 public slots:
     void appendItem(Order order);
+    bool setItemAt(int index,Order &item);
     void removeCompletedItem();
+
 private:
 
     QVector<Order> mItems;

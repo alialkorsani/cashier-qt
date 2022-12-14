@@ -110,14 +110,6 @@ OrderList *OrderModel::list() const
 
 
 
-void OrderModel::appendOrder()
-{
-
-}
-
-
-
-
 void OrderModel::setList(OrderList *list)
 {
     beginResetModel();
@@ -136,6 +128,12 @@ void OrderModel::setList(OrderList *list)
         connect(mList,&OrderList::postItemAppended,this,[=](){
                endInsertRows();
 
+                });
+
+        connect(mList,&OrderList::dataChanged,this,[=](){
+            QModelIndex topLeft = createIndex(0,0);
+            QModelIndex bottomRight = createIndex( rowCount() ,0);
+            emit dataChanged( topLeft, bottomRight );
                 });
     connect(mList,&OrderList::preItemRemoved,this,[=](int index){
             beginRemoveRows(QModelIndex(),index,index);

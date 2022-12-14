@@ -146,8 +146,6 @@ void CurrentOrderList::loadOrder(int orderId)
 void CurrentOrderList::submitOrder(bool isUpdate,int index)
 {
 
-    qInfo()<<"index"<<index;
-return;
 QSqlQuery orderQuery ;
 QString orderQueryString;
 if(isUpdate){
@@ -173,27 +171,26 @@ if(isUpdate){
             return;
 }
 
-  int orderId= orderQuery.lastInsertId().toInt();
+
   Order order;
-  order.id=orderId;
   order.orderNumber=m_orderNumber;
   order.orderType=m_orderType;
   order.date=date;
   order.totalPrice=m_totalPrice;
   order.discount=m_discount;
 if(isUpdate){
-    if(isUpdate){
-
-      // setItemAt(index,order);
-       return;
-     }
+   order.id=m_orderId;
+qDebug()<<"order:"<<order.id;
+ emit itemUpdated(index,order);
 }else {
+     int orderId= orderQuery.lastInsertId().toInt();
+     order.id=orderId;
   emit itemInserted(order);
 }
 if(isUpdate){
     QSqlQuery deleteQuery ;
     deleteQuery.prepare("DELETE FROM order_items WHERE orderId=:orderId");
-     deleteQuery.bindValue(":orderId", orderId);
+     deleteQuery.bindValue(":orderId", order.id);
     if(!deleteQuery.exec()){
            qDebug() <<"delete error"<< deleteQuery.lastError().text();
     return;
@@ -213,7 +210,7 @@ QSqlQuery query ;
        query.bindValue(":notes", item.notes);
        query.bindValue(":price", item.price);
        query.bindValue(":discount", item.discount);
-       query.bindValue(":orderId", orderId);
+       query.bindValue(":orderId", order.id);
              if(!query.exec()){
                        qDebug() << query.lastError().text();
                    }

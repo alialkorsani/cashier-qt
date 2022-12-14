@@ -22,10 +22,10 @@ public:
 
 
 signals:
-
     void orderIdChanged();
     void preOrderChanged();
     void postOrderChanged();
+
 private:
 
     QVector<OrderItem> mItems;

@@ -35,12 +35,6 @@ QVector<Order> OrderList::items() const
 
 bool OrderList::setItemAt(int index, Order &item)
 {
-if(index==0||index>=mItems.size()){
-
-    return false;
-}
-
-
 
 const Order &oldItem=mItems.at(index);
 if(oldItem.id==item.id
@@ -55,6 +49,7 @@ if(oldItem.id==item.id
     return false;
 }
 mItems[index]=item;
+emit dataChanged();
 return true;
 }
 
@@ -63,9 +58,10 @@ void OrderList::appendItem(Order order)
   emit  preItemAppended();
     mItems.append(order);
     std::reverse(mItems.begin(), mItems.end());
-
-   emit postItemAppended();
+    emit postItemAppended();
 }
+
+
 void OrderList::removeCompletedItem()
 {
 

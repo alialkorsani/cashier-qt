@@ -56,6 +56,7 @@ signals:
     void orderNumberChanged();
 
     void itemInserted(Order order);
+    void itemUpdated(int index, Order &order);
 
     void discountChanged();
 

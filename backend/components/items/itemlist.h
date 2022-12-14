@@ -22,7 +22,6 @@ QString image;
 class ItemList : public QObject
 {
     Q_OBJECT
-
     Q_PROPERTY(int categoryId READ categoryId WRITE setCategoryId NOTIFY categoryIdChanged)
 public:
     explicit ItemList(QObject *parent = nullptr);

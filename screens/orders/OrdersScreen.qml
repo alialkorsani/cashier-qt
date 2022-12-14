@@ -101,6 +101,7 @@ Rectangle {
                 list: orderList
             }
             delegate: Rectangle {
+
                 height: 40
                 width: listView.width
                 color: Theme.bgcolor.paper
@@ -117,7 +118,6 @@ Rectangle {
                     Text {
                         Layout.preferredWidth: 100
                         text: Model.find(orderTypes, function (item) {
-                            console.log(item.name)
                             return item._id === model.orderType
                         }).name
                     }
@@ -139,7 +139,6 @@ Rectangle {
                     anchors.fill: parent
                     onClicked: {
                         orderItemsList.orderId = model.id
-
                         goToOrderItemsScreen(model, index)
                     }
                 }

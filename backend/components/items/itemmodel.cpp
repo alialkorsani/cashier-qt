@@ -114,7 +114,6 @@ if(mList){
 
     connect(mList,&ItemList::preCategoryChanged,this,[=](){
          beginResetModel();
-         qInfo()<<"list size: "<<list->items().size();
                  mList=list;
 
     });

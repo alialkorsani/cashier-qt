@@ -9,12 +9,13 @@ import "../../components"
 import "../../utils/format.js" as Format
 
 Rectangle {
-
+    id: router
     property int category: itemList?.categoryId
     property var order
     property int index
     anchors.fill: parent
     Component.onCompleted: {
+
         if (order) {
             currentOrderList.orderType = order.orderType
             currentOrderList.discount = order.discount
@@ -43,7 +44,7 @@ Rectangle {
         }
         currentOrderList.appendItem(order)
     }
-    id: router
+
     color: Theme.bgcolor.main
 
     RowLayout {
@@ -151,7 +152,7 @@ Rectangle {
 
             CurrentOrder {
                 isUpdate: order ? true : false
-                index: index
+                index: router.index
             }
         }
     }
