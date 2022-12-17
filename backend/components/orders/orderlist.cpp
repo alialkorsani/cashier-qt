@@ -14,13 +14,12 @@ OrderList::OrderList(QObject *parent)
             int orderNumber=query.value( 3 ).toInt();
             float discount=query.value( 4 ).toFloat();
              QString orderType=query.value( 5 ).toString();
-        qInfo()<<"totalPrice:"<<totalPrice;
+
 
             mItems.append({id,totalPrice,date,orderNumber,discount,orderType});
 
         }
-        qInfo()<<"finished :" <<mItems.length();
-       // emit categoriesChanged();
+
       }else {
         qInfo()<<"query error"<<query.lastError().text();
       }

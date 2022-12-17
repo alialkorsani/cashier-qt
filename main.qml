@@ -41,7 +41,6 @@ ApplicationWindow {
     Component.onCompleted: {
 
         for (var key in routes) {
-            console.log(key)
             drawer.model.append(routes[key])
         }
     }

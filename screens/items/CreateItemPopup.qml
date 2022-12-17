@@ -42,7 +42,7 @@ Popup {
 
             function onSubmit() {
                 var item = {
-                    "name": categoryInput.text,
+                    "name": itemNameInput.text,
                     "price": priceInput.text,
                     "image": image,
                     "imageChanged": imageChanged,
@@ -61,11 +61,17 @@ Popup {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 spacing: 10
+                RoundCloseButton {
+                    Layout.alignment: Qt.AlignRight
+                    function onPressed() {
+                        popup.close()
+                    }
+                }
                 RowLayout {
                     id: layout
 
                     spacing: 10
-                    Layout.preferredHeight: 50
+
                     Layout.fillWidth: true
                     Text {
 
@@ -76,7 +82,7 @@ Popup {
                 TextInput {
                     Layout.preferredHeight: childrenRect.height
                     Layout.fillWidth: true
-                    id: categoryInput
+                    id: itemNameInput
                     label: 'Name'
                     text: name
                     placeholder: "Enter Item name"
@@ -123,6 +129,8 @@ Popup {
                     }
                 }
                 ButtonFilled {
+                    disabled: itemNameInput.text.length === 0
+                              || priceInput.text.length === 0
                     Layout.fillWidth: true
                     function onPressed() {
                         root.onSubmit()

@@ -28,7 +28,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             height: parent.height
             width: parent.height
-            color: Theme.bgcolor.main
+            color: "transparent"
             clip: true
             Image {
                 source: item.image

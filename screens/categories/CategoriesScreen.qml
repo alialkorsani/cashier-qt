@@ -38,8 +38,14 @@ Rectangle {
                     })
                 }
                 id: addButton
-                text: "New Category"
+                text: "Create"
             }
+        }
+
+        EmptyState {
+            visible: gridView.count === 0
+            title: "No Categories found"
+            subtitle: "Click 'Create' to add new category"
         }
         GridView {
             clip: true

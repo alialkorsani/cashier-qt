@@ -86,7 +86,8 @@ Rectangle {
 
                         width: rowChild.width + 10
                         height: 30
-                        color: category === model.id ? Theme.primary.light : Theme.secondary.main
+                        color: category
+                               === model.id ? Theme.primary.extraLight : Theme.secondary.main
                         radius: 20
                         clip: true
 

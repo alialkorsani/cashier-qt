@@ -26,7 +26,7 @@ Popup {
     y: Math.round((parent.height - height) / 2)
     modal: true
     focus: true
-    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+    closePolicy: Popup.CloseOnEscape
     contentItem: Rectangle {
         id: page
         color: Theme.bgcolor.paper
@@ -57,12 +57,19 @@ Popup {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 spacing: 10
+                RoundCloseButton {
+                    Layout.alignment: Qt.AlignRight
+                    function onPressed() {
+                        popup.close()
+                    }
+                }
                 RowLayout {
                     id: layout
                     spacing: 10
-                    Layout.preferredHeight: 50
+
                     Layout.fillWidth: true
                     Text {
+                        Layout.fillWidth: true
                         text: _id ? "Edit Category" : 'Add Category'
                         font.pixelSize: 20
                     }
@@ -77,11 +84,6 @@ Popup {
                     placeholder: "Enter category name"
                 }
 
-                //            ColorPicker {
-                //                Layout.fillWidth: true
-                //                Layout.preferredHeight: childrenRect.height
-                //                id: colorPicker
-                //}
                 Rectangle {
                     height: 100
                     Layout.fillWidth: true
@@ -112,6 +114,7 @@ Popup {
                 }
 
                 ButtonFilled {
+                    disabled: categoryInput.text.length === 0
                     Layout.fillWidth: true
                     function onPressed() {
                         root.onSubmit()

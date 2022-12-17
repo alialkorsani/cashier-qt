@@ -50,12 +50,11 @@ Rectangle {
             spacing: 4
             clip: true
             model: OrderTypes {}
-
             orientation: ListView.Horizontal
             delegate: Rectangle {
                 width: rowChild.width + 10
                 height: 30
-                color: type === model._id ? Theme.primary.light : Theme.secondary.main
+                color: type === model._id ? Theme.primary.extraLight : Theme.secondary.main
                 radius: 20
                 clip: true
                 RowLayout {

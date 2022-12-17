@@ -59,24 +59,15 @@ void CurrentOrderList::nextOrderId()
         long seconds = userTime.time().secsTo(currentTime.time());
         int hours = (int)((seconds / (60 * 60)) % 24);
 
-        qInfo()<<"currentTime"<<currentTime.toString();
-         qInfo()<<"userTime"<<userTime.toString();
-        qInfo()<<"hours"<<hours;
-        qInfo()<<"days"<<days;
   if(days>0 || (days==0 && hours>=0) ){
+      //reset order number counter
      m_orderNumber=1;
-     qInfo()<<"new day";
+
 
   }else {
-        qInfo()<<"same day";
+      //increase order number counter
         m_orderNumber= query.value( 3 ).toInt()+1;
   }
-
-
-
-
-
-
         }
 
     }else {

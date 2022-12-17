@@ -66,6 +66,7 @@ qt_add_qml_module(appcashier
            components/ContextMenuItem.qml
            components/DeleteConfirmation.qml
            components/EmptyState.qml
+           components/RoundCloseButton.qml
 
            #MODELS
 
@@ -129,6 +130,7 @@ qt_add_qml_module(appcashier
            icons/svg/delivery.svg
            icons/svg/take-away.svg
            icons/svg/dine-in.svg
+           icons/svg/close.svg
 
 
 )

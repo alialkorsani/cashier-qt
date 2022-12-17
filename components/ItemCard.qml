@@ -30,7 +30,7 @@ Rectangle {
         Rectangle {
             Layout.preferredHeight: parent.height
             Layout.preferredWidth: parent.height
-            color: Theme.bgcolor.main
+            color: "transparent"
             clip: true
             Image {
                 source: image !== "" ? "file://"

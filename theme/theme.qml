@@ -6,13 +6,19 @@ import QtQuick.Controls
 QtObject {
     property var primary: QtObject {
         property color dark: '#f77600'
-        property color main: '#ff8b36'
-        property color light: '#fceee3'
+        property color main: '#ec7906'
+        property color light: '#ff8b36'
+        property color extraLight: '#ffefe2'
+        property color disabled: '#BDBDBD'
         property color contrastText: "#fff"
     }
     property var secondary: QtObject {
         property color main: '#ebebeb'
         property color contrastText: "#848484"
+    }
+    property var error: QtObject {
+        property color main: '#FF534E'
+        property color contrastText: "#9B050E"
     }
     property var bgcolor: QtObject {
         property color main: '#f8f8f8'

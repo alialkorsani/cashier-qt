@@ -46,12 +46,17 @@ Rectangle {
                 }
 
                 id: addButton
-                text: "New Item"
+                text: "Create"
             }
             hasBackButton: true
             function onBackButtonPressed() {
                 router.goBack()
             }
+        }
+        EmptyState {
+            visible: gridView.count === 0
+            title: "No items found"
+            subtitle: "Click 'Create' to add new item"
         }
         GridView {
             clip: true
@@ -59,7 +64,7 @@ Rectangle {
             Layout.fillHeight: true
 
             id: gridView
-            cellWidth: width / 4
+            cellWidth: width / 3
             cellHeight: 70
             model: ItemModel {
                 list: itemList
