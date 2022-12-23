@@ -96,7 +96,7 @@ Rectangle {
                             Image {
                                 anchors.leftMargin: 5
                                 Layout.alignment: Qt.AlignVCenter
-                                source: "qrc:/cashier/images/placeholderImage.png"
+                                source: "/resources/images/placeholderImage.png"
 
                                 sourceSize.width: 30
                                 sourceSize.height: 30

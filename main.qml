@@ -68,7 +68,7 @@ ApplicationWindow {
             Image {
 
                 id: logo
-                source: "qrc:/cashier/images/logo.png"
+                source: "/resources/images/logo.png"
                 fillMode: Image.PreserveAspectFit
                 sourceSize.height: parent.height - 10
                 anchors.centerIn: parent

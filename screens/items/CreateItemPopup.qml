@@ -28,7 +28,7 @@ Popup {
     y: Math.round((parent.height - height) / 2)
     modal: true
     focus: true
-    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+    closePolicy: Popup.CloseOnEscape
     contentItem: Rectangle {
 
         color: Theme.bgcolor.paper

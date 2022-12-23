@@ -88,7 +88,7 @@ Rectangle {
                 Rectangle {
                     width: childrenRect.width + 10
                     height: 30
-                    color: Theme.primary.light
+                    color: Theme.primary.extraLight
                     radius: 20
                     clip: true
                     anchors.verticalCenter: parent.verticalCenter

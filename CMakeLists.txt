@@ -4,13 +4,14 @@ cmake_minimum_required(VERSION 3.16)
 project(cashier VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.2 COMPONENTS Quick Sql REQUIRED)
+find_package(Qt6 6.2 COMPONENTS Quick Sql REQUIRED PrintSupport)
 
 qt_add_executable(appcashier
+     resources.qrc
      main.cpp
-
 
      backend/components/categories/categorymodel.h
      backend/components/categories/categorymodel.cpp
@@ -145,7 +146,8 @@ set_target_properties(appcashier PROPERTIES
 
 target_link_libraries(appcashier
     PRIVATE Qt6::Quick
-    PRIVATE Qt6::Sql
+    Qt6::Sql
+    Qt6::PrintSupport
 )
 
 install(TARGETS appcashier

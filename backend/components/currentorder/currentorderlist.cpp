@@ -214,6 +214,27 @@ QSqlQuery query ;
        createNewOrder();
   }
 
+  QPrinter printer;
+ QString temp= QDir::tempPath();
+
+  qDebug()<<"temp "<<temp;
+  printer.setOutputFileName(temp+"/bill.pdf");
+  printer.setPageSize(QPageSize::A4);
+  printer.setFullPage(true);
+  printer.setPageMargins(QMarginsF(0, 0, 0, 0));
+
+  // Create a text document and set the text
+  QTextDocument document;
+
+ QString html = QString(
+             "<html><head></head><body><center><img src=':/resources/images/placeholderImage.png' /> </center> <center> <p>%1</p> </center> <center> <div style='padding: 20px; border: 2px dotted gray; border-radius: 10px'>#%2</div> </center> <table cellpadding='0' cellspacing='0' width='100%'> <tr> <td style='color: gray; padding-top: 10px'>Order Type</td> <td style='text-align: right; padding-top: 10px'>Din in</td> </tr> <tr> <td style='color: gray; padding-top: 10px'>Order Number</td> <td style='text-align: right; padding-top: 10px'>10</td> </tr> <tr> <td colspan='2' style='padding-top: 10px'> <hr /> </td> </tr> <tr> <td style='color: gray; padding-top: 10px'>order1</td> <td style='text-align: right; padding-top: 10px'>10</td> </tr> <tr> <td style='color: gray; padding-top: 10px'>order1</td> <td style='text-align: right; padding-top: 10px'>10</td> </tr> <tr> <td colspan='2' style='padding-top: 10px'> <hr /> </td> </tr> <tr> <td style='color: gray; padding-top: 10px'>Items</td> <td style='text-align: right; padding-top: 10px'>3</td> </tr> <tr> <td style='color: gray; padding-top: 10px'>Discount</td> <td style='text-align: right; padding-top: 10px'>0</td> </tr> <tr> <td style='color: gray; padding-top: 10px'>Total</td> <td style='text-align: right; padding-top: 10px'>20</td> </tr> </table> </body></html>"
+                       ).arg(date).arg(order.id);
+
+  document.setHtml(html);
+
+
+  // Print the document
+  document.print(&printer);
 
 
 }

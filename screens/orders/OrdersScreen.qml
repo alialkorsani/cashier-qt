@@ -123,7 +123,8 @@ Rectangle {
                     }
                     Text {
                         Layout.preferredWidth: 150
-                        text: model.date
+                        text: Qt.formatDateTime(model.date,
+                                                "dd.MM.yyyy | hh:mm ap")
                     }
                     Text {
                         Layout.preferredWidth: 100

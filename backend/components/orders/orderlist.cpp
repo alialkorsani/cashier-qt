@@ -55,8 +55,8 @@ return true;
 void OrderList::appendItem(Order order)
 {
   emit  preItemAppended();
-    mItems.append(order);
-    std::reverse(mItems.begin(), mItems.end());
+    mItems.insert(0,order);
+
     emit postItemAppended();
 }
 

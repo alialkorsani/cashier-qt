@@ -12,6 +12,9 @@
 #include <QVector>
 #include <QVariantMap>
 #include <QDateTime>
+#include <QPrinter>
+#include <QTextDocument>
+#include<QDir>
 #include "../orderItems/orderitem.h"
 #include "../orders/order.h"
 class OrderList;
