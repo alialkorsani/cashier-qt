@@ -35,18 +35,6 @@ QVector<Order> OrderList::items() const
 bool OrderList::setItemAt(int index, Order &item)
 {
 
-const Order &oldItem=mItems.at(index);
-if(oldItem.id==item.id
-      &&  oldItem.totalPrice==item.totalPrice
-        &&  oldItem.date==item.date
-         &&  oldItem.orderNumber==item.orderNumber
-          &&  oldItem.discount==item.discount
-           &&  oldItem.orderType==item.orderType
-
-        ){
-
-    return false;
-}
 mItems[index]=item;
 emit dataChanged();
 return true;

@@ -43,6 +43,20 @@ mItems[index]=item;
 return true;
 }
 
+Order CurrentOrderList::getCurrentOrder()
+{
+    QDateTime currentDate = QDateTime::currentDateTime();
+    QString date=currentDate.toString("yyyy-M-dd HH:mm");
+    Order order;
+    order.orderNumber=m_orderNumber;
+    order.orderType=m_orderType;
+    order.date=date;
+    order.totalPrice=m_totalPrice;
+    order.discount=m_discount;
+    return order;
+}
+
+
 void CurrentOrderList::nextOrderId()
 {
     QSqlQuery query ;
@@ -50,16 +64,23 @@ void CurrentOrderList::nextOrderId()
     if(query.exec("SELECT * FROM orders WHERE id= (SELECT MAX(id) FROM orders)")){
          m_orderNumber=1;
         while(query.next()){
-
+qInfo()<<"query.value( 3 ):"<<query.value( 3 ).toInt();
         QDateTime currentTime = QDateTime::currentDateTime();
         currentTime.setTime(QTime(QTime::fromString("03:00")));
         QDateTime userTime = QDateTime::fromString(query.value( 2 ).toString(), "yyyy-M-dd HH:mm");
 
-          long days = userTime.daysTo(currentTime);
+          long days = currentTime.daysTo(userTime);
         long seconds = userTime.time().secsTo(currentTime.time());
         int hours = (int)((seconds / (60 * 60)) % 24);
 
-  if(days>0 || (days==0 && hours>=0) ){
+ qDebug()<<"currentTime:"<<currentTime;
+        qDebug()<<"userTime:"<<userTime;
+
+qDebug()<<"days:"<<days;
+qDebug()<<"hours:"<<hours;
+
+
+  if(days<0 || (days==0 && hours<=0) ){
       //reset order number counter
      m_orderNumber=1;
 
@@ -75,6 +96,33 @@ void CurrentOrderList::nextOrderId()
     }
 
 
+}
+
+bool CurrentOrderList::insertOrderItems(int orderId)
+{
+    qInfo()<<"m_orderId:"<<orderId;
+    QSqlQuery query ;
+       query.prepare("INSERT INTO order_items "
+                     "(name,itemId,categoryId,count,notes,price,discount,orderId) VALUES "
+                     "(:name,:itemId,:categoryId,:count,:notes,:price,:discount,:orderId)");
+
+       for(int i=0;i<mItems.size();i++){
+           OrderItem item=mItems.at(i);
+           query.bindValue(":name", item.name);
+           query.bindValue(":itemId", item.itemId);
+           query.bindValue(":categoryId", item.categoryId);
+           query.bindValue(":count", item.count);
+           query.bindValue(":notes", item.notes);
+           query.bindValue(":price", item.price);
+           query.bindValue(":discount", item.discount);
+           query.bindValue(":orderId", orderId);
+                 if(!query.exec()){
+                           qDebug() <<"insert items error :" <<query.lastError().text();
+                           return false;
+                       }
+
+                }
+return true;
 }
 
 
@@ -134,85 +182,42 @@ void CurrentOrderList::loadOrder(int orderId)
 
 }
 
-void CurrentOrderList::submitOrder(bool isUpdate,int index)
+void CurrentOrderList::insertOrder()
 {
 
 QSqlQuery orderQuery ;
-QString orderQueryString;
-if(isUpdate){
-orderQueryString="UPDATE orders SET totalPrice=:totalPrice,date=:date,orderNumber=:orderNumber,discount=:discount,orderType=:orderType WHERE id=:id";
-}else {
-   orderQueryString= "INSERT INTO orders (totalPrice,date,orderNumber,discount,orderType) VALUES (:totalPrice,:date,:orderNumber,:discount,:orderType)";
-}
+QString queryString= "INSERT INTO orders "
+                     "(totalPrice,date,orderNumber,discount,orderType)"
+                     " VALUES (:totalPrice,:date,:orderNumber,:discount,:orderType)";
 
 
-QDateTime currentDate = QDateTime::currentDateTime();
-QString date=currentDate.toString("yyyy-M-dd HH:mm");
-  orderQuery.prepare(orderQueryString);
-  orderQuery.bindValue(":totalPrice", m_totalPrice);
-  orderQuery.bindValue(":date", date);
-  orderQuery.bindValue(":orderNumber", m_orderNumber);
-  orderQuery.bindValue(":orderType",m_orderType);
-  orderQuery.bindValue(":discount",m_discount);
-if(isUpdate){
- orderQuery.bindValue(":id", m_orderId);
-}
+Order order=getCurrentOrder();
+
+  orderQuery.prepare(queryString);
+  orderQuery.bindValue(":totalPrice", order.totalPrice);
+  orderQuery.bindValue(":date", order.date);
+  orderQuery.bindValue(":orderNumber", order.orderNumber);
+  orderQuery.bindValue(":orderType",order.orderType);
+  orderQuery.bindValue(":discount",order.discount);
+
   if(!orderQuery.exec()){
             qDebug()<<"update error" << orderQuery.lastError().text();
             return;
 }
 
 
-  Order order;
-  order.orderNumber=m_orderNumber;
-  order.orderType=m_orderType;
-  order.date=date;
-  order.totalPrice=m_totalPrice;
-  order.discount=m_discount;
-if(isUpdate){
-   order.id=m_orderId;
-qDebug()<<"order:"<<order.id;
- emit itemUpdated(index,order);
-}else {
-     int orderId= orderQuery.lastInsertId().toInt();
-     order.id=orderId;
-  emit itemInserted(order);
-}
-if(isUpdate){
-    QSqlQuery deleteQuery ;
-    deleteQuery.prepare("DELETE FROM order_items WHERE orderId=:orderId");
-     deleteQuery.bindValue(":orderId", order.id);
-    if(!deleteQuery.exec()){
-           qDebug() <<"delete error"<< deleteQuery.lastError().text();
-    return;
-    }
 
-}
+  int orderId= orderQuery.lastInsertId().toInt();
+  order.id=orderId;
 
-QSqlQuery query ;
-   query.prepare("INSERT INTO order_items (name,itemId,categoryId,count,notes,price,discount,orderId) VALUES (:name,:itemId,:categoryId,:count,:notes,:price,:discount,:orderId)");
 
-   for(int i=0;i<mItems.size();i++){
-       OrderItem item=mItems.at(i);
-       query.bindValue(":name", item.name);
-       query.bindValue(":itemId", item.itemId);
-       query.bindValue(":categoryId", item.categoryId);
-       query.bindValue(":count", item.count);
-       query.bindValue(":notes", item.notes);
-       query.bindValue(":price", item.price);
-       query.bindValue(":discount", item.discount);
-       query.bindValue(":orderId", order.id);
-             if(!query.exec()){
-                       qDebug() << query.lastError().text();
-                   }
-
-            }
-
-  if(isUpdate){
-
-  }else {
-       createNewOrder();
+  if(insertOrderItems(order.id)){
+      createNewOrder();
   }
+
+  emit orderInserted(order);
+
+
 
   QPrinter printer;
  QString temp= QDir::tempPath();
@@ -228,7 +233,7 @@ QSqlQuery query ;
 
  QString html = QString(
              "<html><head></head><body><center><img src=':/resources/images/placeholderImage.png' /> </center> <center> <p>%1</p> </center> <center> <div style='padding: 20px; border: 2px dotted gray; border-radius: 10px'>#%2</div> </center> <table cellpadding='0' cellspacing='0' width='100%'> <tr> <td style='color: gray; padding-top: 10px'>Order Type</td> <td style='text-align: right; padding-top: 10px'>Din in</td> </tr> <tr> <td style='color: gray; padding-top: 10px'>Order Number</td> <td style='text-align: right; padding-top: 10px'>10</td> </tr> <tr> <td colspan='2' style='padding-top: 10px'> <hr /> </td> </tr> <tr> <td style='color: gray; padding-top: 10px'>order1</td> <td style='text-align: right; padding-top: 10px'>10</td> </tr> <tr> <td style='color: gray; padding-top: 10px'>order1</td> <td style='text-align: right; padding-top: 10px'>10</td> </tr> <tr> <td colspan='2' style='padding-top: 10px'> <hr /> </td> </tr> <tr> <td style='color: gray; padding-top: 10px'>Items</td> <td style='text-align: right; padding-top: 10px'>3</td> </tr> <tr> <td style='color: gray; padding-top: 10px'>Discount</td> <td style='text-align: right; padding-top: 10px'>0</td> </tr> <tr> <td style='color: gray; padding-top: 10px'>Total</td> <td style='text-align: right; padding-top: 10px'>20</td> </tr> </table> </body></html>"
-                       ).arg(date).arg(order.id);
+                       ).arg(order.date).arg(order.id);
 
   document.setHtml(html);
 
@@ -236,6 +241,48 @@ QSqlQuery query ;
   // Print the document
   document.print(&printer);
 
+
+}
+
+void CurrentOrderList::updateOrder(int index)
+{
+
+    QString queryString="UPDATE orders SET "
+                  "totalPrice=:totalPrice,"
+                  "date=:date,"
+                  "orderNumber=:orderNumber,"
+                  "discount=:discount,"
+                  "orderType=:orderType"
+                  " WHERE id=:id";
+    QSqlQuery query ;
+    query.prepare(queryString);
+
+    Order order=getCurrentOrder();
+    order.id=m_orderId;
+    query.bindValue(":totalPrice", order.totalPrice);
+    query.bindValue(":date", order.date);
+    query.bindValue(":orderNumber", order.orderNumber);
+    query.bindValue(":orderType",order.orderType);
+    query.bindValue(":discount",order.discount);
+    query.bindValue(":id", order.id);
+    if(!query.exec()){
+              qDebug()<<"update error" << query.lastError().text();
+              return;
+      }
+
+
+
+
+     query.prepare("DELETE FROM order_items WHERE orderId=:orderId");
+      query.bindValue(":orderId", order.id);
+     if(!query.exec()){
+            qDebug() <<"delete error"<< query.lastError().text();
+     return;
+     }
+
+     insertOrderItems(order.id);
+
+     emit orderUpdated(index,order);
 
 }
 

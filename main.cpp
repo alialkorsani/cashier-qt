@@ -59,8 +59,8 @@ if(categoryList.items().size()>0){
 itemList.setCategoryId( categoryList.items().at(0).id);
 }
 
-  QObject::connect(&currentOrderList,&CurrentOrderList::itemInserted,&orderList,&OrderList::appendItem);
- QObject::connect(&currentOrderList,&CurrentOrderList::itemUpdated,&orderList,&OrderList::setItemAt);
+  QObject::connect(&currentOrderList,&CurrentOrderList::orderInserted,&orderList,&OrderList::appendItem);
+ QObject::connect(&currentOrderList,&CurrentOrderList::orderUpdated,&orderList,&OrderList::setItemAt);
 
 engine.rootContext()->setContextProperty("categoryList",&categoryList);
 engine.rootContext()->setContextProperty("itemList",&itemList);

@@ -140,13 +140,16 @@ Rectangle {
                 }
 
                 ButtonFilled {
-                    disabled: orderslist.count === 0
+                    disabled: orderslist.count ? false : true
                     Layout.fillWidth: true
                     text: "Order & Print bill"
                     function onPressed() {
-                        currentOrderList.submitOrder(isUpdate, index)
+
                         if (isUpdate) {
+                            currentOrderList.updateOrder(index)
                             goToOrders()
+                        } else {
+                            currentOrderList.insertOrder()
                         }
                     }
                 }

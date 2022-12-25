@@ -12,16 +12,16 @@ Rectangle {
     width: textComponent.width + 20
     height: 32
     radius: 5
-    color: bgcolor
+    color: disabled ? Theme.primary.disabled : bgcolor
+
     Text {
         id: textComponent
         anchors.centerIn: parent
-        text: qsTr(root.text)
+        text: root.text
         color: root.textColor
     }
 
     MouseArea {
-
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         enabled: !disabled
@@ -33,7 +33,6 @@ Rectangle {
         }
 
         onPressed: {
-
             root.onPressed()
             bgcolor = Theme.primary.dark
         }

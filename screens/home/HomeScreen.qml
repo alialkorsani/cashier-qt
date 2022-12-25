@@ -139,6 +139,7 @@ Rectangle {
                         bgcolor: Theme.bgcolor.paper
                         image: model.image
                         function onClicked() {
+
                             model.categoryId = itemList.categoryId
                             appendItem(model)
                         }
