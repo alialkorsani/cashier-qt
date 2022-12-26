@@ -6,6 +6,56 @@ CurrentOrderList::CurrentOrderList(QObject *parent)
 nextOrderId();
 }
 
+void CurrentOrderList::nextOrderId()
+{
+    QSqlQuery query ;
+
+    if(query.exec("SELECT * FROM orders WHERE id= (SELECT MAX(id) FROM orders)")){
+         m_orderNumber=1;
+        while(query.next()){
+
+        QTime currentTime=QTime::currentTime();
+        QTime startHour=QTime::fromString("03:00");
+
+        QDateTime dayBeginning  = QDateTime::currentDateTime();
+
+         dayBeginning.setTime(startHour);
+        if(currentTime<startHour){
+            dayBeginning=dayBeginning.addDays(-1);
+        }
+ QDateTime lastOrderDate=QDateTime::fromString(query.value( 2 ).toString(), "yyyy-M-dd HH:mm");
+        long seconds =dayBeginning.secsTo(lastOrderDate);
+    int hours = (int)((seconds / (60 * 60)) % 24);
+
+ qDebug()<<"dayBeginning:"<<dayBeginning;
+        qDebug()<<"lastOrderDate:"<<lastOrderDate;
+
+qDebug()<<"seconds:"<< seconds;
+qDebug()<<"hours:"<<hours;
+
+
+  if(seconds<0 ){
+
+      //reset order number counter
+    qInfo()<<"order number counter";
+      m_orderNumber=1;
+
+  }else {
+       //increase order number counter
+      m_orderNumber= query.value( 3 ).toInt()+1;
+qInfo()<<"increase order number counter:"<<query.value( 3 ).toInt()+1;
+
+
+
+  }
+}
+
+    }else {
+        qInfo()<<"query error"<<query.lastError().text();
+    }
+
+
+}
 QVector<OrderItem> CurrentOrderList::items() const
 {
     return mItems;
@@ -53,50 +103,12 @@ Order CurrentOrderList::getCurrentOrder()
     order.date=date;
     order.totalPrice=m_totalPrice;
     order.discount=m_discount;
+
     return order;
 }
 
 
-void CurrentOrderList::nextOrderId()
-{
-    QSqlQuery query ;
 
-    if(query.exec("SELECT * FROM orders WHERE id= (SELECT MAX(id) FROM orders)")){
-         m_orderNumber=1;
-        while(query.next()){
-qInfo()<<"query.value( 3 ):"<<query.value( 3 ).toInt();
-        QDateTime currentTime = QDateTime::currentDateTime();
-        currentTime.setTime(QTime(QTime::fromString("03:00")));
-        QDateTime userTime = QDateTime::fromString(query.value( 2 ).toString(), "yyyy-M-dd HH:mm");
-
-          long days = currentTime.daysTo(userTime);
-        long seconds = userTime.time().secsTo(currentTime.time());
-        int hours = (int)((seconds / (60 * 60)) % 24);
-
- qDebug()<<"currentTime:"<<currentTime;
-        qDebug()<<"userTime:"<<userTime;
-
-qDebug()<<"days:"<<days;
-qDebug()<<"hours:"<<hours;
-
-
-  if(days<0 || (days==0 && hours<=0) ){
-      //reset order number counter
-     m_orderNumber=1;
-
-
-  }else {
-      //increase order number counter
-        m_orderNumber= query.value( 3 ).toInt()+1;
-  }
-        }
-
-    }else {
-        qInfo()<<"query error"<<query.lastError().text();
-    }
-
-
-}
 
 bool CurrentOrderList::insertOrderItems(int orderId)
 {
@@ -107,7 +119,9 @@ bool CurrentOrderList::insertOrderItems(int orderId)
                      "(:name,:itemId,:categoryId,:count,:notes,:price,:discount,:orderId)");
 
        for(int i=0;i<mItems.size();i++){
+
            OrderItem item=mItems.at(i);
+              qInfo()<<"item.notes:"<<item.notes;
            query.bindValue(":name", item.name);
            query.bindValue(":itemId", item.itemId);
            query.bindValue(":categoryId", item.categoryId);
@@ -156,7 +170,7 @@ emit preItemAppended();
 void CurrentOrderList::loadOrder(int orderId)
 {
  QSqlQuery query ;
-
+cancelCurrentOrder();
  m_orderId=orderId;
  query.prepare("SELECT * FROM order_items WHERE orderId=:id");
  query.bindValue(":id",orderId);
@@ -203,7 +217,7 @@ Order order=getCurrentOrder();
   if(!orderQuery.exec()){
             qDebug()<<"update error" << orderQuery.lastError().text();
             return;
-}
+   }
 
 
 

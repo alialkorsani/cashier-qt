@@ -21,6 +21,7 @@ Rectangle {
             currentOrderList.discount = order.discount
             currentOrderList.orderNumber = order.orderNumber
             currentOrderList.loadOrder(order.id)
+
         }
     }
     Component.onDestruction: {

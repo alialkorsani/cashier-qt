@@ -46,7 +46,11 @@ Rectangle {
             Layout.fillWidth: true
             height: 50
             text: model.notes
-            onEditingFinished: model.notes = text
+            onTextChanged: {
+                console.log(text)
+                model.notes = text
+            }
+
             color: Theme.text.secondary
             property string placeholderText: "notes..."
             horizontalAlignment: TextInput.AlignLeft
@@ -56,11 +60,7 @@ Rectangle {
                 visible: !textEdit.text
             }
         }
-        //        Text {
-        //            font.pixelSize: 11
-        //            color: Theme.text.secondary
-        //            text: qsTr("text")
-        //        }
+
         Text {
             font.bold: Font.Bold
             font.pixelSize: 10
@@ -73,7 +73,6 @@ Rectangle {
                 value: model.count
                 function onIncrease() {
                     model.count++
-                    console.log(model.count)
                 }
                 function onDescrease() {
                     if (model.count > 1) {

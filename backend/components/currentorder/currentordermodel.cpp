@@ -61,6 +61,7 @@ bool CurrentOrderModel::setData(const QModelIndex &index, const QVariant &value,
         return false;
 
      OrderItem item =mList->items().at(index.row());
+     qInfo()<<"note:"<<value.toString();
     switch (role) {
     case id:
         item.id=value.toInt();
