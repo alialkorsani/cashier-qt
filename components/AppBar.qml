@@ -15,7 +15,7 @@ Rectangle {
     function onBackButtonPressed() {}
     id: root
     color: 'transparent'
-    height: 80
+    height: 70
     width: parent.width
 
     RowLayout {

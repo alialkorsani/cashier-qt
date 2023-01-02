@@ -3,11 +3,12 @@ import QtQuick.Controls
 import QtQuick.Controls.Universal
 import "theme"
 import "icons"
+import "components"
 
 ApplicationWindow {
 
     property int drawerWidth: 65
-    property string activeScreen: '/home'
+    property string activeScreen: '/orders'
 
     property var routes: {
         "/home": {
@@ -32,6 +33,22 @@ ApplicationWindow {
             "route": 'qrc:/cashier/screens/orders/Stack.qml'
         }
     }
+    property var otherRoutes: {
+        "/settings": {
+            "id": '/settings',
+            "title": "Settings",
+            "icon": IconVault.settingsOutline,
+            "iconActive": IconVault.settings,
+            "route": 'qrc:/cashier/screens/settings/Main.qml'
+        },
+        "/profile": {
+            "id": '/profile',
+            "title": "Profile",
+            "icon": IconVault.userOutline,
+            "iconActive": IconVault.user,
+            "route": 'qrc:/cashier/screens/categories/Stack.qml'
+        }
+    }
 
     width: 1000
     height: 600
@@ -42,6 +59,9 @@ ApplicationWindow {
 
         for (var key in routes) {
             drawer.model.append(routes[key])
+        }
+        for (var key2 in otherRoutes) {
+            drawerBottom.model.append(otherRoutes[key2])
         }
     }
     Loader {
@@ -87,33 +107,9 @@ ApplicationWindow {
                 cellHeight: drawer.buttonHeight
                 cellWidth: 1
                 model: ListModel {}
-                delegate: Rectangle {
-                    width: root.drawerWidth
-                    height: drawer.cellHeight
-
-                    Icon {
-                        id: routeIcon
-                        name: root.activeScreen === id ? iconActive : icon
-                        size: drawer.buttonHeight / 2
-                        anchors.centerIn: parent
-                    }
-
-                    Rectangle {
-                        id: indicator
-                        height: drawer.buttonHeight / 2
-                        width: 2
-                        color: root.activeScreen === id ? Theme.primary.main : "transparent"
-                        anchors.right: parent.right
-                        anchors.baseline: routeIcon.baseline
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        onPressed: {
-                            root.activeScreen = id
-                            loader.source = route
-                        }
-                    }
+                delegate: DrawerRouterButton {
+                    isActive: root.activeScreen === model.id
+                    icon: root.activeScreen === model.id ? iconActive : model.icon
                 }
             }
         }
@@ -121,28 +117,19 @@ ApplicationWindow {
         Rectangle {
             id: drawerFotter
             height: 100
+
             width: drawerWidth
             anchors.bottom: drawerContainer.bottom
-            Column {
-                Rectangle {
-                    height: drawer.buttonHeight
-                    width: root.drawerWidth
-                    Icon {
-                        name: IconVault.settingsOutline
-                        size: drawer.buttonHeight / 2
-                        anchors.centerIn: parent
-                    }
-                }
-
-                Rectangle {
-
-                    height: drawer.buttonHeight
-                    width: root.drawerWidth
-                    Icon {
-                        name: IconVault.userOutline
-                        size: drawer.buttonHeight / 2
-                        anchors.centerIn: parent
-                    }
+            GridView {
+                property int buttonHeight: 36
+                id: drawerBottom
+                height: parent.height
+                cellHeight: drawerBottom.buttonHeight
+                cellWidth: 1
+                model: ListModel {}
+                delegate: DrawerRouterButton {
+                    isActive: root.activeScreen === model.id
+                    icon: root.activeScreen === model.id ? iconActive : model.icon
                 }
             }
         }

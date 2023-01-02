@@ -7,6 +7,7 @@ import "../../models"
 import "../../components"
 import "../../utils/format.js" as Format
 import "../../utils/model.js" as Model
+import "./components"
 
 import OrderModel
 
@@ -24,6 +25,7 @@ Rectangle {
             rightMargin: 10
         }
         AppBar {
+            Layout.preferredHeight: 50
             Layout.fillWidth: true
             id: header
             title: "Orders"
@@ -37,6 +39,12 @@ Rectangle {
 
             //                text: "Add Category"
             //            }
+        }
+
+        FilterOptions {
+            radius: 3
+            Layout.fillWidth: true
+            Layout.preferredHeight: 65
         }
         Rectangle {
             height: 40
@@ -123,8 +131,7 @@ Rectangle {
                     }
                     Text {
                         Layout.preferredWidth: 150
-                        text: Qt.formatDateTime(model.date,
-                                                "dd.MM.yyyy | hh:mm ap")
+                        text: Format.dateTime(model.date)
                     }
                     Text {
                         Layout.preferredWidth: 100

@@ -68,7 +68,8 @@ qt_add_qml_module(appcashier
            components/DeleteConfirmation.qml
            components/EmptyState.qml
            components/RoundCloseButton.qml
-
+           components/DrawerRouterButton.qml
+           components/SettingItem.qml
            #MODELS
 
            models/OrderTypes.qml
@@ -87,11 +88,16 @@ qt_add_qml_module(appcashier
            screens/items/ItemsScreen.qml
            screens/items/CreateItemPopup.qml
 
-           #ORDERS.ORDERS
+           #SCREENS.ORDERS
            screens/orders/Stack.qml
            screens/orders/OrdersScreen.qml
-            screens/orders/OrderItemsScreen.qml
+           screens/orders/OrderItemsScreen.qml
+           screens/orders/components/FilterOptions.qml
+           screens/orders/components/DateFilter.qml
+           screens/orders/components/OrderTypeFilter.qml
 
+            #SCREENS.SETTINGS
+            screens/settings/Main.qml
 
            #OTHERS
            theme/theme.qml

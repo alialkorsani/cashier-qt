@@ -25,7 +25,7 @@ void CurrentOrderList::nextOrderId()
         }
  QDateTime lastOrderDate=QDateTime::fromString(query.value( 2 ).toString(), "yyyy-M-dd HH:mm");
         long seconds =dayBeginning.secsTo(lastOrderDate);
-    int hours = (int)((seconds / (60 * 60)) % 24);
+         int hours = (int)((seconds / (60 * 60)) % 24);
 
  qDebug()<<"dayBeginning:"<<dayBeginning;
         qDebug()<<"lastOrderDate:"<<lastOrderDate;

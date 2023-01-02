@@ -32,6 +32,7 @@ Rectangle {
             rightMargin: 10
         }
         AppBar {
+
             Layout.fillWidth: true
             id: header
             title: "Order " + order?.id
@@ -122,7 +123,7 @@ Rectangle {
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: Qt.formatDate(order.date, "dd.MM.yyyy")
+                    text: Format.date(order.date)
                     font.pixelSize: 16
                     color: Theme.text.secondary
                 }
@@ -140,7 +141,7 @@ Rectangle {
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: Qt.formatDateTime(order.date, "hh:mm ap")
+                    text: Format.time(order.date)
                     font.pixelSize: 16
                     color: Theme.text.secondary
                 }

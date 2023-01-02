@@ -10,16 +10,22 @@
 #include <QUrl>
 #include <QBuffer>
 #include "order.h"
-
+#include <QVariantMap>
+#include <QDateTime>
+#include <QTime>
 
 
 class OrderList : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QVariantMap filterData READ filterData WRITE setFilterData CONSTANT)
 public:
     explicit OrderList(QObject *parent = nullptr);
 
     QVector<Order> items() const;
+
+    const QVariantMap &filterData() const;
+    void setFilterData(const QVariantMap &newFilterData);
 
 signals:
       void preItemAppended();
@@ -36,6 +42,7 @@ private:
 
     QVector<Order> mItems;
 
+    QVariantMap m_filterData;
 };
 
 #endif // ORDERLIST_H

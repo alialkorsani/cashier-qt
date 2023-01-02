@@ -67,28 +67,17 @@ if(imageChanged){
 }
 
 QSqlQuery query ;
-QString queryString;
+QString queryString="INSERT INTO items (name,image,category,price) VALUES (:name,:image,:category,:price)";
 
-if(isUpdate){
-
-    queryString="UPDATE items SET name=:name,image=:image,price=:price WHERE id=:id";
-}else {
-     qInfo()<<"INSERT";
-    queryString="INSERT INTO items (name,image,category,price) VALUES (:name,:image,:category,:price)";
-}
     query.prepare(queryString);
     query.bindValue(":name", item.value("name"));
     query.bindValue(":price", item.value("price"));
       query.bindValue(":category", m_categoryId);
       query.bindValue(":image", imagePath);
-      if(isUpdate){
-       query.bindValue(":id", id);
-      }
+
       if(query.exec()){
 
-          if(!isUpdate){
-            id=query.lastInsertId().toInt();
-           }
+
        Item newItem={
              id,
             item["category"].toInt(),
@@ -96,11 +85,6 @@ if(isUpdate){
             item["price"].toFloat(),
             imagePath,
            };
-
-       if(isUpdate){
-          setItemAt(index,newItem);
-          return;
-        }
 
         mItems.append(newItem);
        emit postItemAppended();
