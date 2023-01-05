@@ -20,7 +20,8 @@ public:
         date,
         orderNumber,
         discount,
-        orderType
+        orderType,
+        taxes
     };
     // Basic functionality:
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;

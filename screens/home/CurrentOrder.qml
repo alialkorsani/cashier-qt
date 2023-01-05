@@ -83,6 +83,7 @@ Rectangle {
                     anchors.fill: parent
                     onClicked: {
                         currentOrderList.orderType = model._id
+                        currentOrderList.taxes = model.taxes
                     }
                 }
             }
@@ -125,7 +126,7 @@ Rectangle {
                     Text {
                         Layout.fillWidth: true
                         color: Theme.text.secondary
-                        text: "taxs (0%)"
+                        text: `taxs (${currentOrderList.taxes}%)`
                     }
                     Text {
 

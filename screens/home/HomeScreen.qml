@@ -7,6 +7,8 @@ import "../../theme"
 import "../../icons"
 import "../../components"
 import "../../utils/format.js" as Format
+import "../../utils/model.js" as Model
+import "../../models"
 
 Rectangle {
     id: router
@@ -14,14 +16,19 @@ Rectangle {
     property var order
     property int index
     anchors.fill: parent
+    OrderTypes {
+        id: orderTypes
+    }
     Component.onCompleted: {
 
         if (order) {
             currentOrderList.orderType = order.orderType
             currentOrderList.discount = order.discount
             currentOrderList.orderNumber = order.orderNumber
+            currentOrderList.taxes = Model.find(orderTypes, function (item) {
+                return item._id === order.orderType
+            }).taxes
             currentOrderList.loadOrder(order.id)
-
         }
     }
     Component.onDestruction: {

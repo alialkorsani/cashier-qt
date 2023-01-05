@@ -18,7 +18,9 @@
 class OrderList : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(QVariantMap filterData READ filterData WRITE setFilterData CONSTANT)
+    Q_PROPERTY(QVariantMap filterData READ filterData WRITE setFilterData NOTIFY filterDataChanged)
+    Q_PROPERTY(float totalIncome READ totalIncome WRITE setTotalIncome NOTIFY totalIncomeChanged)
+    Q_PROPERTY(float totalTaxes READ totalTaxes WRITE setTotalTaxes NOTIFY totalTaxesChanged)
 public:
     explicit OrderList(QObject *parent = nullptr);
 
@@ -27,15 +29,28 @@ public:
     const QVariantMap &filterData() const;
     void setFilterData(const QVariantMap &newFilterData);
 
+    float totalIncome() const;
+    void setTotalIncome(float newTotalIncome);
+
+    float totalTaxes() const;
+    void setTotalTaxes(float newTotalTaxes);
+
 signals:
       void preItemAppended();
       void postItemAppended();
       void preItemRemoved(int index);
       void postItemRemoved();
       void dataChanged();
+      void filterDataChanged();
+
+      void totalIncomeChanged();
+
+      void totalTaxesChanged();
+
 public slots:
     void appendItem(Order order);
     bool setItemAt(int index,Order &item);
+    void removeItemAt(int index);
     void removeCompletedItem();
 
 private:
@@ -43,6 +58,8 @@ private:
     QVector<Order> mItems;
 
     QVariantMap m_filterData;
+    float m_totalIncome=0;
+    float m_totalTaxes=0;
 };
 
 #endif // ORDERLIST_H

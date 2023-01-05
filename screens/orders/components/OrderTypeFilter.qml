@@ -45,20 +45,36 @@ Column {
         background: ContextMenuBackground {}
         ContextMenuItem {
             value: "All"
-            function onItemPressed() {}
+            function onItemPressed() {
+                var filters = orderList.filterData
+                filters.orderType = "orderType IS NOT NULL"
+                orderList.filterData = filters
+            }
         }
 
         ContextMenuItem {
             value: "Dine in"
-            function onItemPressed() {}
+            function onItemPressed() {
+                var filters = orderList.filterData
+                filters.orderType = "orderType='dineIn'"
+                orderList.filterData = filters
+            }
         }
         ContextMenuItem {
             value: "Take away"
-            function onItemPressed() {}
+            function onItemPressed() {
+                var filters = orderList.filterData
+                filters.orderType = "orderType='takeAway'"
+                orderList.filterData = filters
+            }
         }
         ContextMenuItem {
             value: "Delivery"
-            function onItemPressed() {}
+            function onItemPressed() {
+                var filters = orderList.filterData
+                filters.orderType = "orderType='delivery'"
+                orderList.filterData = filters
+            }
         }
     }
 }

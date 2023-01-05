@@ -92,8 +92,17 @@ Rectangle {
                     height: 20
                 }
                 Text {
-                    Layout.fillWidth: true
+                    Layout.preferredWidth: 100
                     text: "Total Price"
+                }
+                Rectangle {
+                    Layout.preferredWidth: 1
+                    color: "#BDBDBD"
+                    height: 20
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: "Tax"
                 }
             }
         }
@@ -139,8 +148,12 @@ Rectangle {
                     }
 
                     Text {
-                        Layout.fillWidth: true
+                        Layout.preferredWidth: 100
                         text: Format.toCurrency(model.totalPrice)
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: Format.toCurrency(model.taxes)
                     }
                 }
                 MouseArea {

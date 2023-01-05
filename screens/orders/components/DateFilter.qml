@@ -41,15 +41,47 @@ Column {
         background: ContextMenuBackground {}
         ContextMenuItem {
             value: "Today"
-            function onItemPressed() {}
+            function onItemPressed() {
+                var date = new Date()
+                var filters = orderList.filterData
+                filters.fromDate = Qt.formatDateTime(date, "yyyy-M-dd")
+                filters.toDate = Qt.formatDateTime(date, "yyyy-M-dd")
+                orderList.filterData = filters
+            }
         }
         ContextMenuItem {
             value: "Yesterday"
-            function onItemPressed() {}
+            function onItemPressed() {
+                var date = new Date()
+                var filters = orderList.filterData
+                date.setDate(date.getDate() - 1)
+                filters.fromDate = Qt.formatDateTime(date, "yyyy-M-dd")
+                filters.toDate = Qt.formatDateTime(date, "yyyy-M-dd")
+                orderList.filterData = filters
+            }
         }
         ContextMenuItem {
             value: "This week"
-            function onItemPressed() {}
+            function onItemPressed() {
+                var days = {
+                    "Sunday": 0,
+                    "Monday": 1,
+                    "Tuesday": 2,
+                    "Wednesday": 3,
+                    "Thursday": 4,
+                    "Friday": 5,
+                    "Saturday": 6
+                }
+                var longName = Qt.formatDate(new Date(), "dddd")
+
+                var today = new Date()
+                var filters = orderList.filterData
+                var firstWeekDay = new Date()
+                firstWeekDay.setDate(firstWeekDay.getDate() - days[longName])
+                filters.fromDate = Qt.formatDateTime(firstWeekDay, "yyyy-M-dd")
+                filters.toDate = Qt.formatDateTime(today, "yyyy-M-dd")
+                orderList.filterData = filters
+            }
         }
         ContextMenuItem {
             value: "This month"

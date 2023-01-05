@@ -95,6 +95,7 @@ return true;
 
 Order CurrentOrderList::getCurrentOrder()
 {
+    float taxes=m_totalPrice*(m_taxes/100);
     QDateTime currentDate = QDateTime::currentDateTime();
     QString date=currentDate.toString("yyyy-M-dd HH:mm");
     Order order;
@@ -103,6 +104,7 @@ Order CurrentOrderList::getCurrentOrder()
     order.date=date;
     order.totalPrice=m_totalPrice;
     order.discount=m_discount;
+    order.taxes=taxes;
 
     return order;
 }
@@ -130,6 +132,9 @@ bool CurrentOrderList::insertOrderItems(int orderId)
            query.bindValue(":price", item.price);
            query.bindValue(":discount", item.discount);
            query.bindValue(":orderId", orderId);
+            query.bindValue(":orderId", orderId);
+
+
                  if(!query.exec()){
                            qDebug() <<"insert items error :" <<query.lastError().text();
                            return false;
@@ -201,8 +206,8 @@ void CurrentOrderList::insertOrder()
 
 QSqlQuery orderQuery ;
 QString queryString= "INSERT INTO orders "
-                     "(totalPrice,date,orderNumber,discount,orderType)"
-                     " VALUES (:totalPrice,:date,:orderNumber,:discount,:orderType)";
+                     "(totalPrice,date,orderNumber,discount,orderType,taxes)"
+                     " VALUES (:totalPrice,:date,:orderNumber,:discount,:orderType,:taxes)";
 
 
 Order order=getCurrentOrder();
@@ -213,6 +218,7 @@ Order order=getCurrentOrder();
   orderQuery.bindValue(":orderNumber", order.orderNumber);
   orderQuery.bindValue(":orderType",order.orderType);
   orderQuery.bindValue(":discount",order.discount);
+  orderQuery.bindValue(":taxes",order.taxes);
 
   if(!orderQuery.exec()){
             qDebug()<<"update error" << orderQuery.lastError().text();
@@ -266,7 +272,8 @@ void CurrentOrderList::updateOrder(int index)
                   "date=:date,"
                   "orderNumber=:orderNumber,"
                   "discount=:discount,"
-                  "orderType=:orderType"
+                  "orderType=:orderType,"
+                  "taxes=:taxes"
                   " WHERE id=:id";
     QSqlQuery query ;
     query.prepare(queryString);
@@ -278,6 +285,7 @@ void CurrentOrderList::updateOrder(int index)
     query.bindValue(":orderNumber", order.orderNumber);
     query.bindValue(":orderType",order.orderType);
     query.bindValue(":discount",order.discount);
+     query.bindValue(":taxes",order.taxes);
     query.bindValue(":id", order.id);
     if(!query.exec()){
               qDebug()<<"update error" << query.lastError().text();
@@ -379,4 +387,17 @@ void CurrentOrderList::setDiscount(float newDiscount)
         return;
     m_discount = newDiscount;
     emit discountChanged();
+}
+
+float CurrentOrderList::taxes() const
+{
+    return m_taxes;
+}
+
+void CurrentOrderList::setTaxes(float newTaxes)
+{
+    if (qFuzzyCompare(m_taxes, newTaxes))
+        return;
+    m_taxes = newTaxes;
+    emit taxesChanged();
 }

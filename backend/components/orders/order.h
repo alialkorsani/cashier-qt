@@ -11,6 +11,7 @@ struct Order
    int orderNumber;
    float  discount;
    QString orderType;
+    float  taxes;
 
 };
 #endif // ORDER_H

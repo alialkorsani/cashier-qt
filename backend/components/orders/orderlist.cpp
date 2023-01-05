@@ -3,53 +3,19 @@
 OrderList::OrderList(QObject *parent)
     : QObject{parent}
 {
-    QTime currentTime=QTime::currentTime();
-    QTime startHour=QTime::fromString("03:00");
 
-    QDateTime today = QDateTime::currentDateTime();
 
-     today.setTime(startHour);
+    QString today = QDateTime::currentDateTime().toString("yyyy-M-dd");
 
 
 
-        QDateTime tomorrow=QDateTime::currentDateTime();
-         tomorrow.setTime(startHour);
 
-         if(currentTime<startHour){
+         QVariantMap filters;
+         filters.insert("fromDate",today);
+         filters.insert("toDate",today);
+         filters.insert("orderType","orderType IS NOT NULL");
 
-             today=today.addDays(-1);
-
-         }else {
-             tomorrow=tomorrow.addDays(1);
-         }
-         QString fromDate=today.toString("yyyy-M-dd HH:mm");
-         QString toDate=tomorrow.toString("yyyy-M-dd HH:mm");
-   qInfo()<<"fromDate:"<<fromDate;
-    qInfo()<<"toDate:"<<toDate;
-    m_filterData.insert("fromDate",fromDate);
-    m_filterData.insert("toDate",toDate);
-
-    QSqlQuery query;
-    query.prepare("SELECT * FROM orders WHERE date BETWEEN :fromDate AND :toDate ORDER BY id DESC");
-    query.bindValue(":fromDate",m_filterData.value("fromDate"));
-    query.bindValue(":toDate", m_filterData.value("toDate"));
-
-    if(query.exec()){
-
-        while(query.next()){
-            int id= query.value( 0 ).toInt();
-            float totalPrice =query.value( 1 ).toFloat();
-            QString date=query.value( 2 ).toString();
-            int orderNumber=query.value( 3 ).toInt();
-            float discount=query.value( 4 ).toFloat();
-            QString orderType=query.value( 5 ).toString();
-            mItems.append({id,totalPrice,date,orderNumber,discount,orderType});
-
-        }
-
-      }else {
-        qInfo()<<"query error"<<query.lastError().text();
-      }
+         setFilterData(filters);
 
 
 }
@@ -65,6 +31,16 @@ bool OrderList::setItemAt(int index, Order &item)
 mItems[index]=item;
 emit dataChanged();
 return true;
+}
+
+void OrderList::removeItemAt(int index)
+{
+    const Order &Item=mItems.at(index);
+     emit preItemRemoved(index);
+
+     mItems.removeAt(index);
+
+     emit postItemRemoved();
 }
 
 void OrderList::appendItem(Order order)
@@ -90,5 +66,87 @@ const QVariantMap &OrderList::filterData() const
 
 void OrderList::setFilterData(const QVariantMap &newFilterData)
 {
-    m_filterData = newFilterData;
+    m_totalIncome=0;
+    m_totalTaxes=0;
+    for(int i=0;i<mItems.size(); ){
+        removeItemAt(i);
+    }
+    QDateTime today=QDateTime::fromString(newFilterData.value("fromDate").toString(), "yyyy-M-dd");
+    QDateTime tomorrow=QDateTime::fromString(newFilterData.value("toDate").toString(), "yyyy-M-dd");
+    QTime currentTime=QTime::currentTime();
+    QTime startHour=QTime::fromString("03:00");
+
+
+         today.setTime(startHour);
+         tomorrow.setTime(startHour);
+
+         if(currentTime<startHour){
+             today=today.addDays(-1);
+         }else {
+             tomorrow=tomorrow.addDays(1);
+         }
+         m_filterData = newFilterData;
+         QString fromDate=today.toString("yyyy-M-dd HH:mm");
+         QString toDate=tomorrow.toString("yyyy-M-dd HH:mm");
+         QString orderType =m_filterData.value("orderType").toString();
+        qInfo()<<"orderType:"<<orderType;
+        qInfo()<<"toDate:"<<toDate;
+
+
+    QSqlQuery query;
+    query.prepare("SELECT * FROM orders WHERE (date BETWEEN :fromDate AND :toDate) AND "+orderType+
+                  " ORDER BY id DESC");
+    query.bindValue(":fromDate",fromDate);
+    query.bindValue(":toDate", toDate);
+
+
+    if(query.exec()){
+
+        while(query.next()){
+            int id= query.value( 0 ).toInt();
+            float totalPrice =query.value( 1 ).toFloat();
+            QString date=query.value( 2 ).toString();
+            int orderNumber=query.value( 3 ).toInt();
+            float discount=query.value( 4 ).toFloat();
+            QString orderType=query.value( 5 ).toString();
+             float taxes=query.value( 6 ).toFloat();
+
+            emit preItemAppended();
+            mItems.append({id,totalPrice,date,orderNumber,discount,orderType,taxes});
+            emit postItemAppended();
+            m_totalIncome+=totalPrice;
+            m_totalTaxes+=taxes;
+        }
+        emit totalIncomeChanged();
+        emit totalTaxesChanged();
+      }else {
+        qInfo()<<"query error"<<query.lastError().text();
+      }
+
+}
+
+float OrderList::totalIncome() const
+{
+    return m_totalIncome;
+}
+
+void OrderList::setTotalIncome(float newTotalIncome)
+{
+    if (qFuzzyCompare(m_totalIncome, newTotalIncome))
+        return;
+    m_totalIncome = newTotalIncome;
+    emit totalIncomeChanged();
+}
+
+float OrderList::totalTaxes() const
+{
+    return m_totalTaxes;
+}
+
+void OrderList::setTotalTaxes(float newTotalTaxes)
+{
+    if (qFuzzyCompare(m_totalTaxes, newTotalTaxes))
+        return;
+    m_totalTaxes = newTotalTaxes;
+    emit totalTaxesChanged();
 }
