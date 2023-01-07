@@ -13,7 +13,9 @@ OrderList::OrderList(QObject *parent)
          QVariantMap filters;
          filters.insert("fromDate",today);
          filters.insert("toDate",today);
-         filters.insert("orderType","orderType IS NOT NULL");
+         filters.insert("orderType","all");
+         filters.insert("dateLable","Today");
+         filters.insert("orderTypeLable","All");
 
          setFilterData(filters);
 
@@ -45,10 +47,34 @@ void OrderList::removeItemAt(int index)
 
 void OrderList::appendItem(Order order)
 {
-  emit  preItemAppended();
-    mItems.insert(0,order);
 
-    emit postItemAppended();
+    QDateTime currentDateTime  = QDateTime::currentDateTime();
+
+    QDateTime tomorrow=QDateTime::fromString(m_filterData.value("toDate").toString(), "yyyy-M-dd");
+    QTime currentTime=QTime::currentTime();
+    QTime startHour=QTime::fromString("03:00");
+
+         tomorrow.setTime(startHour);
+         if(currentTime>startHour && (m_filterData.value("orderType").toString()=="all"|| order.orderType==m_filterData.value("orderType").toString())){
+             tomorrow=tomorrow.addDays(1);
+         }
+         if(currentDateTime<tomorrow){
+
+               emit  preItemAppended();
+               mItems.insert(0,order);
+
+               emit postItemAppended();
+
+
+               m_totalIncome+=order.totalPrice;
+               m_totalTaxes+=order.taxes;
+               emit totalIncomeChanged();
+               emit totalTaxesChanged();
+
+
+         }
+
+
 }
 
 
@@ -75,8 +101,6 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
     QDateTime tomorrow=QDateTime::fromString(newFilterData.value("toDate").toString(), "yyyy-M-dd");
     QTime currentTime=QTime::currentTime();
     QTime startHour=QTime::fromString("03:00");
-
-
          today.setTime(startHour);
          tomorrow.setTime(startHour);
 
@@ -94,7 +118,13 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
 
 
     QSqlQuery query;
-    query.prepare("SELECT * FROM orders WHERE (date BETWEEN :fromDate AND :toDate) AND "+orderType+
+    QString orderTypeFilter="";
+    if(orderType=="all"){
+      orderTypeFilter="orderType IS NOT NULL";
+    }else {
+       orderTypeFilter="orderType='"+orderType+"'";
+    }
+    query.prepare("SELECT * FROM orders WHERE (date BETWEEN :fromDate AND :toDate) AND "+orderTypeFilter+
                   " ORDER BY id DESC");
     query.bindValue(":fromDate",fromDate);
     query.bindValue(":toDate", toDate);
@@ -119,6 +149,7 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
         }
         emit totalIncomeChanged();
         emit totalTaxesChanged();
+        emit filterDataChanged();
       }else {
         qInfo()<<"query error"<<query.lastError().text();
       }

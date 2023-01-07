@@ -18,14 +18,13 @@ Column {
         width: 100
         height: 30
         color: Theme.bgcolor.main
-
         Rectangle {
             anchors.margins: 5
             color: "transparent"
             anchors.fill: parent
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "All"
+                text: orderList.filterData.orderTypeLable
                 color: Theme.primary.main
             }
         }
@@ -47,7 +46,8 @@ Column {
             value: "All"
             function onItemPressed() {
                 var filters = orderList.filterData
-                filters.orderType = "orderType IS NOT NULL"
+                filters.orderType = "all"
+                filters.orderTypeLable = value
                 orderList.filterData = filters
             }
         }
@@ -56,7 +56,8 @@ Column {
             value: "Dine in"
             function onItemPressed() {
                 var filters = orderList.filterData
-                filters.orderType = "orderType='dineIn'"
+                filters.orderType = "dineIn"
+                filters.orderTypeLable = value
                 orderList.filterData = filters
             }
         }
@@ -64,7 +65,8 @@ Column {
             value: "Take away"
             function onItemPressed() {
                 var filters = orderList.filterData
-                filters.orderType = "orderType='takeAway'"
+                filters.orderType = "takeAway"
+                filters.orderTypeLable = value
                 orderList.filterData = filters
             }
         }
@@ -72,7 +74,8 @@ Column {
             value: "Delivery"
             function onItemPressed() {
                 var filters = orderList.filterData
-                filters.orderType = "orderType='delivery'"
+                filters.orderType = "delivery"
+                filters.orderTypeLable = value
                 orderList.filterData = filters
             }
         }

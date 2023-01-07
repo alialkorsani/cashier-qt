@@ -28,7 +28,7 @@ void CurrentOrderList::nextOrderId()
          int hours = (int)((seconds / (60 * 60)) % 24);
 
  qDebug()<<"dayBeginning:"<<dayBeginning;
-        qDebug()<<"lastOrderDate:"<<lastOrderDate;
+ qDebug()<<"lastOrderDate:"<<lastOrderDate;
 
 qDebug()<<"seconds:"<< seconds;
 qDebug()<<"hours:"<<hours;

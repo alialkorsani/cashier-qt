@@ -21,7 +21,7 @@ Column {
             anchors.fill: parent
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Today"
+                text: orderList.filterData.dateLable
                 color: Theme.primary.main
             }
         }
@@ -46,6 +46,8 @@ Column {
                 var filters = orderList.filterData
                 filters.fromDate = Qt.formatDateTime(date, "yyyy-M-dd")
                 filters.toDate = Qt.formatDateTime(date, "yyyy-M-dd")
+                filters.dateLable = value
+
                 orderList.filterData = filters
             }
         }
@@ -57,6 +59,7 @@ Column {
                 date.setDate(date.getDate() - 1)
                 filters.fromDate = Qt.formatDateTime(date, "yyyy-M-dd")
                 filters.toDate = Qt.formatDateTime(date, "yyyy-M-dd")
+                filters.dateLable = value
                 orderList.filterData = filters
             }
         }
@@ -80,6 +83,7 @@ Column {
                 firstWeekDay.setDate(firstWeekDay.getDate() - days[longName])
                 filters.fromDate = Qt.formatDateTime(firstWeekDay, "yyyy-M-dd")
                 filters.toDate = Qt.formatDateTime(today, "yyyy-M-dd")
+                filters.dateLable = value
                 orderList.filterData = filters
             }
         }
