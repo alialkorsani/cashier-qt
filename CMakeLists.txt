@@ -70,6 +70,8 @@ qt_add_qml_module(appcashier
            components/RoundCloseButton.qml
            components/DrawerRouterButton.qml
            components/SettingItem.qml
+           components/TableHead.qml
+           components/TableData.qml
            #MODELS
 
            models/OrderTypes.qml
@@ -106,7 +108,7 @@ qt_add_qml_module(appcashier
 
 
 
-           utils/format.js
+            utils/format.js
             utils/model.js
       RESOURCES
 

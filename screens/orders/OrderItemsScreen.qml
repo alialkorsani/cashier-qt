@@ -62,13 +62,29 @@ Rectangle {
             ContextMenuItem {
                 value: "Edit"
                 function onItemPressed() {
-
                     goToEditOrderScreen(order, index)
                 }
             }
             ContextMenuItem {
                 value: "Cancel order"
-                function onItemPressed() {}
+                function onItemPressed() {
+
+                    var popupComponent = Qt.createComponent(
+                                "../../components/DeleteConfirmation.qml")
+                    var popup2 = popupComponent.createObject(router)
+                    popup2.open()
+                    popup2.closed.connect(function () {
+                        popup2.destroy(1)
+                    })
+                    popup2.confirm.connect(function () {
+
+                        popup2.close()
+                        orderList.cancelOrder(index)
+                        router.goBack()
+                    })
+
+                    contextMenu.close()
+                }
             }
         }
 

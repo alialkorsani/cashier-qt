@@ -41,6 +41,8 @@ QVariant OrderModel::data(const QModelIndex &index, int role) const
         return  QVariant(item.orderType);
     case taxes:
         return  QVariant(item.taxes);
+    case  status:
+        return  QVariant(item.status);
 
     }
     return QVariant();
@@ -74,6 +76,9 @@ bool OrderModel::setData(const QModelIndex &index, const QVariant &value, int ro
     case taxes:
         item.taxes=value.toFloat();
          break;
+    case status:
+        item.status=value.toString();
+         break;
 
     }
     if (mList->setItemAt(index.row(),item)) {
@@ -102,6 +107,7 @@ names[orderNumber]="orderNumber";
 names[discount]="discount";
 names[orderType]="orderType";
 names[taxes]="taxes";
+names[status]="status";
 return names;
 }
 

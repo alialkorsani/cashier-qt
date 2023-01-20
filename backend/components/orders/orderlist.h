@@ -28,10 +28,8 @@ public:
 
     const QVariantMap &filterData() const;
     void setFilterData(const QVariantMap &newFilterData);
-
     float totalIncome() const;
     void setTotalIncome(float newTotalIncome);
-
     float totalTaxes() const;
     void setTotalTaxes(float newTotalTaxes);
 
@@ -42,21 +40,20 @@ signals:
       void postItemRemoved();
       void dataChanged();
       void filterDataChanged();
-
       void totalIncomeChanged();
-
       void totalTaxesChanged();
+
 
 public slots:
     void appendItem(Order order);
     bool setItemAt(int index,Order &item);
+    void cancelOrder(int index);
     void removeItemAt(int index);
     void removeCompletedItem();
 
 private:
 
     QVector<Order> mItems;
-
     QVariantMap m_filterData;
     float m_totalIncome=0;
     float m_totalTaxes=0;

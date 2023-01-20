@@ -15,6 +15,8 @@ Rectangle {
     id: router
     color: Theme.bgcolor.main
     function goToOrderItemsScreen(order, index) {}
+    width: parent.width
+    height: parent.height
     OrderTypes {
         id: orderTypes
     }
@@ -52,57 +54,38 @@ Rectangle {
             color: '#EEEEEE'
             radius: 3
 
-            RowLayout {
+            Row {
+                id: thead
                 anchors.fill: parent
                 anchors.margins: 10
-                Text {
-                    Layout.preferredWidth: 100
+                TableHead {
                     text: "Invoice Id"
                 }
-                Rectangle {
-                    Layout.preferredWidth: 1
-                    color: "#BDBDBD"
-                    height: 20
-                }
-                Text {
-                    Layout.preferredWidth: 100
+
+                TableHead {
                     text: "Order Type"
                 }
-                Rectangle {
-                    Layout.preferredWidth: 1
-                    color: "#BDBDBD"
-                    height: 20
+
+                TableHead {
+                    width: 155
+                    text: "Date and Time"
                 }
-                Text {
-                    Layout.preferredWidth: 150
-                    text: "Time"
+
+                TableHead {
+                    text: "Queue"
                 }
-                Rectangle {
-                    Layout.preferredWidth: 1
-                    color: "#BDBDBD"
-                    height: 20
-                }
-                Text {
-                    Layout.preferredWidth: 100
-                    text: "Order Number"
-                }
-                Rectangle {
-                    Layout.preferredWidth: 1
-                    color: "#BDBDBD"
-                    height: 20
-                }
-                Text {
-                    Layout.preferredWidth: 100
+
+                TableHead {
                     text: "Total Price"
                 }
-                Rectangle {
-                    Layout.preferredWidth: 1
-                    color: "#BDBDBD"
-                    height: 20
-                }
-                Text {
-                    Layout.fillWidth: true
+
+                TableHead {
+                    width: 100
                     text: "Tax"
+                }
+                TableHead {
+                    hasBorder: false
+                    text: "Status"
                 }
             }
         }
@@ -124,36 +107,41 @@ Rectangle {
                 color: Theme.bgcolor.paper
                 radius: 3
 
-                RowLayout {
+                Row {
                     anchors.fill: parent
                     anchors.margins: 10
-                    spacing: 10
-                    Text {
-                        Layout.preferredWidth: 100
+                    spacing: 1
+                    TableData {
+                        width: thead.children[0].width
                         text: model.id
                     }
-                    Text {
-                        Layout.preferredWidth: 100
+                    TableData {
+                        width: thead.children[1].width
                         text: Model.find(orderTypes, function (item) {
                             return item._id === model.orderType
                         }).name
                     }
-                    Text {
-                        Layout.preferredWidth: 150
+                    TableData {
+                        width: thead.children[2].width
                         text: Format.dateTime(model.date)
                     }
-                    Text {
-                        Layout.preferredWidth: 100
+                    TableData {
+                        width: thead.children[3].width
                         text: model.orderNumber
                     }
 
-                    Text {
-                        Layout.preferredWidth: 100
+                    TableData {
+                        width: thead.children[4].width
                         text: Format.toCurrency(model.totalPrice)
                     }
-                    Text {
-                        Layout.fillWidth: true
+                    TableData {
+                        width: thead.children[5].width
                         text: Format.toCurrency(model.taxes)
+                    }
+                    TableData {
+                        width: thead.children[6].width
+                        text: model.status
+                        color: model.status === "served" ? "green" : "red"
                     }
                 }
                 MouseArea {

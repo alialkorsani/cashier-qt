@@ -29,10 +29,52 @@ QVector<Order> OrderList::items() const
 
 bool OrderList::setItemAt(int index, Order &item)
 {
+    const Order &order=mItems.at(index);
 
+  qInfo()<<"item:"<<item.totalPrice;
+  qInfo()<<"order:"<<order.totalPrice;
+
+
+
+  if(order.status=="served"){
+     m_totalIncome-=order.totalPrice;
+      m_totalTaxes-=order.taxes;
+  }
+m_totalIncome+=item.totalPrice;
+m_totalTaxes+=item.taxes;
 mItems[index]=item;
+emit totalIncomeChanged();
+emit totalTaxesChanged();
 emit dataChanged();
+
 return true;
+}
+
+void OrderList::cancelOrder(int index)
+{
+
+
+    QString queryString="UPDATE orders SET "
+                  "status=:status"
+                  " WHERE id=:id";
+    QSqlQuery query ;
+    query.prepare(queryString);
+    const Order &order=mItems.at(index);
+    query.bindValue(":status","canceled");
+    query.bindValue(":id", order.id);
+    if(!query.exec()){
+              qDebug()<<"update error" << query.lastError().text();
+              return;
+      }
+
+    m_totalIncome-=order.totalPrice;
+    m_totalTaxes-=order.taxes;
+
+    mItems[index].status="canceled";
+  emit dataChanged();
+    emit totalIncomeChanged();
+    emit totalTaxesChanged();
+
 }
 
 void OrderList::removeItemAt(int index)
@@ -115,6 +157,7 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
          QString orderType =m_filterData.value("orderType").toString();
         qInfo()<<"orderType:"<<orderType;
         qInfo()<<"toDate:"<<toDate;
+        qInfo()<<"fromDate:"<<fromDate;
 
 
     QSqlQuery query;
@@ -140,12 +183,16 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
             float discount=query.value( 4 ).toFloat();
             QString orderType=query.value( 5 ).toString();
              float taxes=query.value( 6 ).toFloat();
+              QString status=query.value( 7 ).toString();
 
             emit preItemAppended();
-            mItems.append({id,totalPrice,date,orderNumber,discount,orderType,taxes});
+            mItems.append({id,totalPrice,date,orderNumber,discount,orderType,taxes,status});
             emit postItemAppended();
-            m_totalIncome+=totalPrice;
-            m_totalTaxes+=taxes;
+            if(status=="served"){
+                m_totalIncome+=totalPrice;
+                m_totalTaxes+=taxes;
+            }
+
         }
         emit totalIncomeChanged();
         emit totalTaxesChanged();
