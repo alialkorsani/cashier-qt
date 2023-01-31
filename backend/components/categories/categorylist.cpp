@@ -11,7 +11,6 @@ CategoryList::CategoryList(QObject *parent)
             int id= query.value( 0 ).toInt();
             QString name =query.value( 1 ).toString();
             QString image = query.value( 2 ).toString();
-
             mItems.append({id,name,image});
 
         }

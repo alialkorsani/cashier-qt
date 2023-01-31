@@ -3,5 +3,4 @@
         <file>images/placeholderImage.png</file>
         <file>images/logo.png</file>
     </qresource>
-    <qresource prefix="/"/>
 </RCC>

@@ -1,5 +1,6 @@
 #include "currentorderlist.h"
 
+
 CurrentOrderList::CurrentOrderList(QObject *parent)
     : QObject{parent}
 {
@@ -15,8 +16,8 @@ void CurrentOrderList::nextOrderId()
         while(query.next()){
 
         QTime currentTime=QTime::currentTime();
+//settings->dayEndsAt()
         QTime startHour=QTime::fromString("03:00");
-
         QDateTime dayBeginning  = QDateTime::currentDateTime();
 
          dayBeginning.setTime(startHour);
@@ -150,7 +151,8 @@ return true;
 void CurrentOrderList::appendItem(QVariantMap item)
 {
 
-
+    QString val= Settings::getInstance()->dayEndsAt();
+qInfo()<<"xxxxxxx"<<val;
 for(int i=0;i< mItems.size();i++){
     if(mItems.at(i).itemId==item["itemId"].toInt()){
        return;

@@ -9,6 +9,9 @@ import "../components"
 Popup {
     id: popup
     signal confirm
+    property string title: "Delete Confirmation"
+    property string message: "Are you sure you want to delete this item?"
+    property string buttonText: "Delete"
     background: Rectangle {
         anchors.fill: parent
         radius: 10
@@ -42,12 +45,12 @@ Popup {
                 anchors.right: parent.right
                 spacing: 10
                 Text {
-                    text: "Delete Confirmation"
+                    text: title
                     font.pixelSize: 20
                 }
 
                 Text {
-                    text: "Are you sure you want to delete this item?"
+                    text: message
                 }
 
                 ButtonFilled {
@@ -55,7 +58,7 @@ Popup {
                     function onPressed() {
                         confirm()
                     }
-                    text: "Delete"
+                    text: buttonText
                 }
             }
         }

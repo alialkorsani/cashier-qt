@@ -5,14 +5,18 @@ import "../../theme"
 import "../../icons"
 import "../../models"
 import "../../components"
+import "components"
 import "../../utils/format.js" as Format
 import "../../utils/model.js" as Model
 import QtQuick.Controls
+import App.settings
 
 //import OrderModel
 Rectangle {
     id: router
     color: Theme.bgcolor.main
+    height: 500
+    width: 500
 
     ColumnLayout {
         anchors {
@@ -25,8 +29,9 @@ Rectangle {
             id: header
             title: "Settings"
             actions: ButtonFilled {
-                function onClicked() {
-                    popup.open()
+                function onPressed() {
+                    console.log(dayEndsAt.text)
+                    Settings.dayEndsAt = dayEndsAt.text
                 }
 
                 id: saveButton
@@ -34,108 +39,126 @@ Rectangle {
                 text: "Save Changes"
             }
         }
-
-        Flickable {
-            contentHeight: listView.childrenRect.height
-            clip: true
-            Layout.fillWidth: true
+        Rectangle {
             Layout.fillHeight: true
-            Column {
-                id: listView
-                anchors.fill: parent
-                spacing: 5
-                Rectangle {
-                    height: 40
-                    width: listView.width
-                    color: '#EEEEEE'
-                    radius: 3
-                    Text {
-                        anchors.fill: parent
-                        anchors.margins: 10
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: "Orders"
-                    }
-                }
-                SettingItem {
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.margins: 10
-                        spacing: 10
+            Layout.fillWidth: true
+            color: "transparent"
+            Flickable {
+                contentHeight: listView.childrenRect.height
+                clip: true
+                width: parent.width
+                height: parent.height
+                Column {
+                    id: listView
+                    width: 400
+                    anchors.centerIn: parent
+                    spacing: 5
+                    Rectangle {
+                        height: 40
+                        width: listView.width
+                        color: 'transparent'
+
                         Text {
-                            Layout.fillWidth: true
-                            text: "Reset counter at"
+                            anchors.fill: parent
+                            anchors.margins: 10
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "Orders"
+                            font.pixelSize: 16
+                            font.bold: true
+                            color: Theme.text.placeHolder
                         }
-                        TextField {
-                            id: textEditTD
-                            text: "03:00"
-                            inputMask: "99:99"
-                            inputMethodHints: Qt.ImhDigitsOnly
-                            validator: RegularExpressionValidator {
-                                regularExpression: /^([0-1\s]?[0-9\s]|2[0-3\s]):([0-5\s][0-9\s]):([0-5\s][0-9\s])$ /
+                    }
+                    SettingItem {
+                        RowLayout {
+                            anchors.fill: parent
+                            spacing: 10
+                            anchors.margins: 5
+                            Text {
+                                Layout.fillWidth: true
+                                text: "Day ends at"
+                                padding: 5
                             }
-                            color: Theme.text.primary
-                            Layout.fillHeight: true
-                            Layout.preferredHeight: 80
-                            background: Rectangle {
-                                color: "transparent"
-                                border.color: Theme.divider.light
-                                border.width: 2
-                                radius: (width * 0.05)
+                            TextField {
+                                id: dayEndsAt
+                                text: Settings.dayEndsAt
+                                inputMask: "99:99"
+
+                                inputMethodHints: Qt.ImhDigitsOnly
+                                validator: RegularExpressionValidator {
+                                    regularExpression: /^([0-1\s]?[0-9\s]|2[0-3\s]):([0-5\s][0-9\s]):([0-5\s][0-9\s])$ /
+                                }
+                                color: Theme.text.primary
+                                verticalAlignment: Qt.AlignCenter
+                                Layout.fillHeight: true
+                                Layout.preferredWidth: 50
+                                background: Rectangle {
+                                    color: Theme.divider.light
+                                    radius: 5
+                                }
                             }
                         }
                     }
-                }
-                Rectangle {
-                    height: 40
-                    width: listView.width
-                    color: '#EEEEEE'
-                    radius: 3
-                    Text {
-                        anchors.fill: parent
-                        anchors.margins: 10
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: "Taxes"
-                    }
-                }
-                SettingItem {
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.margins: 10
-                        spacing: 10
+                    Rectangle {
+                        height: 40
+                        width: listView.width
+                        color: 'transparent'
+
                         Text {
-                            Layout.fillWidth: true
-                            text: "Dine in"
-                        }
-                        Text {
-                            text: "20"
+                            anchors.fill: parent
+                            anchors.margins: 10
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "Taxes"
+                            font.pixelSize: 16
+                            font.bold: true
+                            color: Theme.text.placeHolder
                         }
                     }
-                }
-                SettingItem {
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.margins: 10
-                        spacing: 10
-                        Text {
-                            Layout.fillWidth: true
-                            text: "Take away"
-                        }
-                        Text {
-                            text: "0"
+                    SettingItem {
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 5
+                            spacing: 10
+                            Text {
+                                padding: 5
+                                Layout.fillWidth: true
+                                text: "Dine in"
+                            }
+                            PercentageInput {
+                                Layout.fillHeight: true
+                                Layout.preferredWidth: 50
+                            }
                         }
                     }
-                }
-                SettingItem {
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.margins: 10
-                        spacing: 10
-                        Text {
-                            Layout.fillWidth: true
-                            text: "Delivery"
+                    SettingItem {
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 5
+                            spacing: 10
+                            Text {
+                                padding: 5
+                                Layout.fillWidth: true
+                                text: "Take away"
+                            }
+                            PercentageInput {
+                                Layout.fillHeight: true
+                                Layout.preferredWidth: 50
+                            }
                         }
-                        Text {
-                            text: "20"
+                    }
+                    SettingItem {
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 5
+                            spacing: 10
+                            Text {
+                                padding: 5
+                                Layout.fillWidth: true
+                                text: "Delivery"
+                            }
+                            PercentageInput {
+                                Layout.fillHeight: true
+                                Layout.preferredWidth: 50
+                            }
                         }
                     }
                 }

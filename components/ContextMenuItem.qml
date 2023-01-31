@@ -6,11 +6,11 @@ MenuItem {
     property string value
     function onItemPressed() {}
     contentItem: Text {
-        color: parent.hovered ? Theme.primary.contrastText : Theme.text.primary
+        color: parent.enabled ? parent.hovered ? Theme.primary.contrastText : Theme.text.primary : Theme.text.placeHolder
         text: value
     }
     background: Rectangle {
-        color: parent.hovered ? Theme.primary.main : "transparent"
+        color: parent.enabled ? parent.hovered ? Theme.primary.main : "transparent" : "transparent"
         radius: 5
     }
     onPressed: {

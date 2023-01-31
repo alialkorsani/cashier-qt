@@ -53,13 +53,16 @@ return true;
 void OrderList::cancelOrder(int index)
 {
 
-
+ const Order &order=mItems.at(index);
+ if(order.status=="canceled"){
+  return;
+ }
     QString queryString="UPDATE orders SET "
                   "status=:status"
                   " WHERE id=:id";
     QSqlQuery query ;
     query.prepare(queryString);
-    const Order &order=mItems.at(index);
+
     query.bindValue(":status","canceled");
     query.bindValue(":id", order.id);
     if(!query.exec()){
@@ -71,7 +74,7 @@ void OrderList::cancelOrder(int index)
     m_totalTaxes-=order.taxes;
 
     mItems[index].status="canceled";
-  emit dataChanged();
+    emit dataChanged();
     emit totalIncomeChanged();
     emit totalTaxesChanged();
 

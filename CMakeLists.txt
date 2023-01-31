@@ -39,6 +39,8 @@ qt_add_executable(appcashier
      backend/components/currentorder/currentordermodel.cpp
      backend/components/currentorder/currentorderlist.h
      backend/components/currentorder/currentorderlist.cpp
+     backend/components/settings/settings.h
+     backend/components/settings/settings.cpp
 )
 
 qt_add_qml_module(appcashier
@@ -65,7 +67,7 @@ qt_add_qml_module(appcashier
            components/NumberButton.qml
            components/ContextMenuBackground.qml
            components/ContextMenuItem.qml
-           components/DeleteConfirmation.qml
+           components/ConfirmationMessage.qml
            components/EmptyState.qml
            components/RoundCloseButton.qml
            components/DrawerRouterButton.qml
@@ -100,6 +102,8 @@ qt_add_qml_module(appcashier
 
             #SCREENS.SETTINGS
             screens/settings/Main.qml
+            screens/settings/components/PercentageInput.qml
+
 
            #OTHERS
            theme/theme.qml

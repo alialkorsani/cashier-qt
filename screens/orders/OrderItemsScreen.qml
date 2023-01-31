@@ -67,11 +67,16 @@ Rectangle {
             }
             ContextMenuItem {
                 value: "Cancel order"
+                enabled: order.status === "served"
                 function onItemPressed() {
 
                     var popupComponent = Qt.createComponent(
-                                "../../components/DeleteConfirmation.qml")
-                    var popup2 = popupComponent.createObject(router)
+                                "../../components/ConfirmationMessage.qml")
+                    var popup2 = popupComponent.createObject(router, {
+                                                                 "title": "Cancel Order",
+                                                                 "message": "Are you sure you want to cancel this order?",
+                                                                 "buttonText": "Confirm"
+                                                             })
                     popup2.open()
                     popup2.closed.connect(function () {
                         popup2.destroy(1)

@@ -117,7 +117,7 @@ Rectangle {
             function onItemPressed() {
 
                 var popupComponent = Qt.createComponent(
-                            "../../components/DeleteConfirmation.qml")
+                            "../../components/ConfirmationMessage.qml")
                 var popup2 = popupComponent.createObject(router)
                 popup2.open()
                 popup2.closed.connect(function () {

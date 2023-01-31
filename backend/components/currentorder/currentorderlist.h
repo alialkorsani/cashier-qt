@@ -17,9 +17,12 @@
 #include<QDir>
 #include "../orderItems/orderitem.h"
 #include "../orders/order.h"
+#include "../settings/settings.h"
 class OrderList;
+
 class CurrentOrderList : public QObject
 {
+
     Q_OBJECT
     Q_PROPERTY(float totalPrice READ totalPrice WRITE setTotalPrice NOTIFY totalPriceChanged)
     Q_PROPERTY(QString orderType READ orderType WRITE setOrderType NOTIFY orderTypeChanged)
@@ -90,6 +93,8 @@ int m_orderNumber=1;
 float m_discount=0;
 int m_orderId;
 float m_taxes=0;
+//Settings *settings = Settings::getInstance();
+
 };
 
 #endif // CURRENTORDERLIST_H
