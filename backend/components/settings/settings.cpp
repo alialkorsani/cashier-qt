@@ -6,37 +6,23 @@ Settings::Settings(QObject *parent)
     : QObject{parent}
 {
 
-m_dayEndsAt="03:00";
-//    QSqlQuery query;
-//    if(query.exec("SELECT * FROM settings")){
 
-//        while(query.next()){
-//            int id= query.value( 0 ).toInt();
-//            QString value =query.value( 1 ).toString();
-//            switch (id) {
-//            case 1:
-//                m_dayEndsAt=value;
-//                break;
-//            case 2:
-//                m_dineInTaxes=value.toInt();
-//                  break;
-//            case 3:
-//                m_takeAwayTaxes=value.toInt();
-//                  break;
-//            case 4:
-//                m_deliveryTaxes=value.toInt();
-//                  break;
-//            default:
-//                break;
-//            }
+    QSqlQuery query;
+    if(query.exec("SELECT * FROM settings")){
+
+        while(query.next()){
+            QString id= query.value( 0 ).toString();
+            QString value =query.value( 1 ).toString();
+            updateSettingValue(id,value);
 
 
-//        }
+
+        }
 
 
-//    }else {
-//        qInfo()<<"query error"<<query.lastError().text();
-//    }
+    }else {
+        qInfo()<<"query error"<<query.lastError().text();
+    }
 
 }
 
@@ -73,4 +59,88 @@ void Settings::setDayEndsAt( QString &newDayEndsAt)
     m_dayEndsAt = newDayEndsAt;
     qInfo()<<"newDayEndsAt"<<m_dayEndsAt;
     emit dayEndsAtChanged();
+}
+
+int Settings::dineInTaxes() const
+{
+    return m_dineInTaxes;
+}
+
+void Settings::setDineInTaxes(int newDineInTaxes)
+{
+    if (m_dineInTaxes == newDineInTaxes)
+        return;
+    m_dineInTaxes = newDineInTaxes;
+    emit dineInTaxesChanged();
+}
+
+int Settings::takeAwayTaxes() const
+{
+    return m_takeAwayTaxes;
+}
+
+void Settings::setTakeAwayTaxes(int newTakeAwayTaxes)
+{
+    if (m_takeAwayTaxes == newTakeAwayTaxes)
+        return;
+    m_takeAwayTaxes = newTakeAwayTaxes;
+    emit takeAwayTaxesChanged();
+}
+
+int Settings::deliveryTaxes() const
+{
+    return m_deliveryTaxes;
+}
+
+void Settings::setDeliveryTaxes(int newDeliveryTaxes)
+{
+    if (m_deliveryTaxes == newDeliveryTaxes)
+        return;
+    m_deliveryTaxes = newDeliveryTaxes;
+    emit deliveryTaxesChanged();
+}
+
+void Settings::saveSettings(QMap<QString,QVariant> newSettings)
+{
+    QMapIterator<QString, QVariant> i(newSettings);
+    while (i.hasNext()) {
+        i.next();
+        QString key = i.key();
+        QString value = i.value().toString();
+        qDebug()<< key;
+        qInfo() << value;
+
+       // qDebug() << key<<value;
+      QString queryString="UPDATE settings SET "
+                "value='"+value+"' WHERE id='"+key+"'";
+      qInfo()<<queryString;
+      QSqlQuery query ;
+
+      if(!query.exec(queryString)){
+                qDebug()<<"update error" << query.lastError().text();
+                return;
+        }
+      updateSettingValue(key,value);
+
+
+    }
+
+
+
+
+
+
+}
+
+void Settings::updateSettingValue(QString id, QString value)
+{
+    if(id=="dayEndsAt"){
+          m_dayEndsAt=value;
+    }else if(id=="dineInTaxes"){
+          m_dineInTaxes=value.toInt();
+    }else if(id=="takeAwayTaxes"){
+           m_takeAwayTaxes=value.toInt();
+    }else if(id=="deliveryTaxes"){
+        m_deliveryTaxes=value.toInt();
+ }
 }

@@ -41,6 +41,11 @@ qt_add_executable(appcashier
      backend/components/currentorder/currentorderlist.cpp
      backend/components/settings/settings.h
      backend/components/settings/settings.cpp
+
+     backend/components/coupons/couponmodel.h
+     backend/components/coupons/couponmodel.cpp
+     backend/components/coupons/couponlist.h
+     backend/components/coupons/couponlist.cpp
 )
 
 qt_add_qml_module(appcashier
@@ -100,6 +105,10 @@ qt_add_qml_module(appcashier
            screens/orders/components/DateFilter.qml
            screens/orders/components/OrderTypeFilter.qml
 
+           #SCREENS.COUPONS
+           screens/coupons/CouponsScreen.qml
+           #screens/coupons/components/PercentageInput.qml
+
             #SCREENS.SETTINGS
             screens/settings/Main.qml
             screens/settings/components/PercentageInput.qml
@@ -144,6 +153,10 @@ qt_add_qml_module(appcashier
            icons/svg/take-away.svg
            icons/svg/dine-in.svg
            icons/svg/close.svg
+           icons/svg/coupon.svg
+           icons/svg/coupon-outline.svg
+
+
 
 
 )

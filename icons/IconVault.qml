@@ -25,4 +25,6 @@ QtObject {
     property string takeAway: path + "take-away.svg"
     property string dineIn: path + "dine-in.svg"
     property string close: path + "close.svg"
+    property string coupon: path + "coupon.svg"
+    property string couponOutline: path + "coupon-outline.svg"
 }

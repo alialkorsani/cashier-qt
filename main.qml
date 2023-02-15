@@ -31,6 +31,13 @@ ApplicationWindow {
             "icon": IconVault.ordersOutline,
             "iconActive": IconVault.orders,
             "route": 'qrc:/cashier/screens/orders/Stack.qml'
+        },
+        "/coupons": {
+            "id": '/coupons',
+            "title": "Coupons",
+            "icon": IconVault.couponOutline,
+            "iconActive": IconVault.coupon,
+            "route": 'qrc:/cashier/screens/coupons/CouponsScreen.qml'
         }
     }
     property var otherRoutes: {

@@ -30,8 +30,14 @@ Rectangle {
             title: "Settings"
             actions: ButtonFilled {
                 function onPressed() {
-                    console.log(dayEndsAt.text)
-                    Settings.dayEndsAt = dayEndsAt.text
+
+                    const newSettings = {
+                        "dayEndsAt": dayEndsAt.text,
+                        "dineInTaxes": dineInTaxes.text,
+                        "takeAwayTaxes": takeAwayTaxes.text,
+                        "deliveryTaxes": deliveryTaxes.text
+                    }
+                    Settings.saveSettings(newSettings)
                 }
 
                 id: saveButton
@@ -124,6 +130,8 @@ Rectangle {
                                 text: "Dine in"
                             }
                             PercentageInput {
+                                id: dineInTaxes
+                                text: Settings.dineInTaxes
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 50
                             }
@@ -140,6 +148,8 @@ Rectangle {
                                 text: "Take away"
                             }
                             PercentageInput {
+                                id: takeAwayTaxes
+                                text: Settings.takeAwayTaxes
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 50
                             }
@@ -156,6 +166,8 @@ Rectangle {
                                 text: "Delivery"
                             }
                             PercentageInput {
+                                id: deliveryTaxes
+                                text: Settings.deliveryTaxes
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 50
                             }
