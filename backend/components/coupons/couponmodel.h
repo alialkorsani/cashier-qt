@@ -12,12 +12,12 @@ public:
     explicit CouponModel(QObject *parent = nullptr);
     enum{
         id,
+        code,
         off,
         fromDate,
         toDate,
-        code,
         enabled,
-        description,
+        title,
 
     };
     // Basic functionality:

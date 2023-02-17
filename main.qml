@@ -8,7 +8,7 @@ import "components"
 ApplicationWindow {
 
     property int drawerWidth: 65
-    property string activeScreen: '/settings'
+    property string activeScreen: '/home'
 
     property var routes: {
         "/home": {
@@ -77,7 +77,7 @@ ApplicationWindow {
             fill: parent
             leftMargin: root.drawerWidth
         }
-        source: otherRoutes[activeScreen].route
+        source: routes[activeScreen].route
     }
 
     Rectangle {

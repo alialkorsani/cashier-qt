@@ -13,6 +13,7 @@
 #include <QVariantMap>
 #include <QDateTime>
 #include <QTime>
+#include "../settings/settings.h"
 
 
 class OrderList : public QObject
@@ -57,6 +58,8 @@ private:
     QVariantMap m_filterData;
     float m_totalIncome=0;
     float m_totalTaxes=0;
+    Settings *settings = Settings::getInstance();
+
 };
 
 #endif // ORDERLIST_H

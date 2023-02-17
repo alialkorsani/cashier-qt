@@ -17,7 +17,7 @@ void CurrentOrderList::nextOrderId()
 
         QTime currentTime=QTime::currentTime();
 //settings->dayEndsAt()
-        QTime startHour=QTime::fromString("03:00");
+        QTime startHour=QTime::fromString(settings->dayEndsAt());
         QDateTime dayBeginning  = QDateTime::currentDateTime();
 
          dayBeginning.setTime(startHour);
@@ -143,8 +143,10 @@ bool CurrentOrderList::insertOrderItems(int orderId)
                        }
 
                 }
-return true;
+       return true;
 }
+
+
 
 
 
@@ -406,4 +408,21 @@ void CurrentOrderList::setTaxes(float newTaxes)
         return;
     m_taxes = newTaxes;
     emit taxesChanged();
+}
+
+QString CurrentOrderList::coupon() const
+{
+    return m_coupon;
+}
+
+void CurrentOrderList::setCoupon(const QString &newCoupon)
+{
+
+    if (m_coupon == newCoupon)
+        return;
+
+    CouponItem coupon=CouponList::getCoupon(newCoupon);
+    qInfo()<<"coupon:"<<coupon.title;
+    m_coupon = newCoupon;
+    emit couponChanged();
 }

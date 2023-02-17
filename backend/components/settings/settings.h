@@ -14,6 +14,7 @@ class Settings : public QObject
     Q_PROPERTY(int dineInTaxes READ dineInTaxes WRITE setDineInTaxes NOTIFY dineInTaxesChanged)
     Q_PROPERTY(int takeAwayTaxes READ takeAwayTaxes WRITE setTakeAwayTaxes NOTIFY takeAwayTaxesChanged)
     Q_PROPERTY(int deliveryTaxes READ deliveryTaxes WRITE setDeliveryTaxes NOTIFY deliveryTaxesChanged)
+    Q_PROPERTY(QString activeCoupon READ activeCoupon WRITE setActiveCoupon NOTIFY activeCouponChanged)
 public:
     explicit Settings(QObject *parent = nullptr);
     ~Settings(){}
@@ -33,6 +34,9 @@ public:
     int deliveryTaxes() const;
     void setDeliveryTaxes(int newDeliveryTaxes);
 
+    QString activeCoupon() const;
+    void setActiveCoupon(const QString &newActiveCoupon);
+
 signals:
 
     void dayEndsAtChanged();
@@ -42,6 +46,8 @@ signals:
     void takeAwayTaxesChanged();
 
     void deliveryTaxesChanged();
+
+    void activeCouponChanged();
 
 public slots:
     void saveSettings(QVariantMap newSettings);
@@ -54,6 +60,7 @@ private:
     int m_takeAwayTaxes;
     int m_deliveryTaxes;
     void updateSettingValue(QString id, QString value);
+    QString m_activeCoupon;
 };
 
 #endif // SETTINGS_H

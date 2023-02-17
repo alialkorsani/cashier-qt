@@ -42,6 +42,7 @@ qt_add_executable(appcashier
      backend/components/settings/settings.h
      backend/components/settings/settings.cpp
 
+     backend/components/coupons/Coupon.h
      backend/components/coupons/couponmodel.h
      backend/components/coupons/couponmodel.cpp
      backend/components/coupons/couponlist.h
@@ -79,6 +80,8 @@ qt_add_qml_module(appcashier
            components/SettingItem.qml
            components/TableHead.qml
            components/TableData.qml
+           components/CouponCard.qml
+
            #MODELS
 
            models/OrderTypes.qml

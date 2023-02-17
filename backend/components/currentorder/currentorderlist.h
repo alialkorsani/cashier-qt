@@ -18,6 +18,8 @@
 #include "../orderItems/orderitem.h"
 #include "../orders/order.h"
 #include "../settings/settings.h"
+#include "../coupons/couponlist.h"
+
 class OrderList;
 
 class CurrentOrderList : public QObject
@@ -29,7 +31,7 @@ class CurrentOrderList : public QObject
     Q_PROPERTY(int orderNumber READ orderNumber WRITE setOrderNumber  NOTIFY orderNumberChanged)
     Q_PROPERTY(float discount READ discount WRITE setDiscount NOTIFY discountChanged)
     Q_PROPERTY(float taxes READ taxes WRITE setTaxes NOTIFY taxesChanged)
-
+    Q_PROPERTY(QString coupon READ coupon WRITE setCoupon NOTIFY couponChanged)
 public:
     explicit CurrentOrderList(QObject *parent = nullptr);
       QVector<OrderItem> items() const;
@@ -49,6 +51,9 @@ public:
 
       float taxes() const;
       void setTaxes(float newTaxes);
+
+      QString coupon() const;
+      void setCoupon(const QString &newCoupon);
 
 signals:
     void preCategoryChanged();
@@ -72,6 +77,8 @@ signals:
 
     void taxesChanged();
 
+    void couponChanged();
+
 public slots:
     void appendItem(QVariantMap item);
     void loadOrder(int orderId);
@@ -93,7 +100,8 @@ int m_orderNumber=1;
 float m_discount=0;
 int m_orderId;
 float m_taxes=0;
-//Settings *settings = Settings::getInstance();
+Settings *settings = Settings::getInstance();
+QString m_coupon;
 
 };
 

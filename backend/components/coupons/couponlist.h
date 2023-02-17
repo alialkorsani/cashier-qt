@@ -3,16 +3,9 @@
 
 #include <QObject>
 #include <QVariantMap>
-struct CouponItem
-{
-    int id;
-    bool off;
-    QString fromDate;
-    QString toDate;
-    QString code;
-    bool enabled;
-    QString description;
-};
+#include <QSqlQuery>
+#include <QSqlError>
+#include "./Coupon.h"
 
 
 class CouponList : public QObject
@@ -23,7 +16,7 @@ public:
     QVector<CouponItem> items() const ;
     bool setItemAt(int index,CouponItem &item);
 
-
+static CouponItem getCoupon(QString code);
 signals:
     void preItemAppended();
     void postItemAppended();

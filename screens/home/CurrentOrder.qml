@@ -6,6 +6,7 @@ import CurrentOrderModel
 import "../../icons"
 import "../../utils/format.js" as Format
 import "../../models"
+import App.settings
 
 Rectangle {
     property bool isUpdate
@@ -19,26 +20,33 @@ Rectangle {
         width: parent.width
         height: parent.height
         spacing: 8
+
         RowLayout {
+
             Text {
                 Layout.fillWidth: true
-                color: Theme.text.secondary
-                text: "Current order"
+                text: "Coupon"
             }
-            Text {
-                color: Theme.text.secondary
-                text: "Table"
+
+            //            Text {
+
+            //                text: Settings.activeCoupon
+            //            }
+            TextInput {
+
+                width: 100
+                text: Settings.activeCoupon
+                onTextChanged: currentOrderList.coupon = text
             }
         }
         RowLayout {
 
             Text {
                 Layout.fillWidth: true
-                text: currentOrderList?.orderNumber
+                text: "Current order"
             }
             Text {
-
-                text: "T1"
+                text: currentOrderList?.orderNumber
             }
         }
         Rectangle {

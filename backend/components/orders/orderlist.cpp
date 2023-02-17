@@ -97,7 +97,7 @@ void OrderList::appendItem(Order order)
 
     QDateTime tomorrow=QDateTime::fromString(m_filterData.value("toDate").toString(), "yyyy-M-dd");
     QTime currentTime=QTime::currentTime();
-    QTime startHour=QTime::fromString("03:00");
+    QTime startHour=QTime::fromString(settings->dayEndsAt());
 
          tomorrow.setTime(startHour);
          if(currentTime>startHour && (m_filterData.value("orderType").toString()=="all"|| order.orderType==m_filterData.value("orderType").toString())){
@@ -145,7 +145,7 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
     QDateTime today=QDateTime::fromString(newFilterData.value("fromDate").toString(), "yyyy-M-dd");
     QDateTime tomorrow=QDateTime::fromString(newFilterData.value("toDate").toString(), "yyyy-M-dd");
     QTime currentTime=QTime::currentTime();
-    QTime startHour=QTime::fromString("03:00");
+    QTime startHour=QTime::fromString(settings->dayEndsAt());
          today.setTime(startHour);
          tomorrow.setTime(startHour);
 

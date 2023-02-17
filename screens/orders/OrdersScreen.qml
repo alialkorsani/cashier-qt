@@ -101,7 +101,6 @@ Rectangle {
                 list: orderList
             }
             delegate: Rectangle {
-
                 height: 40
                 width: listView.width
                 color: Theme.bgcolor.paper

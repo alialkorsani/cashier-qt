@@ -16,6 +16,8 @@
 #include "backend/components/orderItems/orderitemsmodel.h"
 #include "backend/components/orderItems/orderitemslist.h"
 
+#include "backend/components/coupons/couponmodel.h"
+#include "backend/components/coupons/couponlist.h"
 
 #include "backend/components/currentorder/currentordermodel.h"
 #include "backend/components/currentorder/currentorderlist.h"
@@ -33,12 +35,14 @@ int main(int argc, char *argv[])
     qmlRegisterType<OrderModel>("OrderModel",1,0,"OrderModel");
     qmlRegisterType<OrderItemsModel>("OrderItemsModel",1,0,"OrderItemsModel");
     qmlRegisterType<CurrentOrderModel>("CurrentOrderModel",1,0,"CurrentOrderModel");
+    qmlRegisterType<CouponModel>("CouponModel",1,0,"CouponModel");
 
     qmlRegisterUncreatableType<CategoryList>("CategoryList",1,0,"CategoryList","CategoryList should not be created in qml");
     qmlRegisterUncreatableType<ItemList>("ItemList",1,0,"ItemList","ItemList should not be created in qml");
     qmlRegisterUncreatableType<CurrentOrderList>("CurrentOrderList",1,0,"CurrentOrderList","CurrentOrderList should not be created in qml");
     qmlRegisterUncreatableType<OrderList>("OrderList",1,0,"OrderList","CurrentOrderList should not be created in qml");
     qmlRegisterUncreatableType<OrderItemsList>("OrderItemsList",1,0,"OrderItemsList","OrderItemsList should not be created in qml");
+    qmlRegisterUncreatableType<CouponList>("CouponList",1,0,"CouponList","CouponList should not be created in qml");
 
     qmlRegisterSingletonType<Settings>("App.settings", 1, 0, "Settings", Settings::settings_provider);
 
@@ -59,6 +63,7 @@ qInfo()<<"connected to database";
    CurrentOrderList currentOrderList;
    OrderList orderList;
    OrderItemsList orderItemsList;
+   CouponList couponList;
 
 
 if(categoryList.items().size()>0){
@@ -73,6 +78,7 @@ engine.rootContext()->setContextProperty("itemList",&itemList);
 engine.rootContext()->setContextProperty("currentOrderList",&currentOrderList);
 engine.rootContext()->setContextProperty("orderList",&orderList);
 engine.rootContext()->setContextProperty("orderItemsList",&orderItemsList);
+engine.rootContext()->setContextProperty("couponList",&couponList);
 
 
 

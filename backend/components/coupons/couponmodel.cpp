@@ -1,7 +1,8 @@
 #include "couponmodel.h"
-
+#include "couponlist.h"
 CouponModel::CouponModel(QObject *parent)
     : QAbstractListModel(parent)
+    ,mList(nullptr)
 {
 }
 
@@ -28,18 +29,19 @@ QVariant CouponModel::data(const QModelIndex &index, int role) const
     switch (role) {
     case id:
         return QVariant(item.id);
+    case code:
+        return QVariant(item.code);
     case off:
         return QVariant(item.off);
     case fromDate:
         return QVariant(item.fromDate);
     case toDate:
         return QVariant(item.toDate);
-    case code:
-        return QVariant(item.code);
+
     case enabled:
         return QVariant(item.enabled);
-    case description:
-        return QVariant(item.description);
+    case title:
+        return QVariant(item.title);
     }
     return QVariant();
 }
@@ -56,8 +58,11 @@ bool CouponModel::setData(const QModelIndex &index, const QVariant &value, int r
     case id:
          item.id=value.toInt();
         break;
+    case code:
+        item.code=value.toString();
+         break;
         case off:
-        item.off=value.toBool();
+        item.off=value.toInt();
          break;
     case fromDate:
         item.fromDate=value.toString();
@@ -65,14 +70,12 @@ bool CouponModel::setData(const QModelIndex &index, const QVariant &value, int r
     case toDate:
         item.toDate=value.toString();
          break;
-    case code:
-        item.code=value.toString();
-         break;
+
     case enabled:
         item.enabled=value.toBool();
          break;
-    case description:
-        item.description=value.toString();
+    case title:
+        item.title=value.toString();
          break;
     }
 
@@ -97,12 +100,12 @@ QHash<int, QByteArray> CouponModel::roleNames() const
 QHash<int,QByteArray> names;
 
 names[id]="id";
+names[code]="code";
 names[off]="off";
 names[fromDate]="fromDate";
 names[toDate]="toDate";
-names[code]="code";
 names[enabled]="enabled";
-names[description]="description";
+names[title]="title";
 return names;
 }
 

@@ -5,7 +5,7 @@ import "../../theme"
 import "../../icons"
 import "../../components"
 
-import CategoryModel
+import CouponModel
 
 Rectangle {
     id: router
@@ -24,19 +24,17 @@ Rectangle {
 
             Layout.fillWidth: true
             id: header
-            title: "Categories"
+            title: "Coupons"
             hasSearch: true
             actions: ButtonFilled {
 
-                function onPressed() {
-
-                    var popupComponent = Qt.createComponent(
-                                "CreateCategoryPopup.qml")
-                    var popup2 = popupComponent.createObject(router)
-                    popup2.open()
-                    popup2.closed.connect(function () {
-                        popup2.destroy(1)
-                    })
+                function onPressed() {//                    var popupComponent = Qt.createComponent(
+                    //                                "CreateCategoryPopup.qml")
+                    //                    var popup2 = popupComponent.createObject(router)
+                    //                    popup2.open()
+                    //                    popup2.closed.connect(function () {
+                    //                        popup2.destroy(1)
+                    //                    })
                 }
                 id: addButton
                 text: "Create"
@@ -45,8 +43,8 @@ Rectangle {
 
         EmptyState {
             visible: gridView.count === 0
-            title: "No Categories found"
-            subtitle: "Click 'Create' to add new category"
+            title: "No Coupon found"
+            subtitle: "Click 'Create' to add new coupon"
         }
         GridView {
             clip: true
@@ -55,18 +53,15 @@ Rectangle {
             id: gridView
             cellWidth: width / 4
             cellHeight: 60
-            model: CategoryModel {
-                list: categoryList
+            model: CouponModel {
+                list: couponList
             }
-            delegate: CategoryCard {
-                _id: model.id
-                name: model.name
-                image: model.image
+            delegate: CouponCard {
+                id: item
                 bgcolor: contextMenuItem?.id
                          === model.id ? Theme.action.active : Theme.bgcolor.paper
-                function onClicked() {
-                    itemList.categoryId = model.id
-                    router.goToItemsScreen(model)
+                function onClicked() {//                    itemList.categoryId = model.id
+                    //                    router.goToItemsScreen(model)
                 }
                 function onRightClicked() {
                     contextMenuItem = model

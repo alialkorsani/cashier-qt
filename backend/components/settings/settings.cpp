@@ -15,8 +15,6 @@ Settings::Settings(QObject *parent)
             QString value =query.value( 1 ).toString();
             updateSettingValue(id,value);
 
-
-
         }
 
 
@@ -30,10 +28,10 @@ Settings *Settings::getInstance()
 {
     if (instance==nullptr){
         qInfo()<<"new settings";
-         instance = new Settings;
+        instance = new Settings;
     }
- qInfo()<<"old settings";
- return instance;
+    qInfo()<<"old settings";
+    return instance;
 }
 
 Settings *Settings::settings_provider(QQmlEngine *engine, QJSEngine *scriptEngine)
@@ -47,7 +45,7 @@ Settings *Settings::settings_provider(QQmlEngine *engine, QJSEngine *scriptEngin
 
 
 
- QString &Settings::dayEndsAt()
+QString &Settings::dayEndsAt()
 {
     return m_dayEndsAt;
 }
@@ -110,17 +108,17 @@ void Settings::saveSettings(QMap<QString,QVariant> newSettings)
         qDebug()<< key;
         qInfo() << value;
 
-       // qDebug() << key<<value;
-      QString queryString="UPDATE settings SET "
-                "value='"+value+"' WHERE id='"+key+"'";
-      qInfo()<<queryString;
-      QSqlQuery query ;
+        // qDebug() << key<<value;
+        QString queryString="UPDATE settings SET "
+                            "value='"+value+"' WHERE id='"+key+"'";
+        qInfo()<<queryString;
+        QSqlQuery query ;
 
-      if(!query.exec(queryString)){
-                qDebug()<<"update error" << query.lastError().text();
-                return;
+        if(!query.exec(queryString)){
+            qDebug()<<"update error" << query.lastError().text();
+            return;
         }
-      updateSettingValue(key,value);
+        updateSettingValue(key,value);
 
 
     }
@@ -135,12 +133,27 @@ void Settings::saveSettings(QMap<QString,QVariant> newSettings)
 void Settings::updateSettingValue(QString id, QString value)
 {
     if(id=="dayEndsAt"){
-          m_dayEndsAt=value;
+        m_dayEndsAt=value;
     }else if(id=="dineInTaxes"){
-          m_dineInTaxes=value.toInt();
+        m_dineInTaxes=value.toInt();
     }else if(id=="takeAwayTaxes"){
-           m_takeAwayTaxes=value.toInt();
+        m_takeAwayTaxes=value.toInt();
     }else if(id=="deliveryTaxes"){
         m_deliveryTaxes=value.toInt();
- }
+    }else if(id=="activeCoupon"){
+        m_activeCoupon=value;
+    }
+}
+
+QString Settings::activeCoupon() const
+{
+    return m_activeCoupon;
+}
+
+void Settings::setActiveCoupon(const QString &newActiveCoupon)
+{
+    if (m_activeCoupon == newActiveCoupon)
+        return;
+    m_activeCoupon = newActiveCoupon;
+    emit activeCouponChanged();
 }
