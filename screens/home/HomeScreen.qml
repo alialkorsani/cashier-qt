@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import ItemModel
 import CategoryModel
+import App.settings
 import "../../theme"
 import "../../icons"
 import "../../components"
@@ -22,9 +23,10 @@ Rectangle {
     Component.onCompleted: {
 
         if (order) {
+            console.log("coupon", order.coupon)
             currentOrderList.orderType = order.orderType
-            currentOrderList.discount = order.discount
             currentOrderList.orderNumber = order.orderNumber
+            currentOrderList.coupon = order.coupon
             currentOrderList.taxes = Model.find(orderTypes, function (item) {
                 return item._id === order.orderType
             }).taxes
@@ -34,6 +36,7 @@ Rectangle {
     Component.onDestruction: {
         if (order) {
             currentOrderList.cancelCurrentOrder()
+            currentOrderList.applyActiveCoupon()
         }
     }
     function goBack() {}
@@ -47,8 +50,7 @@ Rectangle {
             "categoryId": model.categoryId,
             "count": model.count || 1,
             "notes": model.notes || '',
-            "price": model.price,
-            "discount": model.discount || 0
+            "price": model.price
         }
         currentOrderList.appendItem(order)
     }

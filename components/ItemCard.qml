@@ -32,7 +32,9 @@ Rectangle {
             Layout.preferredWidth: parent.height
             color: "transparent"
             clip: true
+
             Image {
+                id: img
                 source: image !== "" ? "file://"
                                        + image : "qrc:/cashier/images/placeholderImage.png"
                 sourceSize.height: parent.height

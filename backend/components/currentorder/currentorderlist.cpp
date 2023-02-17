@@ -5,6 +5,7 @@ CurrentOrderList::CurrentOrderList(QObject *parent)
     : QObject{parent}
 {
 nextOrderId();
+applyActiveCoupon();
 }
 
 void CurrentOrderList::nextOrderId()
@@ -16,7 +17,6 @@ void CurrentOrderList::nextOrderId()
         while(query.next()){
 
         QTime currentTime=QTime::currentTime();
-//settings->dayEndsAt()
         QTime startHour=QTime::fromString(settings->dayEndsAt());
         QDateTime dayBeginning  = QDateTime::currentDateTime();
 
@@ -27,12 +27,6 @@ void CurrentOrderList::nextOrderId()
  QDateTime lastOrderDate=QDateTime::fromString(query.value( 2 ).toString(), "yyyy-M-dd HH:mm");
         long seconds =dayBeginning.secsTo(lastOrderDate);
          int hours = (int)((seconds / (60 * 60)) % 24);
-
- qDebug()<<"dayBeginning:"<<dayBeginning;
- qDebug()<<"lastOrderDate:"<<lastOrderDate;
-
-qDebug()<<"seconds:"<< seconds;
-qDebug()<<"hours:"<<hours;
 
 
   if(seconds<0 ){
@@ -97,6 +91,7 @@ return true;
 Order CurrentOrderList::getCurrentOrder()
 {
     float taxes=m_totalPrice*(m_taxes/100);
+    float discount=m_totalPrice*(m_discount/100);
     QDateTime currentDate = QDateTime::currentDateTime();
     QString date=currentDate.toString("yyyy-M-dd HH:mm");
     Order order;
@@ -104,9 +99,10 @@ Order CurrentOrderList::getCurrentOrder()
     order.orderType=m_orderType;
     order.date=date;
     order.totalPrice=m_totalPrice;
-    order.discount=m_discount;
+    order.discount=discount;
     order.taxes=taxes;
     order.status="served";
+    order.coupon=m_coupon;
 
     return order;
 }
@@ -144,6 +140,12 @@ bool CurrentOrderList::insertOrderItems(int orderId)
 
                 }
        return true;
+}
+
+void CurrentOrderList::applyActiveCoupon()
+{
+    CouponItem coupon=CouponList::getCoupon(settings->activeCoupon());
+    setCoupon(coupon.code);
 }
 
 
@@ -200,6 +202,7 @@ cancelCurrentOrder();
       item.insert("price",query.value( 6 ));
        item.insert("orderId",query.value( 7 ));
         item.insert("discount",query.value( 8 ));
+
         appendItem(item);
  }
 
@@ -211,8 +214,8 @@ void CurrentOrderList::insertOrder()
 
 QSqlQuery orderQuery ;
 QString queryString= "INSERT INTO orders "
-                     "(totalPrice,date,orderNumber,discount,orderType,taxes,status)"
-                     " VALUES (:totalPrice,:date,:orderNumber,:discount,:orderType,:taxes,:status)";
+                     "(totalPrice,date,orderNumber,discount,orderType,taxes,status,coupon)"
+                     " VALUES (:totalPrice,:date,:orderNumber,:discount,:orderType,:taxes,:status,:coupon)";
 
 
 Order order=getCurrentOrder();
@@ -225,6 +228,7 @@ Order order=getCurrentOrder();
   orderQuery.bindValue(":discount",order.discount);
   orderQuery.bindValue(":taxes",order.taxes);
    orderQuery.bindValue(":status",order.status);
+   orderQuery.bindValue(":coupon",order.coupon);
 
   if(!orderQuery.exec()){
             qDebug()<<"update error" << orderQuery.lastError().text();
@@ -280,7 +284,8 @@ void CurrentOrderList::updateOrder(int index)
                   "discount=:discount,"
                   "orderType=:orderType,"
                   "taxes=:taxes,"
-                  "status=:status"
+                  "status=:status,"
+                   "coupon=:coupon"
                   " WHERE id=:id";
     QSqlQuery query ;
     query.prepare(queryString);
@@ -294,6 +299,7 @@ void CurrentOrderList::updateOrder(int index)
     query.bindValue(":discount",order.discount);
      query.bindValue(":taxes",order.taxes);
      query.bindValue(":status",order.status);
+      query.bindValue(":coupon",order.coupon);
     query.bindValue(":id", order.id);
     if(!query.exec()){
               qDebug()<<"update error" << query.lastError().text();
@@ -324,12 +330,13 @@ void CurrentOrderList::createNewOrder()
 
     }
  setOrderNumber(m_orderNumber+1);
-
+  applyActiveCoupon();
 }
 
 void CurrentOrderList::cancelCurrentOrder()
 {
     nextOrderId();
+
     for(int i=0;i<mItems.size(); ){
         removeItemAt(i);
     }
@@ -417,12 +424,18 @@ QString CurrentOrderList::coupon() const
 
 void CurrentOrderList::setCoupon(const QString &newCoupon)
 {
+qInfo()<<"m_coupon:"<<m_coupon;
+qInfo()<<"newCoupon:"<<newCoupon;
 
     if (m_coupon == newCoupon)
         return;
 
-    CouponItem coupon=CouponList::getCoupon(newCoupon);
-    qInfo()<<"coupon:"<<coupon.title;
     m_coupon = newCoupon;
+    CouponItem coupon=CouponList::getCoupon(newCoupon);
+
+
+     setDiscount(coupon.off);
+
+
     emit couponChanged();
 }

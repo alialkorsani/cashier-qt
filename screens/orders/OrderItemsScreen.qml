@@ -265,6 +265,10 @@ Rectangle {
                             color: Theme.text.secondary
                         }
                         Text {
+
+                            text: order.coupon
+                        }
+                        Text {
                             text: Format.toCurrency(order?.discount)
                             color: Theme.primary.main
                             font.pixelSize: 16

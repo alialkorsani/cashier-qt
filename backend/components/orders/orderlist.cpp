@@ -187,12 +187,12 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
             QString orderType=query.value( 5 ).toString();
              float taxes=query.value( 6 ).toFloat();
               QString status=query.value( 7 ).toString();
-
+                QString coupon=query.value( 8 ).toString();
             emit preItemAppended();
-            mItems.append({id,totalPrice,date,orderNumber,discount,orderType,taxes,status});
+            mItems.append({id,totalPrice,date,orderNumber,discount,orderType,taxes,status,coupon});
             emit postItemAppended();
             if(status=="served"){
-                m_totalIncome+=totalPrice;
+                m_totalIncome+=totalPrice-discount;
                 m_totalTaxes+=taxes;
             }
 

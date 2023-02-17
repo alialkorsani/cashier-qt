@@ -40,8 +40,8 @@ bool CouponList::setItemAt(int index, CouponItem &item)
 
 CouponItem CouponList::getCoupon(QString code)
 {
-     qInfo()<<"code:"<<code;
-         CouponItem coupon;
+     qInfo()<<"CouponItem CouponList::getCoupon"<<code;
+         CouponItem coupon ;
     QSqlQuery query ;
     query.prepare("SELECT * FROM coupons WHERE code=:code");
     query.bindValue(":code",code);
@@ -65,10 +65,12 @@ CouponItem CouponList::getCoupon(QString code)
             coupon.enabled=enabled;
             coupon.title=title;
         }
+
         return coupon;
 
     }else {
         qInfo()<<"query error"<<query.lastError().text();
+
         return coupon;
     }
 }

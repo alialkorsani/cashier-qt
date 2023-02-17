@@ -6,10 +6,11 @@ struct CouponItem
 {
     int id;
     QString code;
-    int off;
+    int off=0;
     QString fromDate;
     QString toDate;
     bool enabled;
     QString title;
+
 };
 #endif // COUPON_H

@@ -35,7 +35,7 @@ Rectangle {
             TextInput {
 
                 width: 100
-                text: Settings.activeCoupon
+                text: currentOrderList.coupon
                 onTextChanged: currentOrderList.coupon = text
             }
         }
@@ -137,8 +137,20 @@ Rectangle {
                         text: `taxs (${currentOrderList.taxes}%)`
                     }
                     Text {
-
+                        color: Theme.text.secondary
                         text: qsTr("0")
+                    }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Text {
+                        Layout.fillWidth: true
+                        color: Theme.text.secondary
+                        text: `discount (${currentOrderList.discount}%)`
+                    }
+                    Text {
+                        color: Theme.text.secondary
+                        text: -currentOrderList.totalPrice * (currentOrderList.discount / 100)
                     }
                 }
 
@@ -147,7 +159,20 @@ Rectangle {
                     Layout.fillWidth: true
                     color: Theme.divider.light
                 }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Text {
+                        Layout.fillWidth: true
 
+                        text: "Total"
+                        font.bold: true
+                    }
+                    Text {
+
+                        text: currentOrderList.totalPrice - currentOrderList.totalPrice
+                              * (currentOrderList.discount / 100)
+                    }
+                }
                 ButtonFilled {
                     disabled: orderslist.count ? false : true
                     Layout.fillWidth: true

@@ -88,6 +88,8 @@ public slots:
     void cancelCurrentOrder();
     void removeItemAt(int index);
     bool setItemAt(int index, const OrderItem &item);
+    void applyActiveCoupon();
+
 
 private:
 Order getCurrentOrder();
@@ -102,7 +104,6 @@ int m_orderId;
 float m_taxes=0;
 Settings *settings = Settings::getInstance();
 QString m_coupon;
-
 };
 
 #endif // CURRENTORDERLIST_H
