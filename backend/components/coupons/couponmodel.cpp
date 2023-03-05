@@ -137,6 +137,7 @@ if(mList){
         QModelIndex bottomRight = createIndex( rowCount() ,0);
         emit dataChanged( topLeft, bottomRight );
             });
+
     connect(mList,&CouponList::preItemRemoved,this,[=](int index){
             beginRemoveRows(QModelIndex(),index,index);
             });

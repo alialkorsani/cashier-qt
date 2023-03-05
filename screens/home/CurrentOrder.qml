@@ -117,28 +117,17 @@ Rectangle {
             ColumnLayout {
                 width: parent.width
                 spacing: 10
-                RowLayout {
-                    Layout.fillWidth: true
-                    Text {
-                        Layout.fillWidth: true
-                        color: Theme.text.secondary
-                        text: `Items ( ${orderslist.count} )`
-                    }
-                    Text {
 
-                        text: Format.toCurrency(totalPrice)
-                    }
-                }
                 RowLayout {
                     Layout.fillWidth: true
                     Text {
                         Layout.fillWidth: true
                         color: Theme.text.secondary
-                        text: `taxs (${currentOrderList.taxes}%)`
+                        text: "Subtotal"
                     }
                     Text {
                         color: Theme.text.secondary
-                        text: qsTr("0")
+                        text: currentOrderList.totalPrice
                     }
                 }
                 RowLayout {
@@ -153,7 +142,18 @@ Rectangle {
                         text: -currentOrderList.totalPrice * (currentOrderList.discount / 100)
                     }
                 }
-
+                RowLayout {
+                    Layout.fillWidth: true
+                    Text {
+                        Layout.fillWidth: true
+                        color: Theme.text.secondary
+                        text: `taxs (${currentOrderList.taxes}%)`
+                    }
+                    Text {
+                        color: Theme.text.secondary
+                        text: qsTr("0")
+                    }
+                }
                 Rectangle {
                     Layout.preferredHeight: 1
                     Layout.fillWidth: true
@@ -173,6 +173,7 @@ Rectangle {
                               * (currentOrderList.discount / 100)
                     }
                 }
+
                 ButtonFilled {
                     disabled: orderslist.count ? false : true
                     Layout.fillWidth: true

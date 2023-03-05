@@ -110,7 +110,7 @@ qt_add_qml_module(appcashier
 
            #SCREENS.COUPONS
            screens/coupons/CouponsScreen.qml
-           #screens/coupons/components/PercentageInput.qml
+           screens/coupons/CreateCouponPopup.qml
 
             #SCREENS.SETTINGS
             screens/settings/Main.qml

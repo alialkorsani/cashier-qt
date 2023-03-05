@@ -28,13 +28,14 @@ Rectangle {
             hasSearch: true
             actions: ButtonFilled {
 
-                function onPressed() {//                    var popupComponent = Qt.createComponent(
-                    //                                "CreateCategoryPopup.qml")
-                    //                    var popup2 = popupComponent.createObject(router)
-                    //                    popup2.open()
-                    //                    popup2.closed.connect(function () {
-                    //                        popup2.destroy(1)
-                    //                    })
+                function onPressed() {
+                    var popupComponent = Qt.createComponent(
+                                "CreateCouponPopup.qml")
+                    var popup2 = popupComponent.createObject(router)
+                    popup2.open()
+                    popup2.closed.connect(function () {
+                        popup2.destroy(1)
+                    })
                 }
                 id: addButton
                 text: "Create"
@@ -93,14 +94,14 @@ Rectangle {
         ContextMenuItem {
             value: "Edit"
             function onItemPressed() {
-                var popupComponent = Qt.createComponent(
-                            "CreateCategoryPopup.qml")
+                var popupComponent = Qt.createComponent("CreateCouponPopup.qml")
                 var popup2 = popupComponent.createObject(router)
                 popup2._id = contextMenuItem.id
                 popup2.isUpdate = true
                 popup2.index = contextMenuIndex
-                popup2.name = contextMenuItem.name
-                popup2.image = contextMenuItem.image
+                popup2.title = contextMenuItem.title
+                popup2.code = contextMenuItem.code
+                popup2.off = contextMenuItem.off
                 popup2.open()
                 popup2.closed.connect(function () {
                     popup2.destroy(1)

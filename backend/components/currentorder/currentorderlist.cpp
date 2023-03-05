@@ -98,11 +98,12 @@ Order CurrentOrderList::getCurrentOrder()
     order.orderNumber=m_orderNumber;
     order.orderType=m_orderType;
     order.date=date;
-    order.totalPrice=m_totalPrice;
+    order.totalPrice=m_totalPrice-discount;
     order.discount=discount;
     order.taxes=taxes;
     order.status="served";
     order.coupon=m_coupon;
+    order.subtotalPrice=m_totalPrice;
 
     return order;
 }
@@ -214,8 +215,8 @@ void CurrentOrderList::insertOrder()
 
 QSqlQuery orderQuery ;
 QString queryString= "INSERT INTO orders "
-                     "(totalPrice,date,orderNumber,discount,orderType,taxes,status,coupon)"
-                     " VALUES (:totalPrice,:date,:orderNumber,:discount,:orderType,:taxes,:status,:coupon)";
+                     "(totalPrice,date,orderNumber,discount,orderType,taxes,status,coupon,subtotalPrice)"
+                     " VALUES (:totalPrice,:date,:orderNumber,:discount,:orderType,:taxes,:status,:coupon,:subtotalPrice)";
 
 
 Order order=getCurrentOrder();
@@ -229,6 +230,7 @@ Order order=getCurrentOrder();
   orderQuery.bindValue(":taxes",order.taxes);
    orderQuery.bindValue(":status",order.status);
    orderQuery.bindValue(":coupon",order.coupon);
+   orderQuery.bindValue(":subtotalPrice",order.subtotalPrice);
 
   if(!orderQuery.exec()){
             qDebug()<<"update error" << orderQuery.lastError().text();
@@ -285,6 +287,7 @@ void CurrentOrderList::updateOrder(int index)
                   "orderType=:orderType,"
                   "taxes=:taxes,"
                   "status=:status,"
+                  "subtotalPrice=:subtotalPrice,"
                    "coupon=:coupon"
                   " WHERE id=:id";
     QSqlQuery query ;
@@ -300,6 +303,7 @@ void CurrentOrderList::updateOrder(int index)
      query.bindValue(":taxes",order.taxes);
      query.bindValue(":status",order.status);
       query.bindValue(":coupon",order.coupon);
+       query.bindValue(":subtotalPrice", order.subtotalPrice);
     query.bindValue(":id", order.id);
     if(!query.exec()){
               qDebug()<<"update error" << query.lastError().text();

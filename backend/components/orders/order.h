@@ -14,6 +14,6 @@ struct Order
     float  taxes;
    QString status;
    QString coupon;
-
+   float subtotalPrice;
 };
 #endif // ORDER_H

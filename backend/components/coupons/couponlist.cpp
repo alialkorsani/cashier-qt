@@ -36,12 +36,25 @@ QVector<CouponItem> CouponList::items() const
 bool CouponList::setItemAt(int index, CouponItem &item)
 {
 
+    const CouponItem &oldItem=mItems.at(index);
+    if(
+            oldItem.title==item.title
+            &&  oldItem.code==item.code
+            &&  oldItem.off==item.off){
+
+        return false;
+    }
+
+    mItems[index]=item;
+    emit dataChanged(index);
+    return true;
 }
+
 
 CouponItem CouponList::getCoupon(QString code)
 {
-     qInfo()<<"CouponItem CouponList::getCoupon"<<code;
-         CouponItem coupon ;
+    qInfo()<<"CouponItem CouponList::getCoupon"<<code;
+    CouponItem coupon ;
     QSqlQuery query ;
     query.prepare("SELECT * FROM coupons WHERE code=:code");
     query.bindValue(":code",code);
@@ -77,6 +90,69 @@ CouponItem CouponList::getCoupon(QString code)
 
 void CouponList::appendItem(QVariantMap item)
 {
+
+
+    QString title=item.value("title").toString();
+    QString code=item.value("code").toString();
+    int off= item.value("off").toInt();
+    QString fromDate=item.value("fromDate").toString();
+    QString toDate=item.value("toDate").toString();
+    bool enabled=item.value("enabled").toBool();
+    int id=item.value("id").toInt();
+    int index=item.value("index").toInt();
+    const bool isUpdate=item.value("isUpdate").toBool();
+    qInfo()<<"isUpdate:"<<isUpdate;
+    qInfo()<<"id:"<<id;
+    if(!isUpdate){
+        emit preItemAppended();
+    }
+
+
+
+
+    QSqlQuery query ;
+    QString queryString;
+    if(isUpdate){
+        queryString="UPDATE coupons SET title=:title,code=:code,off=:off WHERE id=:id";
+    }else {
+        queryString="INSERT INTO coupons (title,code,off) VALUES (:title,:code,:off)";
+    }
+    query.prepare(queryString);
+    query.bindValue(":title", title);
+    query.bindValue(":code", code);
+    query.bindValue(":off", off);
+
+    if(isUpdate){
+        query.bindValue(":id", id);
+    }
+
+    if(query.exec()){
+
+        if(!isUpdate){
+            id= query.lastInsertId().toInt();
+        }
+
+        CouponItem newItem={
+            id,
+            code,
+            off,
+            fromDate,
+            toDate,
+            enabled,
+            title,
+        };
+
+        if(isUpdate){
+            setItemAt (index,newItem);
+            return;
+        }
+
+        mItems.append(newItem);
+        emit postItemAppended();
+
+    }else {
+        qInfo()<<"category error name : " <<query.lastError().text();
+    }
 
 }
 

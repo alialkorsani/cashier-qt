@@ -10,6 +10,7 @@ Rectangle {
     property string label: ''
     property alias text: textField.text
     property alias validator: textField.validator
+    property string tail
 
     width: parent.width
     height: 32
@@ -61,6 +62,15 @@ Rectangle {
                 background: Rectangle {
                     // implicitWidth: parent.width
                     color: 'transparent'
+                }
+
+                Text {
+                    visible: tail ? true : false
+                    anchors.right: parent.right
+                    verticalAlignment: Text.verticalAlignment
+                    anchors.rightMargin: 5
+                    text: tail
+                    color: Theme.text.secondary
                 }
             }
         }
