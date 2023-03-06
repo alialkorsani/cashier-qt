@@ -1,6 +1,8 @@
 import QtQuick 2.15
 import QtQuick.Layouts
 import QtQuick.Controls 2.5
+import Qt.labs.qmlmodels 1.0
+
 import "../../theme"
 import "../../icons"
 import "../../components"
@@ -61,8 +63,7 @@ Rectangle {
                 id: item
                 bgcolor: contextMenuItem?.id
                          === model.id ? Theme.action.active : Theme.bgcolor.paper
-                function onClicked() {//                    itemList.categoryId = model.id
-                    //                    router.goToItemsScreen(model)
+                function onClicked() {// gridView.view.currentIndex = model.index
                 }
                 function onRightClicked() {
                     contextMenuItem = model
@@ -81,6 +82,10 @@ Rectangle {
                     }
                 }
             }
+            TextEdit {
+                id: textEdit
+                visible: false
+            }
         }
     }
     Menu {
@@ -91,6 +96,14 @@ Rectangle {
             }
         }
         background: ContextMenuBackground {}
+        ContextMenuItem {
+            value: "Copy"
+            function onItemPressed() {
+                textEdit.text = contextMenuItem.code
+                textEdit.selectAll()
+                textEdit.copy()
+            }
+        }
         ContextMenuItem {
             value: "Edit"
             function onItemPressed() {

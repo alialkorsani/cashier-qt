@@ -12,6 +12,7 @@ Popup {
     property string title
     property string code
     property string off
+
     property int index
 
     property bool isUpdate: false
@@ -22,7 +23,6 @@ Popup {
     clip: true
     width: 400
     height: 360
-
     parent: Overlay.overlay
     x: Math.round((parent.width - width) / 2)
     y: Math.round((parent.height - height) / 2)
@@ -72,10 +72,11 @@ Popup {
 
                     Layout.fillWidth: true
                     Text {
-                        text: 'Add Item'
+                        text: isUpdate ? "Update Coupon" : 'Add Coupon'
                         font.pixelSize: 20
                     }
                 }
+
                 TextInput {
                     Layout.preferredHeight: childrenRect.height
                     Layout.fillWidth: true
@@ -85,6 +86,7 @@ Popup {
                     placeholder: "Enter coupon title"
                 }
                 TextInput {
+                    enabled: !isUpdate
                     Layout.preferredHeight: childrenRect.height
                     Layout.fillWidth: true
                     id: codeInput
@@ -104,6 +106,23 @@ Popup {
                         top: 99
                     }
                     tail: "%"
+                }
+
+                RowLayout {
+                    height: childrenRect.height
+                    width: parent.width
+                    spacing: 10
+                    DatePicker {
+                        id: activeDate
+                        Layout.preferredHeight: childrenRect.height
+                        Layout.fillWidth: true
+                        label: "Active date"
+                    }
+                    DatePicker {
+                        Layout.preferredHeight: childrenRect.height
+                        Layout.fillWidth: true
+                        label: "Expire date"
+                    }
                 }
 
                 ButtonFilled {

@@ -81,6 +81,7 @@ qt_add_qml_module(appcashier
            components/TableHead.qml
            components/TableData.qml
            components/CouponCard.qml
+           components/DatePicker.qml
 
            #MODELS
 

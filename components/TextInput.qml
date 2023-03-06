@@ -4,6 +4,7 @@ import "../icons"
 import "../theme"
 
 Rectangle {
+    id: root
     property color bgcolor: Theme.bgcolor.main
     property string placeholder: ''
     property string icon: ''
@@ -11,6 +12,7 @@ Rectangle {
     property alias text: textField.text
     property alias validator: textField.validator
     property string tail
+    property bool enabled: true
 
     width: parent.width
     height: 32
@@ -35,7 +37,7 @@ Rectangle {
         }
 
         Rectangle {
-            id: root
+            id: container
             color: 'transparent'
 
             anchors {
@@ -49,14 +51,15 @@ Rectangle {
                 name: icon
             }
             TextField {
+                enabled: root.enabled
                 id: textField
                 anchors {
                     left: iconLeft.right
-                    right: root.right
+                    right: container.right
                 }
 
                 selectByMouse: true
-                color: Theme.text.primary
+                color: enabled ? Theme.text.primary : Theme.text.secondary
                 placeholderTextColor: Theme.text.placeHolder
                 placeholderText: qsTr(placeholder)
                 background: Rectangle {
