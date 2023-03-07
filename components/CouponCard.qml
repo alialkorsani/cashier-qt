@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../theme"
+import "../utils/couponutil.js" as Couponutil
 
 Rectangle {
     id: item
@@ -11,6 +12,8 @@ Rectangle {
     function onRightClicked() {}
     function onEntered() {}
     function onExited() {}
+    property var status: Couponutil.status(model)
+
     height: gridView.cellHeight - 4
     width: gridView.cellWidth - 4
     color: bgcolor
@@ -54,9 +57,10 @@ Rectangle {
                         color: Theme.text.secondary
                     }
                     Text {
-                        text: "Valid"
+                        text: item.status
                         font.pixelSize: 12
-                        color: "green"
+                        color: item.status === "active" ? "green" : item.status
+                                                          === "pending" ? "#ec7906" : "red"
                     }
                 }
             }

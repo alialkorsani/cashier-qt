@@ -17,8 +17,9 @@ Rectangle {
     height: 32
     day: date.toLocaleString(Qt.locale(), "dd")
     month: date.toLocaleString(Qt.locale(), "MM")
-    year: date.getFullYear()
-    property string value: year + "-" + month + "-" + day
+    year: date.toLocaleString(Qt.locale(), "yyyy")
+    property string value: year + "-" + (month.length === 1 ? "0" + month : month)
+                           + "-" + (day.length === 1 ? "0" + day : day)
     Text {
         opacity: 0.8
         visible: label !== ''

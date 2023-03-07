@@ -436,10 +436,29 @@ qInfo()<<"newCoupon:"<<newCoupon;
 
     m_coupon = newCoupon;
     CouponItem coupon=CouponList::getCoupon(newCoupon);
+   QString status= CouponList::status(coupon);
 
 
-     setDiscount(coupon.off);
+  if(status =="active"){
+    setDiscount(coupon.off);
+    setCouponStatus("valid");
+  }
+   setCouponStatus(status);
+
 
 
     emit couponChanged();
+}
+
+QString CurrentOrderList::couponStatus() const
+{
+    return m_couponStatus;
+}
+
+void CurrentOrderList::setCouponStatus(const QString &newCouponStatus)
+{
+    if (m_couponStatus == newCouponStatus)
+        return;
+    m_couponStatus = newCouponStatus;
+    emit couponStatusChanged();
 }

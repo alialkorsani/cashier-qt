@@ -15,7 +15,7 @@ Rectangle {
     anchors.margins: 10
     property string type: currentOrderList?.orderType || 0
     property real totalPrice: currentOrderList?.totalPrice || 0
-
+    property string couponStatus: currentOrderList?.couponStatus
     ColumnLayout {
         width: parent.width
         height: parent.height
@@ -37,6 +37,10 @@ Rectangle {
                 width: 100
                 text: currentOrderList.coupon
                 onTextChanged: currentOrderList.coupon = text
+            }
+            Text {
+
+                text: couponStatus
             }
         }
         RowLayout {

@@ -127,6 +127,8 @@ qt_add_qml_module(appcashier
 
             utils/format.js
             utils/model.js
+            utils/couponutil.js
+
       RESOURCES
 
            theme/qmldir

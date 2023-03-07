@@ -12,7 +12,8 @@ Popup {
     property string title
     property string code
     property string off
-
+    property date fromDate
+    property date toDate
     property int index
 
     property bool isUpdate: false
@@ -44,10 +45,11 @@ Popup {
                     "title": titleInput.text,
                     "code": codeInput.text,
                     "off": offInput.text,
+                    "fromDate": activationDate.value,
+                    "toDate": expirationDate.value,
                     "isUpdate": isUpdate
                 }
                 if (isUpdate) {
-
                     item.id = _id
                     item.index = index
                 }
@@ -113,15 +115,18 @@ Popup {
                     width: parent.width
                     spacing: 10
                     DatePicker {
-                        id: activeDate
+                        id: activationDate
+                        date: popup.fromDate
                         Layout.preferredHeight: childrenRect.height
                         Layout.fillWidth: true
-                        label: "Active date"
+                        label: "Activation date"
                     }
                     DatePicker {
+                        id: expirationDate
+                        date: popup.toDate
                         Layout.preferredHeight: childrenRect.height
                         Layout.fillWidth: true
-                        label: "Expire date"
+                        label: "Expiration date"
                     }
                 }
 

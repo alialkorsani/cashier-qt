@@ -40,7 +40,10 @@ bool CouponList::setItemAt(int index, CouponItem &item)
     if(
             oldItem.title==item.title
             &&  oldItem.code==item.code
-            &&  oldItem.off==item.off){
+            &&  oldItem.off==item.off
+             &&  oldItem.fromDate==item.fromDate
+            &&  oldItem.toDate==item.toDate
+            ){
 
         return false;
     }
@@ -88,6 +91,28 @@ CouponItem CouponList::getCoupon(QString code)
     }
 }
 
+QString CouponList::status(CouponItem coupon)
+{
+qInfo()<<"coupon::"<<coupon.fromDate;
+QDateTime now = QDateTime::currentDateTime();
+
+QDateTime fromDate = QDateTime::fromString(coupon.fromDate, "yyyy-MM-dd");
+QDateTime toDate = QDateTime::fromString(coupon.toDate, "yyyy-MM-dd");
+
+
+QString result ="invalid";
+ if(now>=fromDate && now<=toDate){
+ result="active";
+ }else if(now>toDate) {
+      result="expired";
+ }else if(fromDate>now) {
+     result="pending";
+ }
+
+
+return result;
+}
+
 void CouponList::appendItem(QVariantMap item)
 {
 
@@ -113,15 +138,16 @@ void CouponList::appendItem(QVariantMap item)
     QSqlQuery query ;
     QString queryString;
     if(isUpdate){
-        queryString="UPDATE coupons SET title=:title,code=:code,off=:off WHERE id=:id";
+        queryString="UPDATE coupons SET title=:title,code=:code,off=:off,fromDate=:fromDate,toDate=:toDate WHERE id=:id";
     }else {
-        queryString="INSERT INTO coupons (title,code,off) VALUES (:title,:code,:off)";
+        queryString="INSERT INTO coupons (title,code,off,fromDate,toDate) VALUES (:title,:code,:off,:fromDate,:toDate)";
     }
     query.prepare(queryString);
     query.bindValue(":title", title);
     query.bindValue(":code", code);
     query.bindValue(":off", off);
-
+    query.bindValue(":fromDate", fromDate);
+    query.bindValue(":toDate", toDate);
     if(isUpdate){
         query.bindValue(":id", id);
     }
@@ -143,7 +169,7 @@ void CouponList::appendItem(QVariantMap item)
         };
 
         if(isUpdate){
-            setItemAt (index,newItem);
+            setItemAt(index,newItem);
             return;
         }
 

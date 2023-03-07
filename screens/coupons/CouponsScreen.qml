@@ -107,6 +107,7 @@ Rectangle {
         ContextMenuItem {
             value: "Edit"
             function onItemPressed() {
+
                 var popupComponent = Qt.createComponent("CreateCouponPopup.qml")
                 var popup2 = popupComponent.createObject(router)
                 popup2._id = contextMenuItem.id
@@ -115,6 +116,11 @@ Rectangle {
                 popup2.title = contextMenuItem.title
                 popup2.code = contextMenuItem.code
                 popup2.off = contextMenuItem.off
+                popup2.fromDate = Date.fromLocaleString(
+                            Qt.locale(), contextMenuItem.fromDate, "yyyy-MM-dd")
+                popup2.toDate = Date.fromLocaleString(Qt.locale(),
+                                                      contextMenuItem.toDate,
+                                                      "yyyy-MM-dd")
                 popup2.open()
                 popup2.closed.connect(function () {
                     popup2.destroy(1)

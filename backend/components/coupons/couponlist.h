@@ -6,7 +6,10 @@
 #include <QSqlQuery>
 #include <QSqlError>
 #include "./Coupon.h"
-
+#include <QDebug>
+#include <QMap>
+#include <QDateTime>
+#include <QDate>
 
 class CouponList : public QObject
 {
@@ -17,6 +20,7 @@ public:
     bool setItemAt(int index,CouponItem &item);
 
 static CouponItem getCoupon(QString code);
+static QString status(CouponItem coupon);
 signals:
     void preItemAppended();
     void postItemAppended();
