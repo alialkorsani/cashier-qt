@@ -7,7 +7,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.2 COMPONENTS Quick Sql PrintSupport Network REQUIRED)
+find_package(Qt6 6.2 COMPONENTS Quick Sql PrintSupport Network  REQUIRED)
 
 qt_add_executable(appcashier
      resources.qrc

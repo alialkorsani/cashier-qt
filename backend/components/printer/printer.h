@@ -4,6 +4,14 @@
 #include <QObject>
 #include <QPrinter>
 #include <QTextDocument>
+#include <QAbstractTextDocumentLayout>
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
+#include <QQmlComponent>
+#include <QQuickRenderControl>
+#include <QQuickWindow>
+#include <QQuickItem>
+
 #include <QTextCursor>
 #include <QDebug>
 #include <QPrinterInfo>
@@ -13,6 +21,7 @@
 #include <QBuffer>
 #include <QByteArray>
 #include <QImage>
+#include <QThread>
 using namespace std;
 
 class ESCPOSImage {
@@ -112,6 +121,7 @@ private:
  QTcpSocket *m_tcpSocket =new QTcpSocket(this);
 QByteArray convertImageToEscPos(const QImage &image);
 QByteArray convertImageToBitImage(QImage image);
+QImage renderQmlToImage(const QString &qmlString, const QSize &size = QSize(800, 600));
 };
 
 

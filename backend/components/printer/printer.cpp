@@ -77,78 +77,125 @@ void Printer::printText(const QString &text)
     }
 
 
-//    QString html = QString("<h1>مرحبا, Xprinter!</h1>");
-//    QByteArray encodedText = text.toUtf8();
-//    QTextDocument document;
-//    document.setHtml(html);
+    QString html = QString("<html>"
+                           "<head>"
+                           "<style>"
 
-//    // Calculate the new size while maintaining the aspect ratio
-//    int maxWidth = 576;
-//    QSize newSize = document.size().scaled(QSize(maxWidth, document.size().height()), Qt::KeepAspectRatio).toSize();
-//    QImage monoImage(newSize, QImage::Format_Mono);
+                           "table {"
+                           "  table-layout: fixed;" // Add this line
 
-////monoImage.fill(Qt::white);
-//    QPainter painter(&monoImage);
-//    document.drawContents(&painter);
-////    QByteArray imageData;
-////    QBuffer buffer(&imageData);
-////    buffer.open(QIODevice::WriteOnly);
-////    monoImage.save(&buffer, "BMP");
+                           "  border-collapse: collapse;"
+                           "  width: 100%;"
+                           "}"
+                           "th, td {"
+                           "  border: 1px solid black;"
+                           "  padding: 8px;"
+                           "  text-align: left;"
+                           "font-size:30px;"
+
+                           "  word-wrap: break-word;"
+
+                           "}"
+
+                           "</style>"
+                           "</head>"
+                           "<body>"
+                           "<table>"
+                           "  <tr>"
+                           "    <th>Header 1</th>"
+                           "    <th>Header 2</th>"
+                           "  </tr>"
+                           "  <tr>"
+                           "    <td>Row 1, Column 1</td>"
+                           "    <td>Row 1, Column 2</td>"
+                           "  </tr>"
+                           "  <tr>"
+                           "    <td>Row Row Row Row Row Row Row 2, Column 1</td>"
+                           "    <td>Row 2, Column 2</td>"
+                           "  </tr>"
+                           "</table>"
+                           "</body>"
+                           "</html>");
+
+    QTextDocument document;
+
+    document.setHtml(html);
+document.setTextWidth(500);
 
 
-//  monoImage.save("dd.BMP", "BMP");
-    QImage image("images/logo.png");
-     if (image.isNull()) {
-         qDebug() << "Failed to load image";
-     }
 
-//   QImage scaledImage = image.scaledToWidth(200, Qt::SmoothTransformation);
-   QImage monoImage = image.convertToFormat( QImage::Format_Mono );
-//   QByteArray byteArray;
-//   QBuffer buffer(&byteArray);
-//   buffer.open(QIODevice::WriteOnly);
-//   monoImage.save(&buffer, "BMP");
-   //monoImage.save("br.bmp", "BMP");
+    //    // Calculate the new size while maintaining the aspect ratio
+    int maxWidth =1576;
+    QSize newSize = document.size().scaled(QSize(maxWidth, document.size().height()), Qt::KeepAspectRatio).toSize();
+    QImage monoImage(newSize, QImage::Format_Mono);
+    monoImage.fill(Qt::white);
+    QPainter painter(&monoImage);
+    document.drawContents(&painter);
+    monoImage.invertPixels(QImage::InvertRgb);
 
-// ESCPOSImage posImage( monoImage );
-// QByteArray ar = posImage.getGSStar();
+    QByteArray imageData;
+    QBuffer buffer(&imageData);
+    buffer.open(QIODevice::WriteOnly);
+    monoImage.save("dd.png", "PNG");
 
-
+    //    monoImage.save(&buffer, "PNG");
 
 
-   QByteArray bitImage = convertImageToBitImage(monoImage);
-     int width = image.width();
-     int height = image.height();
-     int bytesPerLine = (width + 7) / 8;
+    //  monoImage.save("dd.BMP", "BMP");
+    //    QImage image("images/logo.png");
+    //     if (image.isNull()) {
+    //         qDebug() << "Failed to load image";
+    //     }
 
-     // Initialize the printer
-     m_tcpSocket->write("\x1B\x40");
+    //   QImage scaledImage = image.scaledToWidth(200, Qt::SmoothTransformation);
+    //   QImage monoImage = image.convertToFormat( QImage::Format_Mono );
+    //   QByteArray byteArray;
+    //   QBuffer buffer(&byteArray);
+    //   buffer.open(QIODevice::WriteOnly);
+    //   monoImage.save(&buffer, "BMP");
+    //monoImage.save("br.bmp", "BMP");
 
-     // Set raster bit image mode
-     QByteArray cmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
-     cmdRasterBitImageMode.append((char)(bytesPerLine % 256));
-     cmdRasterBitImageMode.append((char)(bytesPerLine / 256));
-     cmdRasterBitImageMode.append((char)(height % 256));
-     cmdRasterBitImageMode.append((char)(height / 256));
+    // ESCPOSImage posImage( monoImage );
+    // QByteArray ar = posImage.getGSStar();
 
-     m_tcpSocket->write(cmdRasterBitImageMode);
-     m_tcpSocket->write(bitImage);
 
-     // Add a line feed
+
+
+    QByteArray bitImage = convertImageToBitImage(monoImage);
+    int width = monoImage.width();
+    int height = monoImage.height();
+    int bytesPerLine = (width + 7) / 8;
+
+    // Initialize the printer
+    m_tcpSocket->write("\x1B\x40");
+
+    // Set raster bit image mode
+    QByteArray cmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
+
+    cmdRasterBitImageMode.append((char)(bytesPerLine % 256));
+    cmdRasterBitImageMode.append((char)(bytesPerLine / 256));
+    cmdRasterBitImageMode.append((char)(height % 256));
+    cmdRasterBitImageMode.append((char)(height / 256));
+
+    m_tcpSocket->write(cmdRasterBitImageMode);
+    m_tcpSocket->write(bitImage);
+
+    // Add a line feed
     m_tcpSocket->write("\x0A");
+    QThread::msleep(0);
+    // Cut the paper
+    m_tcpSocket->write("\x1D\x56\x41\x10");
 
-     // Cut the paper
-   m_tcpSocket->write("\x1D\x56\x00");
-//    m_tcpSocket->write("\x1D\x56\x41");
+    //    m_tcpSocket->write("\x1D\x56\x41");
 
-// commands.append("\x1D\x56\x42\x00");
+    // commands.append("\x1D\x56\x42\x00");
 
 
     // Write the ESC/POS command to the printer
 
-//   escPosCommands.append("\x1D\x56\x41"); // Full cut
-//   escPosCommands.append("\x1B\x40");
-//    m_tcpSocket->write(escPosCommands);
+    //   escPosCommands.append("\x1D\x56\x41"); // Full cut
+    //   escPosCommands.append("\x1B\x40");
+    //    m_tcpSocket->write(escPosCommands);
 
 
 
@@ -163,19 +210,19 @@ void Printer::handleSocketError(QAbstractSocket::SocketError error)
 QByteArray Printer::convertImageToBitImage(QImage image)
 {
     int width = image.width();
-     int height = image.height();
-     int bytesPerLine = (width + 7) / 8;
-     QByteArray bitImage(bytesPerLine * height, 0);
+    int height = image.height();
+    int bytesPerLine = (width + 7) / 8;
+    QByteArray bitImage(bytesPerLine * height, 0);
 
-     for (int y = 0; y < height; ++y) {
-         for (int x = 0; x < width; ++x) {
-             bool pixel = image.pixelColor(x, y).black() > 0;
-             if (pixel) {
-                 bitImage[y * bytesPerLine + x / 8] |= (0x80 >> (x % 8));
-             }
-         }
-     }
-     return bitImage;
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            bool pixel = image.pixelColor(x, y).black() > 0;
+            if (pixel) {
+                bitImage[y * bytesPerLine + x / 8] |= (0x80 >> (x % 8));
+            }
+        }
+    }
+    return bitImage;
 }
 
 
