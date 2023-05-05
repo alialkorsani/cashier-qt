@@ -16,13 +16,22 @@ Rectangle {
     property string type: currentOrderList?.orderType || 0
     property real totalPrice: currentOrderList?.totalPrice || 0
     property string couponStatus: currentOrderList?.couponStatus
+
     ColumnLayout {
         width: parent.width
         height: parent.height
         spacing: 8
 
         RowLayout {
+            ButtonFilled {
+                text: "Print PDF"
+                function onPressed() {
 
+                    // printer.connectToPrinter("192.168.1.100", 9100)
+                    printer.printText("مرحبا")
+                    // printer.disconnectFromPrinter()
+                }
+            }
             Text {
                 Layout.fillWidth: true
                 text: "Coupon"

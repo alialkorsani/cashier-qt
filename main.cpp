@@ -23,6 +23,8 @@
 #include "backend/components/currentorder/currentorderlist.h"
 #include "backend/components/settings/settings.h"
 
+#include "backend/components/printer/printer.h"
+
 
 #include <QVariant>
 #include <QList>
@@ -64,6 +66,7 @@ qInfo()<<"connected to database";
    OrderList orderList;
    OrderItemsList orderItemsList;
    CouponList couponList;
+   Printer printer;
 
 
 if(categoryList.items().size()>0){
@@ -79,7 +82,7 @@ engine.rootContext()->setContextProperty("currentOrderList",&currentOrderList);
 engine.rootContext()->setContextProperty("orderList",&orderList);
 engine.rootContext()->setContextProperty("orderItemsList",&orderItemsList);
 engine.rootContext()->setContextProperty("couponList",&couponList);
-
+engine.rootContext()->setContextProperty("printer", &printer);
 
 
 

@@ -7,7 +7,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.2 COMPONENTS Quick Sql REQUIRED PrintSupport)
+find_package(Qt6 6.2 COMPONENTS Quick Sql PrintSupport Network REQUIRED)
 
 qt_add_executable(appcashier
      resources.qrc
@@ -47,6 +47,9 @@ qt_add_executable(appcashier
      backend/components/coupons/couponmodel.cpp
      backend/components/coupons/couponlist.h
      backend/components/coupons/couponlist.cpp
+
+     backend/components/printer/printer.h
+     backend/components/printer/printer.cpp
 )
 
 qt_add_qml_module(appcashier
@@ -179,6 +182,7 @@ target_link_libraries(appcashier
     PRIVATE Qt6::Quick
     Qt6::Sql
     Qt6::PrintSupport
+    Qt6::Network
 )
 
 install(TARGETS appcashier
