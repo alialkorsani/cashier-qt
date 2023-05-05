@@ -76,23 +76,52 @@ void Printer::printText(const QString &text)
         return;
     }
 
+    //print logo
+        QImage logo("images/logo.png");
+        QImage monoLogo=logo.convertToFormat(QImage::Format_Mono);
+        QByteArray bitLogo = convertImageToBitImage(monoLogo);
+        int logoWidth = logo.width();
+        int logoHeight = logo.height();
+        int logoBytesPerLine = (logoWidth + 7) / 8;
+
+        // Initialize the printer
+        m_tcpSocket->write("\x1B\x40");
+        m_tcpSocket->write("\x1B\x61\x31");
+
+        // Set raster bit image mode
+        QByteArray logoCmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
+
+        logoCmdRasterBitImageMode.append((char)(logoBytesPerLine % 256));
+        logoCmdRasterBitImageMode.append((char)(logoBytesPerLine / 256));
+        logoCmdRasterBitImageMode.append((char)(logoHeight % 256));
+        logoCmdRasterBitImageMode.append((char)(logoHeight / 256));
+
+        m_tcpSocket->write(logoCmdRasterBitImageMode);
+        m_tcpSocket->write(bitLogo);
+
+        // Add a line feed
+        m_tcpSocket->write("\x0A");
+        QThread::msleep(0);
+
 
     QString html = QString("<html>"
                            "<head>"
                            "<style>"
 
                            "table {"
-                           "  table-layout: fixed;" // Add this line
-
+                       "  table-layout: fixed;" // Add this line
                            "  border-collapse: collapse;"
                            "  width: 100%;"
                            "}"
+                           "h1 {"
+                           "  text-align: center;" // Add this line
+
+                           "}"
                            "th, td {"
-                           "  border: 1px solid black;"
-                           "  padding: 8px;"
+                           "  border: 1px solid white;"
+                           "  padding:4px;"
                            "  text-align: left;"
                            "font-size:30px;"
-
                            "  word-wrap: break-word;"
 
                            "}"
@@ -100,19 +129,21 @@ void Printer::printText(const QString &text)
                            "</style>"
                            "</head>"
                            "<body>"
-                           "<table>"
+                           "<h1>عنوان المحل</h1>"
+                          "<h1></h1>"
+                           "<table dir='rtl' border='1px'>"
+
                            "  <tr>"
-                           "    <th>Header 1</th>"
-                           "    <th>Header 2</th>"
-                           "  </tr>"
-                           "  <tr>"
-                           "    <td>Row 1, Column 1</td>"
-                           "    <td>Row 1, Column 2</td>"
+                           "    <td> Column 1</td>"
+                           "    <td> Column 2</td>"
+                           "    <td> Column 2</td>"
                            "  </tr>"
                            "  <tr>"
                            "    <td>Row Row Row Row Row Row Row 2, Column 1</td>"
-                           "    <td>Row 2, Column 2</td>"
+                           "    <td>Column 2</td>"
+                           "    <td>Column 2</td>"
                            "  </tr>"
+
                            "</table>"
                            "</body>"
                            "</html>");
@@ -120,46 +151,22 @@ void Printer::printText(const QString &text)
     QTextDocument document;
 
     document.setHtml(html);
-document.setTextWidth(500);
 
+    int maxWidth =576;
+    document.setTextWidth(maxWidth);
 
-
-    //    // Calculate the new size while maintaining the aspect ratio
-    int maxWidth =1576;
     QSize newSize = document.size().scaled(QSize(maxWidth, document.size().height()), Qt::KeepAspectRatio).toSize();
     QImage monoImage(newSize, QImage::Format_Mono);
     monoImage.fill(Qt::white);
     QPainter painter(&monoImage);
     document.drawContents(&painter);
     monoImage.invertPixels(QImage::InvertRgb);
-
     QByteArray imageData;
     QBuffer buffer(&imageData);
     buffer.open(QIODevice::WriteOnly);
     monoImage.save("dd.png", "PNG");
 
     //    monoImage.save(&buffer, "PNG");
-
-
-    //  monoImage.save("dd.BMP", "BMP");
-    //    QImage image("images/logo.png");
-    //     if (image.isNull()) {
-    //         qDebug() << "Failed to load image";
-    //     }
-
-    //   QImage scaledImage = image.scaledToWidth(200, Qt::SmoothTransformation);
-    //   QImage monoImage = image.convertToFormat( QImage::Format_Mono );
-    //   QByteArray byteArray;
-    //   QBuffer buffer(&byteArray);
-    //   buffer.open(QIODevice::WriteOnly);
-    //   monoImage.save(&buffer, "BMP");
-    //monoImage.save("br.bmp", "BMP");
-
-    // ESCPOSImage posImage( monoImage );
-    // QByteArray ar = posImage.getGSStar();
-
-
-
 
     QByteArray bitImage = convertImageToBitImage(monoImage);
     int width = monoImage.width();
