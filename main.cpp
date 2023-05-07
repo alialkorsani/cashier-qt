@@ -47,48 +47,48 @@ int main(int argc, char *argv[])
     qmlRegisterUncreatableType<CouponList>("CouponList",1,0,"CouponList","CouponList should not be created in qml");
 
     qmlRegisterSingletonType<Settings>("App.settings", 1, 0, "Settings", Settings::settings_provider);
+    qmlRegisterSingletonType<Printer>("App.printer", 1, 0, "Printer", Printer::printer_provider);
 
 
     QGuiApplication app(argc, argv);
     QSqlDatabase db =QSqlDatabase::addDatabase("QSQLITE");
     db.setDatabaseName("backend/services/database.db");
-if(db.open()){
-qInfo()<<"connected to database";
-}else{
-    qInfo()<<"connection faild";
-}
+    if(db.open()){
+        qInfo()<<"connected to database";
+    }else{
+        qInfo()<<"connection faild";
+    }
 
 
-   QQmlApplicationEngine engine;
-   CategoryList categoryList;
-   ItemList itemList;
-   CurrentOrderList currentOrderList;
-   OrderList orderList;
-   OrderItemsList orderItemsList;
-   CouponList couponList;
-   Printer printer;
-
-
-if(categoryList.items().size()>0){
-itemList.setCategoryId( categoryList.items().at(0).id);
-}
-
- QObject::connect(&currentOrderList,&CurrentOrderList::orderInserted,&orderList,&OrderList::appendItem);
- QObject::connect(&currentOrderList,&CurrentOrderList::orderUpdated,&orderList,&OrderList::setItemAt);
-
-engine.rootContext()->setContextProperty("categoryList",&categoryList);
-engine.rootContext()->setContextProperty("itemList",&itemList);
-engine.rootContext()->setContextProperty("currentOrderList",&currentOrderList);
-engine.rootContext()->setContextProperty("orderList",&orderList);
-engine.rootContext()->setContextProperty("orderItemsList",&orderItemsList);
-engine.rootContext()->setContextProperty("couponList",&couponList);
-engine.rootContext()->setContextProperty("printer", &printer);
+    QQmlApplicationEngine engine;
+    CategoryList categoryList;
+    ItemList itemList;
+    CurrentOrderList currentOrderList;
+    OrderList orderList;
+    OrderItemsList orderItemsList;
+    CouponList couponList;
 
 
 
+    if(categoryList.items().size()>0){
+        itemList.setCategoryId( categoryList.items().at(0).id);
+    }
 
-//QList<Category *> list= categories.categories() ;
-//list.append(new Category("1","ali","#000","x"));
+    QObject::connect(&currentOrderList,&CurrentOrderList::orderInserted,&orderList,&OrderList::appendItem);
+    QObject::connect(&currentOrderList,&CurrentOrderList::orderUpdated,&orderList,&OrderList::setItemAt);
+
+    engine.rootContext()->setContextProperty("categoryList",&categoryList);
+    engine.rootContext()->setContextProperty("itemList",&itemList);
+    engine.rootContext()->setContextProperty("currentOrderList",&currentOrderList);
+    engine.rootContext()->setContextProperty("orderList",&orderList);
+    engine.rootContext()->setContextProperty("orderItemsList",&orderItemsList);
+    engine.rootContext()->setContextProperty("couponList",&couponList);
+
+
+
+
+    //QList<Category *> list= categories.categories() ;
+    //list.append(new Category("1","ali","#000","x"));
 
 
 
@@ -102,8 +102,8 @@ engine.rootContext()->setContextProperty("printer", &printer);
         if (!obj && url == objUrl)
             QCoreApplication::exit(-1);
     }, Qt::QueuedConnection);
-      engine.load(url);
+    engine.load(url);
 
 
-      return app.exec();
+    return app.exec();
 }

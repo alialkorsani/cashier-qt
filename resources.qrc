@@ -2,5 +2,7 @@
     <qresource prefix="/resources">
         <file>images/placeholderImage.png</file>
         <file>images/logo.png</file>
+        <file>images/qr-code.png</file>
+        <file>images/logo-print.png</file>
     </qresource>
 </RCC>

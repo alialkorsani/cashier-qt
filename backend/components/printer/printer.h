@@ -22,6 +22,8 @@
 #include <QByteArray>
 #include <QImage>
 #include <QThread>
+#include <QSqlQuery>
+#include <QSqlError>
 using namespace std;
 
 
@@ -32,21 +34,26 @@ public:
     explicit Printer(QObject *parent = nullptr);
     ~Printer();
 
-    Q_INVOKABLE void print();
-    Q_INVOKABLE void connectToPrinter(const QString &ipAddress, quint16 port);
-    Q_INVOKABLE void disconnectFromPrinter();
-    Q_INVOKABLE void printText(const QString &text);
+    static Printer *getInstance();
+   static Printer *printer_provider(QQmlEngine *engine, QJSEngine *scriptEngine);
 
+
+    Q_INVOKABLE void connectToPrinter(const QString &ipAddress, quint16 port);
+
+    void disconnectFromPrinter();
 
 
 signals:
 
-private slots:
+public slots:
+    void print(const int &id);
     void handleSocketError(QAbstractSocket::SocketError error);
 
 private:
- QTcpSocket *m_tcpSocket =new QTcpSocket(this);
-QByteArray convertImageToBitImage(QImage image);
+
+    static Printer *instance;
+    QTcpSocket *m_tcpSocket =new QTcpSocket(this);
+    QByteArray convertImageToBitImage(QImage image);
 };
 
 

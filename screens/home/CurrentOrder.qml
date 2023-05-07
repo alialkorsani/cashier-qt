@@ -23,15 +23,7 @@ Rectangle {
         spacing: 8
 
         RowLayout {
-            ButtonFilled {
-                text: "Print PDF"
-                function onPressed() {
 
-                    // printer.connectToPrinter("192.168.1.100", 9100)
-                    printer.printText("مرحبا")
-                    // printer.disconnectFromPrinter()
-                }
-            }
             Text {
                 Layout.fillWidth: true
                 text: "Coupon"

@@ -22,8 +22,10 @@
 #include "../orders/order.h"
 #include "../settings/settings.h"
 #include "../coupons/couponlist.h"
+#include "../printer/printer.h"
 
 class OrderList;
+
 
 class CurrentOrderList : public QObject
 {
@@ -38,29 +40,29 @@ class CurrentOrderList : public QObject
     Q_PROPERTY(QString couponStatus READ couponStatus WRITE setCouponStatus NOTIFY couponStatusChanged)
 public:
     explicit CurrentOrderList(QObject *parent = nullptr);
-      QVector<OrderItem> items() const;
+    QVector<OrderItem> items() const;
 
 
-      float totalPrice() const;
-      void setTotalPrice(float newTotalPrice);
+    float totalPrice() const;
+    void setTotalPrice(float newTotalPrice);
 
-      const QString &orderType() const;
-      void setOrderType(const QString &newOrderType);
+    const QString &orderType() const;
+    void setOrderType(const QString &newOrderType);
 
-      int orderNumber() const;
-      void setOrderNumber(int newOrderNumber);
+    int orderNumber() const;
+    void setOrderNumber(int newOrderNumber);
 
-      float discount() const;
-      void setDiscount(float newDiscount);
+    float discount() const;
+    void setDiscount(float newDiscount);
 
-      float taxes() const;
-      void setTaxes(float newTaxes);
+    float taxes() const;
+    void setTaxes(float newTaxes);
 
-      QString coupon() const;
-      void setCoupon(const QString &newCoupon);
+    QString coupon() const;
+    void setCoupon(const QString &newCoupon);
 
-      QString couponStatus() const;
-      void setCouponStatus(const QString &newCouponStatus);
+    QString couponStatus() const;
+    void setCouponStatus(const QString &newCouponStatus);
 
 signals:
     void preCategoryChanged();
@@ -88,6 +90,8 @@ signals:
 
     void couponStatusChanged();
 
+
+
 public slots:
     void appendItem(QVariantMap item);
     void loadOrder(int orderId);
@@ -101,19 +105,21 @@ public slots:
 
 
 private:
-Order getCurrentOrder();
-void nextOrderId() ;
-bool insertOrderItems(int orderId);
-QVector<OrderItem> mItems;
-float m_totalPrice=0.0;
-QString m_orderType="dineIn";
-int m_orderNumber=1;
-float m_discount=0;
-int m_orderId;
-float m_taxes=0;
-Settings *settings = Settings::getInstance();
-QString m_coupon;
-QString m_couponStatus;
+    Order getCurrentOrder();
+    void nextOrderId() ;
+    bool insertOrderItems(int orderId);
+    QVector<OrderItem> mItems;
+    float m_totalPrice=0.0;
+    QString m_orderType="dineIn";
+    int m_orderNumber=1;
+    float m_discount=0;
+    int m_orderId;
+    float m_taxes=0;
+    Settings *settings = Settings::getInstance();
+    QString m_coupon;
+    QString m_couponStatus;
+    Printer *printer = Printer::getInstance();
+
 };
 
 #endif // CURRENTORDERLIST_H

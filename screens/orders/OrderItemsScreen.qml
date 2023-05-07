@@ -9,6 +9,7 @@ import "../../components"
 import "../../models"
 import "../../utils/format.js" as Format
 import "../../utils/model.js" as Model
+import App.printer
 
 Rectangle {
 
@@ -57,7 +58,9 @@ Rectangle {
             background: ContextMenuBackground {}
             ContextMenuItem {
                 value: "Print"
-                function onItemPressed() {}
+                function onItemPressed() {
+                    Printer.print(order.id)
+                }
             }
             ContextMenuItem {
                 value: "Edit"
