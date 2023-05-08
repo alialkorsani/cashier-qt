@@ -57,7 +57,7 @@ void Printer::print(const int &id)
         return;
     }
 
-
+    QByteArray bill;
     QString itemsTable="<table class='table' width='100%' dir='rtl' border='1px'>";
     QSqlQuery itemsQuery;
 
@@ -66,27 +66,31 @@ void Printer::print(const int &id)
                        " JOIN categories ON order_items.categoryId = categories.id"
                        " WHERE order_items.orderId =:orderId;");
     itemsQuery.bindValue(":orderId", id);
+
     if(itemsQuery.exec()){
         while(itemsQuery.next()){
 
             QString name =itemsQuery.value( 1 ).toString();
             QString count=itemsQuery.value( 4 ).toString();
+            QString note=itemsQuery.value( 5 ).toString();
+
             QString price=itemsQuery.value( 6 ).toString();
+
             QString category=itemsQuery.value( 9 ).toString();
 
+            note=note.length()>0?" "+ note:"";
+
+            qDebug()<<note;
             itemsTable.append(
 
                         "  <tr>"
-
-
                         "    <td class='nowrap'>"+price+"</td>"
                                                         "<td >"+count+"</td>"
-                                                                      "    <td width='100%'>"+category+" : "+name+"</td>"
-                                                                                                                  "  </tr>"
+                                                                      "    <td width='100%'>"+category+" : "+name+note+"</td>"
+                                                                                                                       "  </tr>"
 
 
                         );
-
 
 
         }
@@ -144,32 +148,32 @@ void Printer::print(const int &id)
     orderTable.append("</table>");
 
     //*********************** print logo ************************//
-            QImage logo(":/resources/images/logo-print.png");
-            QImage monoLogo=logo.convertToFormat(QImage::Format_Mono);
-            QByteArray bitLogo = convertImageToBitImage(monoLogo);
-            int logoWidth = logo.width();
-            int logoHeight = logo.height();
-            int logoBytesPerLine = (logoWidth + 7) / 8;
+    QImage logo(":/resources/images/logo-print.png");
+    QImage monoLogo=logo.convertToFormat(QImage::Format_Mono);
+    QByteArray bitLogo = convertImageToBitImage(monoLogo);
+    int logoWidth = logo.width();
+    int logoHeight = logo.height();
+    int logoBytesPerLine = (logoWidth + 7) / 8;
 
-            // Initialize the printer
-            m_tcpSocket->write("\x1B\x40");
-            m_tcpSocket->write("\x1B\x61\x31");
+    // Initialize the printer
+    m_tcpSocket->write("\x1B\x40");
+    m_tcpSocket->write("\x1B\x61\x31");
 
-            // Set raster bit image mode
-            QByteArray logoCmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
+    // Set raster bit image mode
+    QByteArray logoCmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
 
-            logoCmdRasterBitImageMode.append((char)(logoBytesPerLine % 256));
-            logoCmdRasterBitImageMode.append((char)(logoBytesPerLine / 256));
-            logoCmdRasterBitImageMode.append((char)(logoHeight % 256));
-            logoCmdRasterBitImageMode.append((char)(logoHeight / 256));
+    logoCmdRasterBitImageMode.append((char)(logoBytesPerLine % 256));
+    logoCmdRasterBitImageMode.append((char)(logoBytesPerLine / 256));
+    logoCmdRasterBitImageMode.append((char)(logoHeight % 256));
+    logoCmdRasterBitImageMode.append((char)(logoHeight / 256));
 
-            m_tcpSocket->write(logoCmdRasterBitImageMode);
-            m_tcpSocket->write(bitLogo);
+    m_tcpSocket->write(logoCmdRasterBitImageMode);
+    m_tcpSocket->write(bitLogo);
 
-            // Add a line feed
-            m_tcpSocket->write("\x0A");
-            QThread::msleep(0);
-            //*********************** print items ************************//
+    // Add a line feed
+    m_tcpSocket->write("\x0A");
+    QThread::msleep(0);
+    //*********************** print items ************************//
 
 
     QString html = QString("<html>"
@@ -181,19 +185,19 @@ void Printer::print(const int &id)
                            "  border-collapse: collapse;"
                            "  width: 100%;"
                            "}"
-                           "h1 {"
-                           "  text-align: center;" // Add this line
+                           //                           "h1 {"
+                           //                           "  text-align: center;" // Add this line
 
-                           "}"
-                           "h2 {"
-                           "  text-align: center;" // Add this line
+                           //                           "}"
+                           //                           "h2 {"
+                           //                           "  text-align: center;" // Add this line
 
-                           "}"
+                           //                           "}"
                            "table td {"
 
                            "  padding:4px;"
                            "  text-align: left;"
-                           "font-size:30px;"
+                           "font-size:26px;"
                            "  word-wrap: break-word;"
                            "}"
 
@@ -201,20 +205,23 @@ void Printer::print(const int &id)
                            "  border: 1px solid white;"
 
                            "}"
+                           ".center{"
+                           "text-align:center;"
+                           "}"
                            ".nowrap{"
                            " white-space: nowrap;"
                            "}"
                            "</style>"
                            "</head>"
                            "<body>"
-                           "<h1>عنوان المحل</h1>"
-                           "<h1>( "+QString::number(orderNumber)+" ) "+orderType+"</h1>"
-                                                                 "<h2>"+date +"</h2>"
-                                                                              "<h5></h5>"
+                           "<h1 class='center'>عنوان المحل</h1>"
+                           "<h1 class='center'>( "+QString::number(orderNumber)+" ) "+orderType+"</h1>"
+                                                                                                "<h2 class='center'>"+date +"</h2>"
+                                                                                                                            "<h5></h5>"
                            +itemsTable+
                            orderTable+
-                           "<h1>شكرا لزيارتكم</h1>"
-                            "<h1>زورو صفحاتنا على مواقع التواصل الاجتماعي</h1>"
+                           "<h1 class='center'>شكرا لزيارتكم</h1>"
+                           "<h1 class='center'>زورو صفحاتنا على مواقع التواصل الاجتماعي</h1>"
                            "</body>"
                            "</html>");
 
@@ -234,9 +241,10 @@ void Printer::print(const int &id)
     QByteArray imageData;
     QBuffer buffer(&imageData);
     buffer.open(QIODevice::WriteOnly);
-    monoImage.save("dd.png", "PNG");
-//    return;
-    //    monoImage.save(&buffer, "PNG");
+    monoImage.save(&buffer, "PNG");
+
+    //    monoImage.save("dd.png", "PNG");
+    //    return;
 
     QByteArray bitImage = convertImageToBitImage(monoImage);
     int width = monoImage.width();
@@ -263,31 +271,31 @@ void Printer::print(const int &id)
 
 
     //*********************** print qrcode ************************//
-            QImage qrcode(":/resources/images/qr-code.png");
-            QImage monoQrcode=qrcode.convertToFormat(QImage::Format_Mono);
-            QByteArray bitQrcode = convertImageToBitImage(monoQrcode);
-            int qrcodeWidth = qrcode.width();
-            int qrcodeHeight = qrcode.height();
-            int qrcodeBytesPerLine = (qrcodeWidth + 7) / 8;
+    QImage qrcode(":/resources/images/qr-code.png");
+    QImage monoQrcode=qrcode.convertToFormat(QImage::Format_Mono);
+    QByteArray bitQrcode = convertImageToBitImage(monoQrcode);
+    int qrcodeWidth = qrcode.width();
+    int qrcodeHeight = qrcode.height();
+    int qrcodeBytesPerLine = (qrcodeWidth + 7) / 8;
 
-            // Initialize the printer
-            m_tcpSocket->write("\x1B\x40");
-            m_tcpSocket->write("\x1B\x61\x31");
+    // Initialize the printer
+    m_tcpSocket->write("\x1B\x40");
+    m_tcpSocket->write("\x1B\x61\x31");
 
-            // Set raster bit image mode
-            QByteArray qrcodeCmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
+    // Set raster bit image mode
+    QByteArray qrcodeCmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
 
-            qrcodeCmdRasterBitImageMode.append((char)(qrcodeBytesPerLine % 256));
-            qrcodeCmdRasterBitImageMode.append((char)(logoBytesPerLine / 256));
-            qrcodeCmdRasterBitImageMode.append((char)(qrcodeHeight % 256));
-            qrcodeCmdRasterBitImageMode.append((char)(logoHeight / 256));
+    qrcodeCmdRasterBitImageMode.append((char)(qrcodeBytesPerLine % 256));
+    qrcodeCmdRasterBitImageMode.append((char)(logoBytesPerLine / 256));
+    qrcodeCmdRasterBitImageMode.append((char)(qrcodeHeight % 256));
+    qrcodeCmdRasterBitImageMode.append((char)(logoHeight / 256));
 
-            m_tcpSocket->write(qrcodeCmdRasterBitImageMode);
-            m_tcpSocket->write(bitQrcode);
+    m_tcpSocket->write(qrcodeCmdRasterBitImageMode);
+    m_tcpSocket->write(bitQrcode);
 
-            // Add a line feed
-            m_tcpSocket->write("\x0A");
-            QThread::msleep(0);
+    // Add a line feed
+    m_tcpSocket->write("\x0A");
+    QThread::msleep(0);
 
 
 
