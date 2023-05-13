@@ -35,7 +35,6 @@ void ItemList::appendItem(QVariantMap item)
 
 
 
-    QString  IMAGES_PATH="backend/uploads/";
 
  bool imageChanged=item.value("imageChanged").toBool();
  QString imagePath=item.value("image").toString();
@@ -52,40 +51,56 @@ if(!isUpdate){
 if(imageChanged){
 
     QUrl url(imagePath);
-    imagePath =IMAGES_PATH+ QUuid::createUuid().toString(QUuid::WithoutBraces) +".png";
+    imagePath = QUuid::createUuid().toString(QUuid::WithoutBraces) +".png";
     QImage image(url.toLocalFile());
     image = image.scaled( 150, 150, Qt::KeepAspectRatio);
-    image.save(imagePath, "png");
+    image.save(IMAGES_PATH+ imagePath, "png");
     if(isUpdate){
         const Item &oldItem=mItems.at(index);
         if(oldItem.image!=""){
             QFile file (oldItem.image);
-            file.remove();
+            bool success = file.remove();
+            if (!success) {
+                qDebug() << "Failed to remove file: " << file.errorString();
+            }
+
         }
 
     }
 }
 
-QSqlQuery query ;
-QString queryString="INSERT INTO items (name,image,category,price) VALUES (:name,:image,:category,:price)";
 
+QSqlQuery query ;
+QString queryString;
+if(isUpdate){
+    queryString="UPDATE items SET name=:name,price=:price,category=:category,image=:image WHERE id=:id";
+}else {
+    queryString="INSERT INTO items (name,image,category,price) VALUES (:name,:image,:category,:price)";
+}
     query.prepare(queryString);
     query.bindValue(":name", item.value("name"));
     query.bindValue(":price", item.value("price"));
       query.bindValue(":category", m_categoryId);
       query.bindValue(":image", imagePath);
-
+      if(isUpdate){
+       query.bindValue(":id", id);
+      }
       if(query.exec()){
 
-
+          if(!isUpdate){
+           id= query.lastInsertId().toInt();
+           }
        Item newItem={
              id,
             item["category"].toInt(),
             item["name"].toString(),
             item["price"].toFloat(),
-            imagePath,
+           IMAGES_PATH+imagePath,
            };
-
+       if(isUpdate){
+          setItemAt(index,newItem);
+          return;
+        }
         mItems.append(newItem);
        emit postItemAppended();
       }else {
@@ -149,7 +164,7 @@ void ItemList::setCategoryId(const int &newCategoryId)
             int category=query.value( 1 ).toInt();
             QString name =query.value( 2 ).toString();
             float price=query.value( 3 ).toFloat();
-            QString image = query.value( 4 ).toString();
+            QString image =IMAGES_PATH+ query.value( 4 ).toString();
 
             mItems.append({id,category,name,price,image});
 

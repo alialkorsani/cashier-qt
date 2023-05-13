@@ -15,8 +15,19 @@ Rectangle {
     property var contextMenuItem
     property int contextMenuIndex
     function goToItemsScreen() {}
-
+    Rectangle {
+        visible: (accounts.currentUser && accounts.currentUser.role !== "admin")
+        anchors.fill: parent
+        color: Theme.bgcolor.main
+        Text {
+            text: "You don't have permission to access this page"
+            font.pixelSize: 20
+            color: Theme.text.secondary
+            anchors.centerIn: parent
+        }
+    }
     ColumnLayout {
+        visible: (accounts.currentUser && accounts.currentUser.role === "admin")
         anchors {
             fill: parent
             leftMargin: 10

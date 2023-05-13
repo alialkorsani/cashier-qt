@@ -4,12 +4,14 @@ import QtQuick.Layouts
 import "../../theme"
 import "../../icons"
 import "../../models"
-import "../../components"
+
 import "components"
 import "../../utils/format.js" as Format
 import "../../utils/model.js" as Model
 import QtQuick.Controls
 import App.settings
+import QtQuick.Dialogs
+import "../../components"
 
 //import OrderModel
 Rectangle {
@@ -17,8 +19,19 @@ Rectangle {
     color: Theme.bgcolor.main
     height: 500
     width: 500
-
+    Rectangle {
+        visible: (accounts.currentUser && accounts.currentUser.role !== "admin")
+        anchors.fill: parent
+        color: Theme.bgcolor.main
+        Text {
+            text: "You don't have permission to access this page"
+            font.pixelSize: 20
+            color: Theme.text.secondary
+            anchors.centerIn: parent
+        }
+    }
     ColumnLayout {
+        visible: (accounts.currentUser && accounts.currentUser.role === "admin")
         anchors {
             fill: parent
             leftMargin: 10
@@ -173,8 +186,35 @@ Rectangle {
                             }
                         }
                     }
+                    SettingItem {
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 5
+                            spacing: 10
+                            Text {
+                                padding: 5
+                                Layout.fillWidth: true
+                                text: "Database"
+                            }
+                            ButtonFilled {
+                                text: "Select"
+                                function onPressed() {
+                                    databasePickerDialog.open()
+                                }
+                            }
+                        }
+                    }
                 }
             }
+        }
+    }
+    FileDialog {
+        id: databasePickerDialog
+        nameFilters: ["DataBase files (*.db)"]
+        onAccepted: {
+            console.log(selectedFile)
+            database.setDatabaseUrl(selectedFile.toString().replace("file://",
+                                                                    ""))
         }
     }
 }

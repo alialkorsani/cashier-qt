@@ -10,7 +10,7 @@ CategoryList::CategoryList(QObject *parent)
         while(query.next()){
             int id= query.value( 0 ).toInt();
             QString name =query.value( 1 ).toString();
-            QString image = query.value( 2 ).toString();
+            QString image = IMAGES_PATH+query.value( 2 ).toString();
             mItems.append({id,name,image});
 
         }
@@ -47,7 +47,6 @@ return true;
 
 void CategoryList::appendItem(QVariantMap item)
 {
-    QString  IMAGES_PATH="backend/uploads/";
 
  bool imageChanged=item.value("imageChanged").toBool();
  QString imagePath=item.value("image").toString();
@@ -55,23 +54,29 @@ void CategoryList::appendItem(QVariantMap item)
  int id=item.value("id").toInt();
  int index=item.value("index").toInt();
  const bool isUpdate=item.value("isUpdate").toBool();
-qInfo()<<"isUpdate:"<<isUpdate;
-qInfo()<<"id:"<<id;
+
+
 if(!isUpdate){
  emit preItemAppended();
 }
 
     if(imageChanged){
         QUrl url(imagePath);
-        imagePath =IMAGES_PATH+ QUuid::createUuid().toString(QUuid::WithoutBraces) +".png";
+        imagePath = QUuid::createUuid().toString(QUuid::WithoutBraces) +".png";
         QImage image(url.toLocalFile());
         image = image.scaled( 150, 150, Qt::KeepAspectRatio);
-        image.save(imagePath, "png");
+
+        image.save(IMAGES_PATH+ imagePath, "png");
         if(isUpdate){
             const CategoryItem &oldItem=mItems.at(index);
             if(oldItem.image!=""){
-                QFile file (oldItem.image);
-                file.remove();
+
+
+                QFile file ( oldItem.image);
+                bool success = file.remove();
+                if (!success) {
+                    qDebug() << "Failed to remove file: " << file.errorString();
+                }
             }
 
         }
@@ -101,7 +106,7 @@ if(!isUpdate){
        CategoryItem newItem={
        id,
        name,
-       imagePath,
+      IMAGES_PATH+ imagePath,
      };
 
      if(isUpdate){

@@ -53,7 +53,7 @@ ApplicationWindow {
             "title": "Profile",
             "icon": IconVault.userOutline,
             "iconActive": IconVault.user,
-            "route": 'qrc:/cashier/screens/categories/Stack.qml'
+            "route": 'qrc:/cashier/screens/profile/profile.qml'
         }
     }
 
@@ -75,12 +75,14 @@ ApplicationWindow {
         id: loader
         anchors {
             fill: parent
-            leftMargin: root.drawerWidth
+            leftMargin: accounts.currentUser.id !== undefined ? root.drawerWidth : 0
         }
-        source: routes[activeScreen].route
+        source: (!accounts.currentUser
+                 || accounts.currentUser.id === undefined) ? 'qrc:/cashier/screens/login/login.qml' : (routes[activeScreen]?.route || 'qrc:/cashier/screens/login/login.qml')
     }
 
     Rectangle {
+        visible: accounts.currentUser.id !== undefined
         id: drawerContainer
         anchors.topMargin: 10
         height: root.height

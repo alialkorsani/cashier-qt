@@ -10,6 +10,8 @@
 #include <QFile>
 #include <QBuffer>
 #include <QUUid>
+#include <QSettings>
+
 struct Item
 {
 int id;
@@ -50,7 +52,8 @@ public slots:
 
 private:
 QVector <Item> mItems;
-
+QSettings *settings = new QSettings("alialkorsani", "cashier");
+QString IMAGES_PATH=settings->value("IMAGES_URL").toString()+"/";
 int m_categoryId=-1;
 };
 

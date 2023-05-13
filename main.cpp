@@ -24,11 +24,16 @@
 #include "backend/components/settings/settings.h"
 
 #include "backend/components/printer/printer.h"
+#include "backend/components/database/database.h"
+
+#include "backend/components/accounts/accounts.h"
 
 
 #include <QVariant>
 #include <QList>
 #include <QVariant>
+#include <QProcess>
+
 
 int main(int argc, char *argv[])
 {
@@ -38,6 +43,8 @@ int main(int argc, char *argv[])
     qmlRegisterType<OrderItemsModel>("OrderItemsModel",1,0,"OrderItemsModel");
     qmlRegisterType<CurrentOrderModel>("CurrentOrderModel",1,0,"CurrentOrderModel");
     qmlRegisterType<CouponModel>("CouponModel",1,0,"CouponModel");
+    qmlRegisterType<Database>("Database",1,0,"Database");
+    qmlRegisterType<Accounts>("Accounts",1,0,"Accounts");
 
     qmlRegisterUncreatableType<CategoryList>("CategoryList",1,0,"CategoryList","CategoryList should not be created in qml");
     qmlRegisterUncreatableType<ItemList>("ItemList",1,0,"ItemList","ItemList should not be created in qml");
@@ -45,20 +52,18 @@ int main(int argc, char *argv[])
     qmlRegisterUncreatableType<OrderList>("OrderList",1,0,"OrderList","CurrentOrderList should not be created in qml");
     qmlRegisterUncreatableType<OrderItemsList>("OrderItemsList",1,0,"OrderItemsList","OrderItemsList should not be created in qml");
     qmlRegisterUncreatableType<CouponList>("CouponList",1,0,"CouponList","CouponList should not be created in qml");
+    qmlRegisterUncreatableType<Database>("Database",1,0,"Database","Database should not be created in qml");
+    qmlRegisterUncreatableType<Accounts>("Accounts",1,0,"Accounts","Accounts should not be created in qml");
 
     qmlRegisterSingletonType<Settings>("App.settings", 1, 0, "Settings", Settings::settings_provider);
     qmlRegisterSingletonType<Printer>("App.printer", 1, 0, "Printer", Printer::printer_provider);
 
 
     QGuiApplication app(argc, argv);
-    QSqlDatabase db =QSqlDatabase::addDatabase("QSQLITE");
-    db.setDatabaseName("backend/services/database.db");
-    if(db.open()){
-        qInfo()<<"connected to database";
-    }else{
-        qInfo()<<"connection faild";
-    }
 
+    Database db;
+
+    db.connectToDatabase();
 
     QQmlApplicationEngine engine;
     CategoryList categoryList;
@@ -67,6 +72,7 @@ int main(int argc, char *argv[])
     OrderList orderList;
     OrderItemsList orderItemsList;
     CouponList couponList;
+    Accounts accounts;
 
 
 
@@ -83,6 +89,8 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("orderList",&orderList);
     engine.rootContext()->setContextProperty("orderItemsList",&orderItemsList);
     engine.rootContext()->setContextProperty("couponList",&couponList);
+    engine.rootContext()->setContextProperty("database",&db);
+    engine.rootContext()->setContextProperty("accounts",&accounts);
 
 
 
@@ -105,5 +113,12 @@ int main(int argc, char *argv[])
     engine.load(url);
 
 
-    return app.exec();
+    int returnCode = app.exec();
+
+    if (returnCode == 1000) {
+        QProcess::startDetached(qApp->arguments()[0], qApp->arguments());
+    }
+
+    return returnCode;
+
 }

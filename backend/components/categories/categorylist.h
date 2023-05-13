@@ -11,6 +11,8 @@
 #include <QFile>
 #include <QBuffer>
 #include <QUUid>
+#include <QSettings>
+
 
 struct CategoryItem
 {
@@ -44,6 +46,10 @@ public slots:
 private:
 
     QVector<CategoryItem> mItems;
+    QSettings *settings = new QSettings("alialkorsani", "cashier");
+    QString IMAGES_PATH=settings->value("IMAGES_URL").toString()+"/";
+
+
 };
 
 #endif // CATEGORYLIST_H
