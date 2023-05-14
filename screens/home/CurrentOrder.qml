@@ -39,9 +39,13 @@ Rectangle {
                 text: currentOrderList.coupon
                 onTextChanged: currentOrderList.coupon = text
             }
-            Text {
 
-                text: couponStatus
+            Rectangle {
+                Layout.preferredHeight: 10
+                Layout.preferredWidth: 10
+                radius: 5
+                color: couponStatus === "active" ? "green" : couponStatus
+                                                   === "pending" ? "#ec7906" : "red"
             }
         }
         RowLayout {

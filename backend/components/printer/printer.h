@@ -35,7 +35,7 @@ public:
     ~Printer();
 
     static Printer *getInstance();
-   static Printer *printer_provider(QQmlEngine *engine, QJSEngine *scriptEngine);
+    static Printer *printer_provider(QQmlEngine *engine, QJSEngine *scriptEngine);
 
 
     Q_INVOKABLE void connectToPrinter(const QString &ipAddress, quint16 port);
@@ -53,6 +53,8 @@ private:
 
     static Printer *instance;
     QTcpSocket *m_tcpSocket =new QTcpSocket(this);
+    QTcpSocket *printer1 =new QTcpSocket(this);
+    QTcpSocket *printer2 =new QTcpSocket(this);
     QByteArray convertImageToBitImage(QImage image);
 };
 

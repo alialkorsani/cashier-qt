@@ -170,6 +170,12 @@ void CouponList::appendItem(QVariantMap item)
 
         if(isUpdate){
             setItemAt(index,newItem);
+//            if(newItem.code==settings->activeCoupon()){
+
+//                settings->setActiveCoupon("");
+//                  settings->setActiveCoupon(newItem.code);
+
+//            }
             return;
         }
 
@@ -183,6 +189,11 @@ void CouponList::appendItem(QVariantMap item)
 }
 
 void CouponList::removeItem(int index)
+{
+
+}
+
+void CouponList::setActiveCoupon(QString code)
 {
 
 }

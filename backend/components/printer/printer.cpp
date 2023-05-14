@@ -4,7 +4,7 @@ Printer *Printer::instance = nullptr;
 Printer::Printer(QObject *parent)
     : QObject{parent}
 {
-    connectToPrinter("192.168.1.101",9100);
+    //    connectToPrinter("192.168.1.101",9100);
 }
 Printer::~Printer() {
     disconnectFromPrinter();
@@ -44,17 +44,36 @@ void Printer::connectToPrinter(const QString &ipAddress, quint16 port)
 
 void Printer::disconnectFromPrinter()
 {
-    if (m_tcpSocket->isOpen()) {
-        m_tcpSocket->disconnectFromHost();
+    if (printer1->isOpen()) {
+        printer1->disconnectFromHost();
+        qDebug() << "Disconnected from printer";
+    }
+    if (printer2->isOpen()) {
+        printer2->disconnectFromHost();
         qDebug() << "Disconnected from printer";
     }
 }
 
 void Printer::print(const int &id)
 {
-    if (!m_tcpSocket->isOpen()) {
-        qDebug() << "Not connected to printer";
-        return;
+
+
+
+    if (!printer1->isOpen()) {
+        printer1->connectToHost(QHostAddress("192.168.1.100"), 9100);
+        if (printer1->waitForConnected(5000)) {
+            qDebug() << "Connected to printer1:" << "100" ;
+        } else {
+            qDebug() << "Error connecting to printer1:" << printer1->errorString();
+        }
+    }
+    if (!printer2->isOpen()) {
+        printer2->connectToHost(QHostAddress("192.168.1.101"), 9100);
+        if (printer2->waitForConnected(5000)) {
+            qDebug() << "Connected to printer2:" << "101" ;
+        } else {
+            qDebug() << "Error connecting to printer2:" << printer2->errorString();
+        }
     }
 
     QByteArray bill;
@@ -73,7 +92,6 @@ void Printer::print(const int &id)
             QString name =itemsQuery.value( 1 ).toString();
             QString count=itemsQuery.value( 4 ).toString();
             QString note=itemsQuery.value( 5 ).toString();
-
             QString price=itemsQuery.value( 6 ).toString();
 
             QString category=itemsQuery.value( 9 ).toString();
@@ -112,31 +130,33 @@ void Printer::print(const int &id)
 
 
 
-    int totalPrice;
+    QString subTotalPrice;
+    QString totalPrice;
+
     QString date;
     int orderNumber;
-    int discount;
+    QString discount;
     QString orderType;
     if(orderQuery.exec()){
         while(orderQuery.next()){
-
-            totalPrice =orderQuery.value( 1 ).toInt();
+            totalPrice=orderQuery.value( 1 ).toString();
+            subTotalPrice =orderQuery.value( 9 ).toString();
             date=orderQuery.value( 2 ).toString();
             orderNumber=orderQuery.value( 3 ).toInt();
-            discount=orderQuery.value( 4 ).toInt();
+            discount=orderQuery.value( 4 ).toString();
             orderType=orderQuery.value( 5 ).toString();
             //            float taxes=orderQuery.value( 6 ).toFloat();
             //            QString status=orderQuery.value( 7 ).toString();
             //            QString coupon=orderQuery.value( 8 ).toString();
             orderTable.append(
-                        "<tr><td class='nowrap'>"+QString::number(totalPrice)+"</td><td width='100%'>السعر</td></tr>"
+                        "<tr><td class='nowrap'>"+subTotalPrice+"</td><td width='100%'>السعر</td></tr>"
                         );
             orderTable.append(
-                        "<tr><td class='nowrap'>"+QString::number(discount)+"</td><td width='100%'>الخصم</td></tr>"
+                        "<tr><td class='nowrap'>"+discount+"</td><td width='100%'>الخصم</td></tr>"
                         );
 
             orderTable.append(
-                        "<tr><td class='nowrap'>"+QString::number( totalPrice- discount)+"</td><td width='100%'>السعر النهائي</td></tr>"
+                        "<tr><td class='nowrap'>"+totalPrice+"</td><td width='100%'>السعر النهائي</td></tr>"
                         );
 
         }
@@ -156,8 +176,9 @@ void Printer::print(const int &id)
     int logoBytesPerLine = (logoWidth + 7) / 8;
 
     // Initialize the printer
-    m_tcpSocket->write("\x1B\x40");
-    m_tcpSocket->write("\x1B\x61\x31");
+    bill.append("\x1B\x40");
+    bill.append("\x1B\x61\x31");
+
 
     // Set raster bit image mode
     QByteArray logoCmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
@@ -166,13 +187,12 @@ void Printer::print(const int &id)
     logoCmdRasterBitImageMode.append((char)(logoBytesPerLine / 256));
     logoCmdRasterBitImageMode.append((char)(logoHeight % 256));
     logoCmdRasterBitImageMode.append((char)(logoHeight / 256));
+    bill.append(logoCmdRasterBitImageMode);
+    bill.append(bitLogo);
+    bill.append("\x0A");
 
-    m_tcpSocket->write(logoCmdRasterBitImageMode);
-    m_tcpSocket->write(bitLogo);
 
-    // Add a line feed
-    m_tcpSocket->write("\x0A");
-    QThread::msleep(0);
+    //    QThread::msleep(0);
     //*********************** print items ************************//
 
 
@@ -221,7 +241,7 @@ void Printer::print(const int &id)
                            +itemsTable+
                            orderTable+
                            "<h1 class='center'>شكرا لزيارتكم</h1>"
-                           "<h1 class='center'>زورو صفحاتنا على مواقع التواصل الاجتماعي</h1>"
+                           "<h1 class='center'>زوروا صفحاتنا على مواقع التواصل الاجتماعي</h1>"
                            "</body>"
                            "</html>");
 
@@ -251,8 +271,6 @@ void Printer::print(const int &id)
     int height = monoImage.height();
     int bytesPerLine = (width + 7) / 8;
 
-    // Initialize the printer
-    m_tcpSocket->write("\x1B\x40");
 
     // Set raster bit image mode
     QByteArray cmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
@@ -262,12 +280,13 @@ void Printer::print(const int &id)
     cmdRasterBitImageMode.append((char)(height % 256));
     cmdRasterBitImageMode.append((char)(height / 256));
 
-    m_tcpSocket->write(cmdRasterBitImageMode);
-    m_tcpSocket->write(bitImage);
+    bill.append(cmdRasterBitImageMode);
+    bill.append(bitImage);
 
-    // Add a line feed
-    m_tcpSocket->write("\x0A");
-    QThread::msleep(0);
+
+
+    bill.append("\x0A");
+
 
 
     //*********************** print qrcode ************************//
@@ -278,9 +297,7 @@ void Printer::print(const int &id)
     int qrcodeHeight = qrcode.height();
     int qrcodeBytesPerLine = (qrcodeWidth + 7) / 8;
 
-    // Initialize the printer
-    m_tcpSocket->write("\x1B\x40");
-    m_tcpSocket->write("\x1B\x61\x31");
+
 
     // Set raster bit image mode
     QByteArray qrcodeCmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
@@ -290,32 +307,31 @@ void Printer::print(const int &id)
     qrcodeCmdRasterBitImageMode.append((char)(qrcodeHeight % 256));
     qrcodeCmdRasterBitImageMode.append((char)(logoHeight / 256));
 
-    m_tcpSocket->write(qrcodeCmdRasterBitImageMode);
-    m_tcpSocket->write(bitQrcode);
 
-    // Add a line feed
-    m_tcpSocket->write("\x0A");
+
+    bill.append(qrcodeCmdRasterBitImageMode);
+    bill.append(bitQrcode);
+
+    bill.append("\x0A");
+
+
+    bill.append("\x1D\x56\x41\x10");
+
+
+    printer1->write(bill);
+
     QThread::msleep(0);
 
 
-
-
-
-
-
-
-    // Cut the paper
-    m_tcpSocket->write("\x1D\x56\x41\x10");
-
-
-
+    printer2->write(bill);
 
 
 }
 
 void Printer::handleSocketError(QAbstractSocket::SocketError error)
 {
-    qDebug() << "Socket error:" << error << "-" << m_tcpSocket->errorString();
+    qDebug() << "Socket printer1 error:" << error << "-" << printer1->errorString();
+    qDebug() << "Socket printer2 error:" << error << "-" << printer2->errorString();
 
 }
 

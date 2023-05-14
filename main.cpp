@@ -73,6 +73,7 @@ int main(int argc, char *argv[])
     OrderItemsList orderItemsList;
     CouponList couponList;
     Accounts accounts;
+    Settings *settings = Settings::getInstance();
 
 
 
@@ -82,6 +83,7 @@ int main(int argc, char *argv[])
 
     QObject::connect(&currentOrderList,&CurrentOrderList::orderInserted,&orderList,&OrderList::appendItem);
     QObject::connect(&currentOrderList,&CurrentOrderList::orderUpdated,&orderList,&OrderList::setItemAt);
+    QObject::connect(settings,&Settings::activeCouponChanged,&currentOrderList,&CurrentOrderList::applyActiveCoupon);
 
     engine.rootContext()->setContextProperty("categoryList",&categoryList);
     engine.rootContext()->setContextProperty("itemList",&itemList);

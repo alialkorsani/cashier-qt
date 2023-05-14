@@ -152,8 +152,19 @@ QString Settings::activeCoupon() const
 
 void Settings::setActiveCoupon(const QString &newActiveCoupon)
 {
-    if (m_activeCoupon == newActiveCoupon)
-        return;
-    m_activeCoupon = newActiveCoupon;
-    emit activeCouponChanged();
+    if (m_activeCoupon == newActiveCoupon){
+        emit activeCouponChanged();
+       return;
+    }
+
+
+    QSqlQuery query;
+    query.prepare("UPDATE settings SET value=:value WHERE id='activeCoupon'");
+
+    query.bindValue(":value",newActiveCoupon);
+    if(query.exec()){
+        m_activeCoupon = newActiveCoupon;
+        emit activeCouponChanged();
+    }
+
 }

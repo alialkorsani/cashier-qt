@@ -8,6 +8,7 @@ import "../../icons"
 import "../../components"
 
 import CouponModel
+import App.settings
 
 Rectangle {
     id: router
@@ -136,6 +137,13 @@ Rectangle {
                 popup2.closed.connect(function () {
                     popup2.destroy(1)
                 })
+                contextMenu.close()
+            }
+        }
+        ContextMenuItem {
+            value: "Set As Active"
+            function onItemPressed() {
+                Settings.activeCoupon = contextMenuItem.code
                 contextMenu.close()
             }
         }

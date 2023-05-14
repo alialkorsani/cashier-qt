@@ -6,6 +6,7 @@ CurrentOrderList::CurrentOrderList(QObject *parent)
 {
     nextOrderId();
     applyActiveCoupon();
+
 }
 
 void CurrentOrderList::nextOrderId()
