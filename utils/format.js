@@ -6,18 +6,18 @@ function toCurrency(amount) {
 }
 function dateTime(str) {
     return Qt.formatDateTime(Date.fromLocaleString(Qt.locale(), str,
-                                                   "yyyy-M-dd HH:mm"),
+                                                   "yyyy-MM-dd HH:mm"),
                              "dd.MM.yyyy | hh:mm ap")
 }
 
 function date(str) {
     return Qt.formatDateTime(Date.fromLocaleString(Qt.locale(), str,
-                                                   "yyyy-M-dd HH:mm"),
+                                                   "yyyy-MM-dd HH:mm"),
                              "dd.MM.yyyy")
 }
 
 function time(str) {
     return Qt.formatDateTime(Date.fromLocaleString(Qt.locale(), str,
-                                                   "yyyy-M-dd HH:mm"),
+                                                   "yyyy-MM-dd HH:mm"),
                              "hh:mm ap")
 }

@@ -1,7 +1,7 @@
 #ifndef ORDERITEMSLIST_H
 #define ORDERITEMSLIST_H
 
-#include "backend/components/orderItems/orderitem.h"
+#include "orderitem.h"
 #include <QObject>
 #include <QVector>
 #include <QSqlQuery>

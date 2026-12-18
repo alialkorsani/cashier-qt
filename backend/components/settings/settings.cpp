@@ -109,12 +109,12 @@ void Settings::saveSettings(QMap<QString,QVariant> newSettings)
         qInfo() << value;
 
         // qDebug() << key<<value;
-        QString queryString="UPDATE settings SET "
-                            "value='"+value+"' WHERE id='"+key+"'";
-        qInfo()<<queryString;
         QSqlQuery query ;
+        query.prepare("UPDATE settings SET value=:value WHERE id=:id");
+        query.bindValue(":value",value);
+        query.bindValue(":id",key);
 
-        if(!query.exec(queryString)){
+        if(!query.exec()){
             qDebug()<<"update error" << query.lastError().text();
             return;
         }

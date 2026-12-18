@@ -44,8 +44,8 @@ Column {
             function onItemPressed() {
                 var date = new Date()
                 var filters = orderList.filterData
-                filters.fromDate = Qt.formatDateTime(date, "yyyy-M-dd")
-                filters.toDate = Qt.formatDateTime(date, "yyyy-M-dd")
+                filters.fromDate = Qt.formatDateTime(date, "yyyy-MM-dd")
+                filters.toDate = Qt.formatDateTime(date, "yyyy-MM-dd")
                 filters.dateLable = value
 
                 orderList.filterData = filters
@@ -57,8 +57,8 @@ Column {
                 var date = new Date()
                 var filters = orderList.filterData
                 date.setDate(date.getDate() - 1)
-                filters.fromDate = Qt.formatDateTime(date, "yyyy-M-dd")
-                filters.toDate = Qt.formatDateTime(date, "yyyy-M-dd")
+                filters.fromDate = Qt.formatDateTime(date, "yyyy-MM-dd")
+                filters.toDate = Qt.formatDateTime(date, "yyyy-MM-dd")
                 filters.dateLable = value
                 orderList.filterData = filters
             }
@@ -81,8 +81,8 @@ Column {
                 var filters = orderList.filterData
                 var firstWeekDay = new Date()
                 firstWeekDay.setDate(firstWeekDay.getDate() - days[longName])
-                filters.fromDate = Qt.formatDateTime(firstWeekDay, "yyyy-M-dd")
-                filters.toDate = Qt.formatDateTime(today, "yyyy-M-dd")
+                filters.fromDate = Qt.formatDateTime(firstWeekDay, "yyyy-MM-dd")
+                filters.toDate = Qt.formatDateTime(today, "yyyy-MM-dd")
                 filters.dateLable = value
                 orderList.filterData = filters
             }
@@ -106,9 +106,9 @@ Column {
                 firstWeekDay.setDate(firstWeekDay.getDate(
                                          ) - (days[longName] + 7))
 
-                filters.fromDate = Qt.formatDateTime(firstWeekDay, "yyyy-M-dd")
+                filters.fromDate = Qt.formatDateTime(firstWeekDay, "yyyy-MM-dd")
                 today.setDate(today.getDate() - days[longName] - 1)
-                filters.toDate = Qt.formatDateTime(today, "yyyy-M-dd")
+                filters.toDate = Qt.formatDateTime(today, "yyyy-MM-dd")
                 filters.dateLable = value
                 orderList.filterData = filters
             }
@@ -121,8 +121,8 @@ Column {
                 var filters = orderList.filterData
                 filters.fromDate = Qt.formatDateTime(
                             new Date(date.getFullYear(), date.getMonth(), 1),
-                            "yyyy-M-dd")
-                filters.toDate = Qt.formatDateTime(date, "yyyy-M-dd")
+                            "yyyy-MM-dd")
+                filters.toDate = Qt.formatDateTime(date, "yyyy-MM-dd")
                 filters.dateLable = value
 
                 orderList.filterData = filters
@@ -136,10 +136,10 @@ Column {
                 var filters = orderList.filterData
                 filters.fromDate = Qt.formatDateTime(
                             new Date(date.getFullYear(), date.getMonth() - 1,
-                                     1), "yyyy-M-dd")
+                                     1), "yyyy-MM-dd")
                 filters.toDate = Qt.formatDateTime(new Date(date.getFullYear(),
                                                             date.getMonth(),
-                                                            0), "yyyy-M-dd")
+                                                            0), "yyyy-MM-dd")
                 filters.dateLable = value
 
                 orderList.filterData = filters

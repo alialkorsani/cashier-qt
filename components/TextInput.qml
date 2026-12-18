@@ -13,6 +13,7 @@ Rectangle {
     property alias validator: textField.validator
     property string tail
     property bool enabled: true
+    property bool isPassword: false
 
     width: parent.width
     height: 32
@@ -59,6 +60,7 @@ Rectangle {
                 }
 
                 selectByMouse: true
+                echoMode: root.isPassword ? TextField.Password : TextField.Normal
                 color: enabled ? Theme.text.primary : Theme.text.secondary
                 placeholderTextColor: Theme.text.placeHolder
                 placeholderText: qsTr(placeholder)

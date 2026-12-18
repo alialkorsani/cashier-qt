@@ -5,7 +5,7 @@ OrderList::OrderList(QObject *parent)
 {
 
 
-    QString today = QDateTime::currentDateTime().toString("yyyy-M-dd");
+    QString today = QDateTime::currentDateTime().toString("yyyy-MM-dd");
 
 
 
@@ -95,7 +95,7 @@ void OrderList::appendItem(Order order)
 
     QDateTime currentDateTime  = QDateTime::currentDateTime();
 
-    QDateTime tomorrow=QDateTime::fromString(m_filterData.value("toDate").toString(), "yyyy-M-dd");
+    QDateTime tomorrow=QDateTime::fromString(m_filterData.value("toDate").toString(), "yyyy-MM-dd");
     QTime currentTime=QTime::currentTime();
     QTime startHour=QTime::fromString(settings->dayEndsAt());
 
@@ -142,8 +142,8 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
     for(int i=0;i<mItems.size(); ){
         removeItemAt(i);
     }
-    QDateTime today=QDateTime::fromString(newFilterData.value("fromDate").toString(), "yyyy-M-dd");
-    QDateTime tomorrow=QDateTime::fromString(newFilterData.value("toDate").toString(), "yyyy-M-dd");
+    QDateTime today=QDateTime::fromString(newFilterData.value("fromDate").toString(), "yyyy-MM-dd");
+    QDateTime tomorrow=QDateTime::fromString(newFilterData.value("toDate").toString(), "yyyy-MM-dd");
     QTime currentTime=QTime::currentTime();
     QTime startHour=QTime::fromString(settings->dayEndsAt());
          today.setTime(startHour);
@@ -155,8 +155,8 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
              tomorrow=tomorrow.addDays(1);
          }
          m_filterData = newFilterData;
-         QString fromDate=today.toString("yyyy-M-dd HH:mm");
-         QString toDate=tomorrow.toString("yyyy-M-dd HH:mm");
+         QString fromDate=today.toString("yyyy-MM-dd HH:mm");
+         QString toDate=tomorrow.toString("yyyy-MM-dd HH:mm");
          QString orderType =m_filterData.value("orderType").toString();
         qInfo()<<"orderType:"<<orderType;
         qInfo()<<"toDate:"<<toDate;
@@ -168,12 +168,15 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
     if(orderType=="all"){
       orderTypeFilter="orderType IS NOT NULL";
     }else {
-       orderTypeFilter="orderType='"+orderType+"'";
+       orderTypeFilter="orderType=:orderType";
     }
     query.prepare("SELECT * FROM orders WHERE (date BETWEEN :fromDate AND :toDate) AND "+orderTypeFilter+
                   " ORDER BY id DESC");
     query.bindValue(":fromDate",fromDate);
     query.bindValue(":toDate", toDate);
+    if(orderType!="all"){
+        query.bindValue(":orderType", orderType);
+    }
 
 
     if(query.exec()){
@@ -192,7 +195,8 @@ void OrderList::setFilterData(const QVariantMap &newFilterData)
             mItems.append({id,totalPrice,date,orderNumber,discount,orderType,taxes,status,coupon});
             emit postItemAppended();
             if(status=="served"){
-                m_totalIncome+=totalPrice-discount;
+                // totalPrice already has the discount taken off.
+                m_totalIncome+=totalPrice;
                 m_totalTaxes+=taxes;
             }
 

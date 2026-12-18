@@ -1,5 +1,5 @@
 import QtQuick
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import "../theme"
 
 Rectangle {
@@ -9,13 +9,11 @@ Rectangle {
     implicitWidth: 150
     implicitHeight: 50
     layer.enabled: true
-    layer.effect: DropShadow {
-        anchors.fill: contextMenuContainer
-        horizontalOffset: 1
-        verticalOffset: 1
-        radius: 4
-        color: "#2E000000"
-        samples: 9
-        source: contextMenuContainer
+    layer.effect: MultiEffect {
+        shadowEnabled: true
+        shadowHorizontalOffset: 1
+        shadowVerticalOffset: 1
+        shadowBlur: 0.2
+        shadowColor: "#2E000000"
     }
 }

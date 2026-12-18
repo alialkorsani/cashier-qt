@@ -1,10 +1,11 @@
 #include "printer.h"
+#include "receiptconfig.h"
+
 Printer *Printer::instance = nullptr;
 
 Printer::Printer(QObject *parent)
     : QObject{parent}
 {
-    //    connectToPrinter("192.168.1.101",9100);
 }
 Printer::~Printer() {
     disconnectFromPrinter();
@@ -60,17 +61,17 @@ void Printer::print(const int &id)
 
 
     if (!printer1->isOpen()) {
-        printer1->connectToHost(QHostAddress("192.168.1.100"), 9100);
+        printer1->connectToHost(QHostAddress(ReceiptConfig::printer1Address), ReceiptConfig::printerPort);
         if (printer1->waitForConnected(5000)) {
-            qDebug() << "Connected to printer1:" << "100" ;
+            qDebug() << "Connected to printer1:" << ReceiptConfig::printer1Address ;
         } else {
             qDebug() << "Error connecting to printer1:" << printer1->errorString();
         }
     }
     if (!printer2->isOpen()) {
-        printer2->connectToHost(QHostAddress("192.168.1.101"), 9100);
+        printer2->connectToHost(QHostAddress(ReceiptConfig::printer2Address), ReceiptConfig::printerPort);
         if (printer2->waitForConnected(5000)) {
-            qDebug() << "Connected to printer2:" << "101" ;
+            qDebug() << "Connected to printer2:" << ReceiptConfig::printer2Address ;
         } else {
             qDebug() << "Error connecting to printer2:" << printer2->errorString();
         }
@@ -234,14 +235,14 @@ void Printer::print(const int &id)
                            "</style>"
                            "</head>"
                            "<body>"
-                           "<h1 class='center'>عنوان المحل</h1>"
+                           "<h1 class='center'>"+ReceiptConfig::shopAddress+"</h1>"
                            "<h1 class='center'>( "+QString::number(orderNumber)+" ) "+orderType+"</h1>"
                                                                                                 "<h2 class='center'>"+date +"</h2>"
                                                                                                                             "<h5></h5>"
                            +itemsTable+
                            orderTable+
-                           "<h1 class='center'>شكرا لزيارتكم</h1>"
-                           "<h1 class='center'>زوروا صفحاتنا على مواقع التواصل الاجتماعي</h1>"
+                           "<h1 class='center'>"+ReceiptConfig::thankYou+"</h1>"
+                           "<h1 class='center'>"+ReceiptConfig::followUs+"</h1>"
                            "</body>"
                            "</html>");
 
@@ -263,8 +264,6 @@ void Printer::print(const int &id)
     buffer.open(QIODevice::WriteOnly);
     monoImage.save(&buffer, "PNG");
 
-    //    monoImage.save("dd.png", "PNG");
-    //    return;
 
     QByteArray bitImage = convertImageToBitImage(monoImage);
     int width = monoImage.width();
@@ -303,9 +302,9 @@ void Printer::print(const int &id)
     QByteArray qrcodeCmdRasterBitImageMode = QByteArray("\x1D\x76\x30\x00", 4);
 
     qrcodeCmdRasterBitImageMode.append((char)(qrcodeBytesPerLine % 256));
-    qrcodeCmdRasterBitImageMode.append((char)(logoBytesPerLine / 256));
+    qrcodeCmdRasterBitImageMode.append((char)(qrcodeBytesPerLine / 256));
     qrcodeCmdRasterBitImageMode.append((char)(qrcodeHeight % 256));
-    qrcodeCmdRasterBitImageMode.append((char)(logoHeight / 256));
+    qrcodeCmdRasterBitImageMode.append((char)(qrcodeHeight / 256));
 
 
 

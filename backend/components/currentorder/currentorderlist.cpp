@@ -25,7 +25,7 @@ void CurrentOrderList::nextOrderId()
             if(currentTime<startHour){
                 dayBeginning=dayBeginning.addDays(-1);
             }
-            QDateTime lastOrderDate=QDateTime::fromString(query.value( 2 ).toString(), "yyyy-M-dd HH:mm");
+            QDateTime lastOrderDate=QDateTime::fromString(query.value( 2 ).toString(), "yyyy-MM-dd HH:mm");
             long seconds =dayBeginning.secsTo(lastOrderDate);
             int hours = (int)((seconds / (60 * 60)) % 24);
 
@@ -94,7 +94,7 @@ Order CurrentOrderList::getCurrentOrder()
     float taxes=m_totalPrice*(m_taxes/100);
     float discount=m_totalPrice*(m_discount/100);
     QDateTime currentDate = QDateTime::currentDateTime();
-    QString date=currentDate.toString("yyyy-M-dd HH:mm");
+    QString date=currentDate.toString("yyyy-MM-dd HH:mm");
     Order order;
     order.orderNumber=m_orderNumber;
     order.orderType=m_orderType;
@@ -157,8 +157,6 @@ void CurrentOrderList::applyActiveCoupon()
 void CurrentOrderList::appendItem(QVariantMap item)
 {
 
-    QString val= Settings::getInstance()->dayEndsAt();
-    qInfo()<<"xxxxxxx"<<val;
     for(int i=0;i< mItems.size();i++){
         if(mItems.at(i).itemId==item["itemId"].toInt()){
             return;

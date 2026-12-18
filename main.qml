@@ -53,14 +53,14 @@ ApplicationWindow {
             "title": "Profile",
             "icon": IconVault.userOutline,
             "iconActive": IconVault.user,
-            "route": 'qrc:/cashier/screens/profile/profile.qml'
+            "route": 'qrc:/cashier/screens/profile/Profile.qml'
         }
     }
 
     width: 1000
     height: 600
     visible: true
-    title: qsTr("Hello World")
+    title: qsTr("Cashier")
     id: root
     Component.onCompleted: {
 
@@ -78,7 +78,7 @@ ApplicationWindow {
             leftMargin: accounts.currentUser.id !== undefined ? root.drawerWidth : 0
         }
         source: (!accounts.currentUser
-                 || accounts.currentUser.id === undefined) ? 'qrc:/cashier/screens/login/login.qml' : (routes[activeScreen]?.route || 'qrc:/cashier/screens/login/login.qml')
+                 || accounts.currentUser.id === undefined) ? 'qrc:/cashier/screens/login/Login.qml' : (routes[activeScreen]?.route || 'qrc:/cashier/screens/login/Login.qml')
     }
 
     Rectangle {

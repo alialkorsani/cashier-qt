@@ -60,6 +60,8 @@ int main(int argc, char *argv[])
 
 
     QGuiApplication app(argc, argv);
+    app.setOrganizationName("alialkorsani");
+    app.setApplicationName("cashier");
 
     Database db;
 
@@ -106,7 +108,7 @@ int main(int argc, char *argv[])
 
 
 
-    const QUrl url(u"qrc:/cashier/main.qml"_qs);
+    const QUrl url(QStringLiteral("qrc:/cashier/main.qml"));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,
                      &app, [url](QObject *obj, const QUrl &objUrl) {
         if (!obj && url == objUrl)

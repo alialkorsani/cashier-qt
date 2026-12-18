@@ -7,18 +7,21 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.2 COMPONENTS Quick Sql PrintSupport Network  REQUIRED)
+find_package(Qt6 6.5 COMPONENTS Quick Sql PrintSupport Network  REQUIRED)
 
 qt_add_executable(appcashier
     resources.qrc
     main.cpp
 
     backend/components/accounts/Account.h
+    backend/components/database/schema.h
     backend/components/database/database.h
     backend/components/database/database.cpp
 
     backend/components/accounts/accounts.h
     backend/components/accounts/accounts.cpp
+    backend/components/accounts/passwordhash.h
+    backend/components/accounts/passwordhash.cpp
 
     backend/components/categories/categorymodel.h
     backend/components/categories/categorymodel.cpp
@@ -36,7 +39,7 @@ qt_add_executable(appcashier
     backend/components/orders/orderlist.h
     backend/components/orders/orderlist.cpp
 
-    backend/components/orderitems/orderitem.h
+    backend/components/orderItems/orderitem.h
     backend/components/orderItems/orderitemsmodel.h
     backend/components/orderItems/orderitemsmodel.cpp
     backend/components/orderItems/orderitemslist.h
@@ -55,6 +58,7 @@ qt_add_executable(appcashier
     backend/components/coupons/couponlist.h
     backend/components/coupons/couponlist.cpp
 
+    backend/components/printer/receiptconfig.h
     backend/components/printer/printer.h
     backend/components/printer/printer.cpp
 )
@@ -128,10 +132,10 @@ qt_add_qml_module(appcashier
     screens/settings/components/PercentageInput.qml
 
     #SCREENS.LOGIN
-    screens/login/login.qml
+    screens/login/Login.qml
 
     #SCREENS.PROFILE
-    screens/profile/profile.qml
+    screens/profile/Profile.qml
 
     #OTHERS
     theme/theme.qml
@@ -183,7 +187,7 @@ qt_add_qml_module(appcashier
 )
 
 set_target_properties(appcashier PROPERTIES
-    MACOSX_BUNDLE_GUI_IDENTIFIER my.example.com
+    MACOSX_BUNDLE_GUI_IDENTIFIER io.github.alialkorsani.cashier
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE

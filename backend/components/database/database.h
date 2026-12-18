@@ -7,7 +7,8 @@
 #include <QSqlError>
 #include<QDebug>
 #include <QSettings>
-#include <QApplication>
+#include <QCoreApplication>
+#include <QStandardPaths>
 #include <QFileInfo>
 #include <QDir>
 
@@ -25,6 +26,9 @@ signals:
 
 
 private:
+    void useDefaultLocation();
+    void saveLocation(const QString &path);
+    void createSchema(QSqlDatabase &db);
 
     QSettings *settings = new QSettings("alialkorsani", "cashier");
 
